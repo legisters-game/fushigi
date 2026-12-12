@@ -1,0 +1,368 @@
+[gd_scene format=3 uid="uid://bm30ncui7ricw"]
+
+[ext_resource type="PackedScene" uid="uid://blg0wki80emvo" path="res://シナリオ/演出基盤.tscn" id="1_e6nul"]
+[ext_resource type="PackedScene" uid="uid://bs8n5xvhfrqsw" path="res://エンティティ/演出用/演出モデル.tscn" id="2_oxp53"]
+[ext_resource type="Texture2D" uid="uid://dneasebinf66j" path="res://エンティティ/表情管理/ライダー/rider.png" id="3_5e3pd"]
+
+[sub_resource type="Gradient" id="Gradient_s26os"]
+offsets = PackedFloat32Array(0.67654324, 0.7925926)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pn804"]
+noise_type = 0
+seed = 25
+frequency = 0.0075
+offset = Vector3(88.24, 1.8, -2.9)
+fractal_lacunarity = 4.2
+fractal_gain = 1.76
+fractal_weighted_strength = 1.0
+domain_warp_enabled = true
+domain_warp_type = 2
+domain_warp_fractal_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_46bim"]
+noise = SubResource("FastNoiseLite_pn804")
+color_ramp = SubResource("Gradient_s26os")
+in_3d_space = true
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_x0jc2"]
+panorama = SubResource("NoiseTexture2D_46bim")
+
+[sub_resource type="Sky" id="Sky_ir85t"]
+sky_material = SubResource("PanoramaSkyMaterial_x0jc2")
+
+[sub_resource type="Environment" id="Environment_5e3pd"]
+background_mode = 2
+sky = SubResource("Sky_ir85t")
+tonemap_mode = 3
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_bounce_feedback = 0.4
+sdfgi_min_cell_size = 0.15625
+sdfgi_y_scale = 2
+sdfgi_energy = 1.8
+glow_enabled = true
+
+[sub_resource type="Animation" id="Animation_oxp53"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("オブジェクト中心/顔/顔:omni_range")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/顔/顔:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("オブジェクト中心/右腕/右腕:omni_range")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.767]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("オブジェクト中心/右腕/右腕:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("オブジェクト中心/左腕/左腕:omni_range")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.767]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("オブジェクト中心/左腕/左腕:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("オブジェクト中心/1:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("オブジェクト中心/2:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_5e3pd"]
+resource_name = "開始"
+length = 10.0
+step = 0.1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:セリフ管理")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(10),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"演出終了"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/顔")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"make_current"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("オブジェクト中心/顔/顔:omni_range")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 1.2),
+"transitions": PackedFloat32Array(0.6372803, 1),
+"update": 0,
+"values": [0.0, 0.767]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("オブジェクト中心/顔/顔:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("オブジェクト中心/右腕")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"make_current"
+}]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("オブジェクト中心/右腕/右腕:omni_range")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.5, 1.7),
+"transitions": PackedFloat32Array(0.6372803, 1),
+"update": 0,
+"values": [0.0, 0.767]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("オブジェクト中心/右腕/右腕:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(1.5, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("オブジェクト中心/左腕")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"make_current"
+}]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("オブジェクト中心/左腕/左腕:omni_range")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(2, 2.2),
+"transitions": PackedFloat32Array(0.6372803, 1),
+"update": 0,
+"values": [0.0, 0.767]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("オブジェクト中心/左腕/左腕:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(2, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("オブジェクト中心/Camera3D")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(2.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"make_current"
+}]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("オブジェクト中心/1:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 2.2, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("オブジェクト中心/2:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 2.2, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ir85t"]
+_data = {
+&"RESET": SubResource("Animation_oxp53"),
+&"開始": SubResource("Animation_5e3pd")
+}
+
+[node name="演出基盤" unique_id=854987473 instance=ExtResource("1_e6nul")]
+"表示チャンク" = Array[String](["uid://c0swxdqclkb5r"])
+
+[node name="WorldEnvironment" parent="." index="1" unique_id=1342154977]
+environment = SubResource("Environment_5e3pd")
+
+[node name="AnimationPlayer" parent="." index="2" unique_id=341811062]
+libraries/ = SubResource("AnimationLibrary_ir85t")
+speed_scale = 0.9
+
+[node name="演出モデル" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="3" unique_id=1106972114 instance=ExtResource("2_oxp53")]
+"スキン" = ExtResource("3_5e3pd")
+
+[node name="Camera3D" type="Camera3D" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="4" unique_id=693232706]
+transform = Transform3D(0.99849397, 0.007661187, -0.054324567, 0.0030893793, 0.98077875, 0.19509877, 0.054775067, -0.19497277, 0.979278, -0.061418533, 1.2779965, 1.1241914)
+
+[node name="1" type="OmniLight3D" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="5" unique_id=379379345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6876957, 0.54796684, 0.53389275)
+visible = false
+omni_range = 1.0
+
+[node name="2" type="OmniLight3D" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="6" unique_id=1324065656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15612644, 1.1345186, 0.816627)
+visible = false
+omni_range = 1.314
+
+[node name="顔" type="Camera3D" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="7" unique_id=1397698573]
+transform = Transform3D(0.9864016, 9.186581e-10, -0.16435292, 0.0151472725, 0.99574393, 0.09090982, 0.16365343, -0.092163086, 0.9822034, -0.07292354, 1.4863299, 0.5521599)
+
+[node name="顔" type="OmniLight3D" parent="オブジェクト中心/顔" index="0" unique_id=2090769195]
+omni_range = 0.0
+omni_attenuation = 0.0
+
+[node name="右腕" type="Camera3D" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="8" unique_id=1260994675]
+transform = Transform3D(0.98827755, -0.03544615, 0.14849606, 0, 0.97267336, 0.23217802, -0.15266797, -0.22945634, 0.96127117, -0.32916808, 0.8786787, 0.3886429)
+
+[node name="右腕" type="OmniLight3D" parent="オブジェクト中心/右腕" index="0" unique_id=1834463230]
+omni_range = 0.767
+omni_attenuation = 0.0
+
+[node name="左腕" type="Camera3D" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="9" unique_id=180305649]
+transform = Transform3D(0.9961579, 0.020333257, -0.08518298, 0, 0.97267336, 0.23217802, 0.08757615, -0.23128596, 0.96893615, 0.3133403, 0.8641541, 0.31542063)
+
+[node name="左腕" type="OmniLight3D" parent="オブジェクト中心/左腕" index="0" unique_id=1536682779]
+omni_range = 0.767
+omni_attenuation = 0.0

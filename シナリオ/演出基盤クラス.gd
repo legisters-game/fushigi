@@ -239,6 +239,7 @@ func 調整用街表示(デバッグ=false)->void:
 			for チャンクルート:Node3D in 街全体.get_children():
 				if not 表示リスト.has(チャンクルート.name):
 					チャンクルート.queue_free()
+					print("消す",チャンクルート.name)
 	
 	print_rich("[color=green]完了！！[/color]")
 	

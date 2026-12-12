@@ -6,15 +6,28 @@
 [ext_resource type="Shape3D" uid="uid://dso4d3ego5jf5" path="res://街チャンク処理/街コリジョン/320,96.tres" id="4_kx3av"]
 [ext_resource type="PackedScene" uid="uid://cukax37ntwqle" path="res://街チャンク処理/パーツ/透明壁.tscn" id="5_85stm"]
 [ext_resource type="PackedScene" uid="uid://uknsp7tmjptt" path="res://街チャンク処理/パーツ/オクルージョンカリング.tscn" id="6_qrkvr"]
+[ext_resource type="PackedScene" uid="uid://dwfulvaba84tc" path="res://レベル/ツール/椅子.tscn" id="6_rphcl"]
+[ext_resource type="PackedScene" uid="uid://d0g1njfleb2ku" path="res://街チャンク処理/パーツ/フラグ判断エリア判定.tscn" id="7_c51nl"]
 [ext_resource type="ArrayOccluder3D" uid="uid://ccr1whbngqmno" path="res://街チャンク処理/街オクルージョン/320,96.occ" id="7_ig5vo"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_oqgsw"]
+agent_radius = 0.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ydyje"]
 size = Vector3(5.6280003, 2.4020002, 0.5120001)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_b5jwi"]
+size = Vector3(0.555, 0.853, 0.579)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_euwu4"]
+size = Vector3(1, 1.1986084, 0.6635742)
+
 [node name="320,96,a" type="NavigationRegion3D" unique_id=758838453]
+navigation_mesh = SubResource("NavigationMesh_oqgsw")
 
 [node name="320,96,a" type="MeshInstance3D" parent="." unique_id=973275201]
 transform = Transform3D(16, 0, 0, 0, -6.993822e-07, -16, 0, 16, -6.993822e-07, 0, 0, 0)
+layers = 1025
 mesh = ExtResource("1_aa37e")
 script = ExtResource("2_fqf72")
 
@@ -43,6 +56,53 @@ transform = Transform3D(1, 0, 0, 0, 0.855, 0, 0, 0, 1, 2.55974, -0.15072322, -0.
 
 [node name="透明壁2" parent="320,96,a/中心/当たり判定制御/壁" unique_id=2072857208 instance=ExtResource("5_85stm")]
 transform = Transform3D(0.79, 0, 0, 0, 0.46, 0, 0, 0, 1, 1.9142065, -0.7828007, 0)
+
+[node name="椅子グループ" type="Node3D" parent="320,96,a/中心/当たり判定制御" unique_id=1839005610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 0.040660143, 0.072449684)
+
+[node name="椅子" parent="320,96,a/中心/当たり判定制御/椅子グループ" unique_id=1860998109 node_paths=PackedStringArray("戻り位置マーカー") instance=ExtResource("6_rphcl")]
+transform = Transform3D(0.105, 0, 0, 0, -4.5896957e-09, 0.105, 0, -0.105, -4.5896957e-09, 0.00026988983, 0.06534481, -0.03301382)
+"戻り位置マーカー" = NodePath("../椅子脱出先")
+"回転上書き" = true
+"初期回転" = 270.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="320,96,a/中心/当たり判定制御/椅子グループ/椅子" unique_id=249401986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10546875, -0.07330322, -0.011009216)
+shape = SubResource("BoxShape3D_b5jwi")
+
+[node name="椅子2" parent="320,96,a/中心/当たり判定制御/椅子グループ" unique_id=2013140648 node_paths=PackedStringArray("戻り位置マーカー") instance=ExtResource("6_rphcl")]
+transform = Transform3D(0.105, 0, 0, 0, -4.5896957e-09, 0.105, 0, -0.105, -4.5896957e-09, 0.00026988983, -0.05965519, -0.03301382)
+"戻り位置マーカー" = NodePath("../椅子脱出先")
+"回転上書き" = true
+"初期回転" = 270.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="320,96,a/中心/当たり判定制御/椅子グループ/椅子2" unique_id=1350274780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10546875, -0.07330322, -0.011009216)
+shape = SubResource("BoxShape3D_b5jwi")
+
+[node name="椅子3" parent="320,96,a/中心/当たり判定制御/椅子グループ" unique_id=214767591 node_paths=PackedStringArray("戻り位置マーカー") instance=ExtResource("6_rphcl")]
+transform = Transform3D(0.105, 0, 0, 0, -4.5896957e-09, 0.105, 0, -0.105, -4.5896957e-09, 0.00026988983, 0.0028634071, -0.03301382)
+"戻り位置マーカー" = NodePath("../椅子脱出先")
+"回転上書き" = true
+"初期回転" = 270.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="320,96,a/中心/当たり判定制御/椅子グループ/椅子3" unique_id=117017951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10546875, -0.07330322, -0.011009216)
+shape = SubResource("BoxShape3D_b5jwi")
+
+[node name="椅子脱出先" type="Marker3D" parent="320,96,a/中心/当たり判定制御/椅子グループ" unique_id=921383436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04670906, 0, -0.004804611)
+
+[node name="フラグ判断エリア判定" parent="320,96,a/中心/当たり判定制御" unique_id=319550223 instance=ExtResource("7_c51nl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2300911, 0.77347064, 0)
+"フラグの種類" = 1
+"調べるフラグ名" = "キャンプをしに行こう！"
+"フラグがある場合" = true
+"演出シーン" = "res://シナリオ/シナリオシーン/リュー_キャンプ/リュー倒れ発見.tscn"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="320,96,a/中心/当たり判定制御/フラグ判断エリア判定" unique_id=1822742606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08331299, -0.2692871)
+shape = SubResource("BoxShape3D_euwu4")
 
 [node name="320,96,a_oc" parent="320,96,a/中心" unique_id=1955116240 instance=ExtResource("6_qrkvr")]
 occluder = ExtResource("7_ig5vo")

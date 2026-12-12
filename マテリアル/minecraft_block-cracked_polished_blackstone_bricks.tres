@@ -1,10 +1,13 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://50q31610xilb"]
 
 [ext_resource type="Texture2D" uid="uid://6r4qr73tt3u2" path="res://1/都市3d仮_cracked_polished_blackstone_bricks.png" id="1_apcd1"]
+[ext_resource type="Texture2D" uid="uid://8bdd3krnno57" path="res://マテリアル/立体補間/cracked_polished_blackstone_bricks_a.png" id="2_ibxl4"]
 
 [resource]
 resource_name = "minecraft_block-cracked_polished_blackstone_bricks"
 albedo_texture = ExtResource("1_apcd1")
 metallic = 1.0
-roughness = 0.5
+metallic_texture = ExtResource("2_ibxl4")
+metallic_texture_channel = 1
+roughness_texture = ExtResource("2_ibxl4")
 texture_filter = 2

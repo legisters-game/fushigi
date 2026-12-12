@@ -27,6 +27,6 @@ material = SubResource("StandardMaterial3D_euwu4")
 script = ExtResource("1_qv2qe")
 
 [node name="メッシュ" type="MeshInstance3D" parent="." unique_id=1717023177]
-transform = Transform3D(0.01080137, 0.0385965, -1.6871644e-09, 0, -1.7484555e-09, -0.04, -0.0385965, 0.01080137, -4.721428e-10, 0, -0.030826492, 0)
+transform = Transform3D(0.0035839013, 0.03991886, -1.7449656e-09, 0, -1.7484555e-09, -0.04, -0.03991886, 0.0035839013, -1.5664668e-10, 0, -0.052581344, 0)
 ignore_occlusion_culling = true
 mesh = SubResource("TorusMesh_b5jwi")

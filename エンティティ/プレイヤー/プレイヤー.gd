@@ -37,7 +37,7 @@ func _ready() -> void:
 	#get_parent().force_update_cache()
 	操作ロック前位置=global_position
 	set_physics_process(true)
-	while true:
+	while is_inside_tree():
 		await get_tree().create_timer(2).timeout
 		if not 移動操作ロック:
 			操作ロック前位置=global_position
@@ -69,6 +69,7 @@ func _unhandled_input(_event)->void:
 		#get_node("Camera3D").current=true
 
 func _process(_delta)->void:
+	if レベル制御.GUI使用中:return
 	#global_position=追尾物.global_position
 	# 1. キー入力を取得 (Vector2)
 	camera_pivot = get_viewport().get_camera_3d()
@@ -90,19 +91,20 @@ func _process(_delta)->void:
 		回転指定(target_angle_float)
 		キー入力済=true
 	if 移動操作ロック: 
-		move_direction =Vector3.ZERO
+		移動ベクトル =Vector3.ZERO
 		return
 
 	var input_v2:Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 # 2. 画面の見た目通りの「グローバルな移動方向」を計算（※ここまではあなたの最初のコードと同じです）
-	var global_move_direction:Vector3 = (cam_forward * -input_v2.y + cam_right * input_v2.x).normalized()
+	var global_移動ベクトル:Vector3 = (cam_forward * -input_v2.y + cam_right * input_v2.x).normalized()
 
 # 3. ✨【修正のコア】計算した方向を「そのまま」Entity（プレイヤー）に渡す
-	move_direction = global_move_direction
-	if 座っている:move_direction =Vector3.ZERO
+	移動ベクトル = global_移動ベクトル
+	if 座っている:移動ベクトル =Vector3.ZERO
 		
 	if キー入力済:return
 	if Input.is_action_just_pressed("会話"):
+		if 座っている:return
 		var コライダー:Array[Node3D]=アクセスNPCコライダー.get_overlapping_bodies()
 		for 衝突物体:Node3D in コライダー:
 			if 衝突物体 is NPCクラス:
@@ -110,7 +112,7 @@ func _process(_delta)->void:
 				var 距離差分:Vector3=衝突物体.global_position - global_position
 				回転指定(atan2( 距離差分.x, 距離差分.z))
 				移動操作ロック=true
-				move_direction=Vector3.ZERO
+				移動ベクトル=Vector3.ZERO
 				break
 			elif 衝突物体 is レベルゲート:
 				if 衝突物体.アクセスレベル!="":
@@ -142,6 +144,11 @@ func _process(_delta)->void:
 			breakpoint
 	elif Input.is_action_just_pressed("変身"):
 		変身()
+	elif Input.is_action_just_pressed("マップ"):
+		if レベル制御.GUI.マップ.visible:
+			レベル制御.GUI.マップ.非表示()
+		else:
+			レベル制御.GUI.マップ.表示()
 func _on_timer_timeout() -> void:
 	if (1==randi_range(0,3)):
 		表情切り替え(表情オブジェクト.表情.閉)
@@ -199,7 +206,7 @@ func 操作停止(する:bool=true)->void:
 	else:
 		移動操作ロック=false
 		レベル移動中=false
-	move_direction=Vector3.ZERO
+	移動ベクトル=Vector3.ZERO
 
 func 戦闘切り替え(オン:bool)->void:
 	戦闘モード=オン
@@ -259,17 +266,17 @@ func 寝る(座標:Vector3=Vector3.ZERO)->void:
 		レベル制御.GUI.フェードGUI.フェードイン()
 
 
-func update_animations(velocitys: Vector3,デルタ:float)->void:
-	var local_vel:Vector3 = global_transform.basis.inverse() * velocitys*SPEED*2
+func update_animations(方向: Vector3,デルタ:float)->void:
+	var ローカル方向:Vector3 = global_transform.basis.inverse() * 方向*スピード*2
 	
 	# ここで「歩きの速度」を基準にする
 	# 例：walk_speed = 3.0, run_speed = 6.0 の場合
 	# スティック全倒しで blend_pos は 2.0 になる
 
-	var x_ratio:float = local_vel.x / (SPEED)
-	var y_ratio:float = local_vel.z / (SPEED)
-	var blend_pos:Vector2 = Vector2(x_ratio, y_ratio)
-	アニメベクター=lerp(アニメベクター,blend_pos,デルタ*11)
+	var X割合:float = ローカル方向.x / (スピード)
+	var Y割合:float = ローカル方向.z / (スピード)
+	var ブレンド位置:Vector2 = Vector2(X割合, Y割合)
+	アニメベクター=lerp(アニメベクター,ブレンド位置,デルタ*11)
 	if 戦闘モード:
 		アニメツリー.set("parameters/戦闘動き/blend_position", アニメベクター)
 	else:

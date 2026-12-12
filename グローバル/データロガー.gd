@@ -111,6 +111,7 @@ func ミッションフラグ追加(ミッションオブジェクト:ミッシ�
 	if not 遅延 and get_tree().get_first_node_in_group("UI"):
 		get_tree().get_first_node_in_group("UI").get_node("ミッションマネージャー").ミッション取得()
 	else:
+		get_tree().get_first_node_in_group("UI").get_node("ミッションマネージャー").ミッション取得()
 		print("ミッションをスクリプトで更新失敗")
 
 func ミッションフラグあるか(フラグ名:String)->bool:

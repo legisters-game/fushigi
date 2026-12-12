@@ -1,10 +1,13 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dutj8d7mj6nwl"]
 
 [ext_resource type="Texture2D" uid="uid://cgvfc1gl1sprr" path="res://1/都市3d仮_gilded_blackstone.png" id="1_u2mbt"]
+[ext_resource type="Texture2D" uid="uid://vjw1gy2jtvnn" path="res://マテリアル/立体補間/gilded_blackstone_a.png" id="2_4etrc"]
 
 [resource]
 resource_name = "minecraft_block-gilded_blackstone"
 albedo_texture = ExtResource("1_u2mbt")
 metallic = 1.0
-roughness = 0.5
+metallic_texture = ExtResource("2_4etrc")
+metallic_texture_channel = 1
+roughness_texture = ExtResource("2_4etrc")
 texture_filter = 2

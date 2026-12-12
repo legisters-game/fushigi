@@ -6,6 +6,7 @@
 [node name="マンションエレベーター" unique_id=1237990882 instance=ExtResource("1_blslc")]
 "階層" = Array[String](["res://レベル/マンション/マンション.tscn", "res://レベル/マンション/マンション.tscn"])
 "アクセス番号" = Array[int]([1, 2])
+"階層名" = Array[String](["", ""])
 
 [node name="エレベーター" parent="." index="0" unique_id=88429695]
 surface_material_override/0 = ExtResource("2_25scg")

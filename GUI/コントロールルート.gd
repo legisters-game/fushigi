@@ -7,6 +7,7 @@ class_name コントロールルート
 @onready var メッセージボックス:メッセージボックスクラス=$"メッセージボックス"
 @onready var ミッションGUI:ミッションマネージャー=$"ミッションマネージャー"
 @onready var フェードGUI:画面フェードクラス=$"画面フェード"
+@onready var マップ:マップGUI=$"マップ"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

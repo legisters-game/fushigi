@@ -5,6 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://s36hn6agtol7" path="res://GUI/メッセージボックス/メッセージボックス.tscn" id="3_yigfk"]
 [ext_resource type="PackedScene" uid="uid://cswg3m17ndvd0" path="res://GUI/ミッションマネージャー/ミッションマネージャー.tscn" id="4_bicwp"]
 [ext_resource type="PackedScene" uid="uid://b3guj3xr1as0a" path="res://GUI/画面フェード/画面フェード.tscn" id="5_ww5xr"]
+[ext_resource type="Script" uid="uid://damxctdjpqox6" path="res://GUI/マップ/写真撮影.gd" id="6_k4cq3"]
+[ext_resource type="Script" uid="uid://b6xsbfeydef0j" path="res://GUI/マップ/マップ.gd" id="6_yigfk"]
+[ext_resource type="Texture2D" uid="uid://dpkvi8bjcal46" path="res://GUI/マップ/背景.jpg" id="7_ww5xr"]
+[ext_resource type="AudioStream" uid="uid://bmdh4p8hfaln7" path="res://GUI/マップ/データ表示2.mp3" id="8_bicwp"]
 
 [node name="Control" type="Control" unique_id=2117861670 node_paths=PackedStringArray("ムービー中非表示リスト") groups=["UI"]]
 layout_mode = 3
@@ -63,4 +67,43 @@ layout_mode = 1
 layout_mode = 1
 
 [node name="画面フェード" parent="." unique_id=298488208 instance=ExtResource("5_ww5xr")]
+visible = false
 layout_mode = 1
+
+[node name="マップ" type="Control" parent="." unique_id=1643835536]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_yigfk")
+
+[node name="演出用テクスチャ" type="TextureRect" parent="マップ" unique_id=1775785465]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(63.39, 0)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+texture = ExtResource("7_ww5xr")
+
+[node name="Node" type="Node" parent="マップ" unique_id=546437393]
+script = ExtResource("6_k4cq3")
+
+[node name="SubViewport" type="SubViewport" parent="マップ/Node" unique_id=1828500286]
+transparent_bg = true
+
+[node name="Camera3D" type="Camera3D" parent="マップ/Node/SubViewport" unique_id=181821909]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+projection = 1
+size = 32.0
+far = 4309.75
+
+[node name="オーディオ" type="AudioStreamPlayer" parent="マップ" unique_id=1256273]
+stream = ExtResource("8_bicwp")
+volume_db = -15.0
+bus = &"効果音"

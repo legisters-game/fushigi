@@ -1,10 +1,20 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://clhq5oph47837"]
 
 [ext_resource type="Texture2D" uid="uid://boxhv71f24ymp" path="res://1/都市3d仮_ice.png" id="1_82qtb"]
+[ext_resource type="Texture2D" uid="uid://bi2hlhkqe6fv2" path="res://マテリアル/鏡面反射/ice_n.png" id="2_435kd"]
+[ext_resource type="Texture2D" uid="uid://dtp5scf4w5bp5" path="res://マテリアル/立体補間/ice_a.png" id="3_60jh4"]
 
 [resource]
 resource_name = "minecraft_block-ice"
 albedo_texture = ExtResource("1_82qtb")
 metallic = 1.0
-roughness = 0.5
+metallic_texture = ExtResource("3_60jh4")
+metallic_texture_channel = 1
+roughness_texture = ExtResource("3_60jh4")
+normal_enabled = true
+normal_texture = ExtResource("2_435kd")
+ao_enabled = true
+ao_light_affect = 1.0
+ao_texture = ExtResource("2_435kd")
+ao_texture_channel = 2
 texture_filter = 2

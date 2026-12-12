@@ -1,10 +1,19 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://f2e5dbewx8d2"]
 
 [ext_resource type="Texture2D" uid="uid://q6r6nprldqj0" path="res://1/都市3d仮_stripped_oak_log.png" id="1_3c2ym"]
+[ext_resource type="Texture2D" uid="uid://ci3tvch43a6q4" path="res://マテリアル/鏡面反射/stripped_oak_log_n.png" id="2_6ix2k"]
+[ext_resource type="Texture2D" uid="uid://bmi7uvy1ag4vh" path="res://マテリアル/立体補間/stripped_oak_log_a.png" id="3_m6f0v"]
 
 [resource]
 resource_name = "minecraft_block-stripped_oak_log"
 albedo_texture = ExtResource("1_3c2ym")
 metallic = 1.0
-roughness = 0.5
+metallic_texture = ExtResource("3_m6f0v")
+metallic_texture_channel = 1
+roughness_texture = ExtResource("3_m6f0v")
+normal_enabled = true
+normal_texture = ExtResource("2_6ix2k")
+ao_enabled = true
+ao_texture = ExtResource("2_6ix2k")
+ao_texture_channel = 2
 texture_filter = 2

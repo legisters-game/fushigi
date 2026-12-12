@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cka4um77qarw1"]
+
+[ext_resource type="Script" uid="uid://d1ca1wkgfch8e" path="res://街チャンク処理/パーツ/レベルエリアゲート_外部.gd" id="1_6ombf"]
+
+[node name="レベルゲート" type="Area3D" unique_id=1487963978]
+monitorable = false
+script = ExtResource("1_6ombf")
+"アクセスレベル" = "C:/Users/takum/OneDrive/ドキュメント/ミュージアムエクスポート/レジミュージアム.exe"
+"移動時間" = 1.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

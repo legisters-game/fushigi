@@ -24,38 +24,38 @@ nav_agent = NodePath("NavigationAgent3D")
 [node name="CollisionShape3D2" parent="." index="1" unique_id=644918341]
 transform = Transform3D(-1, -8.742277e-08, 3.8213705e-15, 0, -4.3711385e-08, -0.9999999, 8.742278e-08, -0.9999999, 4.3711385e-08, 0, 0.564, 0.392)
 
-[node name="モデル" parent="原点" parent_id_path=PackedInt32Array(1394227668) index="0" unique_id=652042102 node_paths=PackedStringArray("顔") instance=ExtResource("2_ca5t0")]
+[node name="モデル" parent="原点" parent_id_path=PackedInt32Array(1394227668) index="0" unique_id=652042102 instance=ExtResource("2_ca5t0")]
 transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 0.5933438, 0)
 visibility_parent = NodePath("../../MeshInstance3D")
-"顔" = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton/head/Head")
 
 [node name="GeneralSkeleton" parent="原点/モデル/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(652042102, 231553116) index="0" unique_id=1885119474]
 bones/1/rotation = Quaternion(0, 0, 0, 1)
-bones/11/rotation = Quaternion(-0.029155474, -0.13533261, 0.030076887, 0.9899144)
-bones/12/rotation = Quaternion(0.02019406, -0.0110204965, -0.016506277, 0.9995991)
-bones/13/rotation = Quaternion(-0.10331138, 0.022444563, 0.009139956, 0.9943539)
-bones/41/rotation = Quaternion(0.020218717, -0.009825255, -0.016730936, 0.9996073)
-bones/42/rotation = Quaternion(0.5258239, -0.4599448, -0.56967384, -0.4329339)
-bones/43/rotation = Quaternion(-0.013485374, 0.82251585, -0.5648216, 0.065288156)
-bones/44/rotation = Quaternion(0.16895965, 0.68662417, -0.16895953, 0.68662417)
-bones/45/rotation = Quaternion(0.010629365, -0.80735123, -0.011929898, 0.58985484)
-bones/46/rotation = Quaternion(0.5183384, 0.46109432, 0.58973676, -0.41343433)
-bones/47/rotation = Quaternion(-0.06325359, 0.8422697, -0.53524053, -0.009914251)
-bones/48/rotation = Quaternion(0.1422101, -0.6926589, 0.14220986, 0.6926588)
-bones/49/rotation = Quaternion(0.07275415, 0.79544055, -0.008588922, 0.6015875)
-bones/51/rotation = Quaternion(-0.06867803, 0.1363519, 0.9846188, 0.084954984)
-bones/52/rotation = Quaternion(0.010696115, 0.96232677, -0.26488215, 0.060418233)
-bones/53/rotation = Quaternion(0.014362382, 0.0936371, 0.9903542, 0.10111628)
-bones/54/rotation = Quaternion(-0.0072828587, 0.97481287, -0.21022432, 0.07411184)
+bones/11/position = Vector3(5.563135e-15, 2.4317237e-22, -2.4317156e-22)
+bones/11/rotation = Quaternion(-0.0074865813, -0.121731326, 0.024075868, 0.9922429)
+bones/12/rotation = Quaternion(-0.048602246, -0.013430095, -0.011357334, 0.9986634)
+bones/13/rotation = Quaternion(-0.05381239, 0.015894346, 0.0102846855, 0.99837166)
+bones/41/rotation = Quaternion(-0.048733074, -0.013733415, -0.010375199, 0.99866354)
+bones/42/rotation = Quaternion(0.5151833, -0.4799204, -0.5385654, -0.46282813)
+bones/43/rotation = Quaternion(0.09212633, 0.7784477, -0.61256635, 0.10146072)
+bones/44/rotation = Quaternion(0.1705836, 0.6862226, -0.17058313, 0.6862224)
+bones/45/rotation = Quaternion(0.0029789375, -0.79284704, -0.029017463, 0.60872227)
+bones/46/rotation = Quaternion(0.5254685, 0.46098977, 0.5639489, -0.4396965)
+bones/47/rotation = Quaternion(-0.15906878, 0.8043122, -0.5700386, -0.053244114)
+bones/48/rotation = Quaternion(0.13599597, -0.6939057, 0.13599582, 0.6939057)
+bones/49/rotation = Quaternion(0.0627783, 0.77778, 0.02377617, 0.62494147)
+bones/51/rotation = Quaternion(-0.066215836, 0.13529669, 0.9859611, 0.07204952)
+bones/52/rotation = Quaternion(0.009271403, 0.9697564, -0.24056876, 0.04016379)
+bones/53/rotation = Quaternion(0.01603026, 0.102742866, 0.9908538, 0.08599894)
+bones/54/rotation = Quaternion(-0.006681819, 0.97687525, -0.19932759, 0.07706322)
 
 [node name="R_Pupils_001" parent="原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="0" unique_id=793088975]
-transform = Transform3D(-0.0068679154, -0.24823742, -0.96867484, -0.97538203, 0.21518312, -0.04822843, 0.2204146, 0.9444969, -0.24360423, -0.15989839, 1.0037582, 0.12659377)
+transform = Transform3D(-0.008445729, -0.23881435, -0.9710285, -0.9762308, 0.2122786, -0.04371674, 0.21656877, 0.9475787, -0.23493084, -0.14357801, 1.0024798, 0.112157844)
 
 [node name="L_Pupils_001" parent="原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="1" unique_id=718024765]
-transform = Transform3D(-0.0068679154, -0.24823742, -0.96867484, -0.97538203, 0.21518312, -0.04822843, 0.2204146, 0.9444969, -0.24360423, 0.017369105, 1.012584, 0.17117333)
+transform = Transform3D(-0.008445729, -0.23881435, -0.9710285, -0.9762308, 0.2122786, -0.04371674, 0.21656877, 0.9475787, -0.23493084, 0.034120202, 1.01048, 0.15515016)
 
 [node name="head" parent="原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="2" unique_id=526805165]
-transform = Transform3D(0.96867484, 0.0068679154, -0.24823742, 0.04822843, 0.97538203, 0.21518312, 0.24360423, -0.2204146, 0.9444969, -0.030350287, 0.73047763, -0.030670047)
+transform = Transform3D(0.9710285, 0.008445729, -0.23881435, 0.04371674, 0.9762308, 0.2122786, 0.23493084, -0.21656877, 0.9475787, -0.016477024, 0.729365, -0.047374297)
 
 [node name="会話ガイドボタン" parent="原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="3" unique_id=1392688736 instance=ExtResource("5_2i2rm")]
 transform = Transform3D(1.167694, -0.091778725, 0.11023214, 0.115598194, 1.137406, -0.2775373, -0.084920734, 0.286298, 1.1379386, -0.06088526, 0.62453675, 0.01783581)
@@ -66,7 +66,7 @@ anim_player = NodePath("../原点/モデル/AnimationPlayer")
 "parameters/動き/blend_position" = Vector2(0, 0)
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." index="8" unique_id=1913402360]
-path_desired_distance = 2.0
+path_desired_distance = 0.1
 target_desired_distance = 0.1
 path_postprocessing = 2
 debug_enabled = true

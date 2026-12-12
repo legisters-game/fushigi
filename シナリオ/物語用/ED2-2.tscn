@@ -1,0 +1,568 @@
+[gd_scene format=3 uid="uid://dg1ikjo6iigkr"]
+
+[ext_resource type="PackedScene" uid="uid://blg0wki80emvo" path="res://シナリオ/演出基盤.tscn" id="1_3agr6"]
+[ext_resource type="PackedScene" uid="uid://deciibx8u6hla" path="res://エンティティ/プレイヤー/model/変身後リアル/モデル変身後リアル.tscn" id="2_jl4qb"]
+
+[sub_resource type="Animation" id="Animation_flexk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("オブジェクト中心/モデル変身後リアル/metarig:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/モデル変身後リアル/Camera3D:attributes:dof_blur_near_enabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_cp7fx"]
+resource_name = "開始"
+length = 1.9
+step = 0.1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:セリフ管理")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.6999998),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"演出終了"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/モデル変身後リアル/metarig:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.3),
+"transitions": PackedFloat32Array(1, 0.29730198, 1),
+"update": 0,
+"values": [Vector3(0.008726646, -3.1415927, 0), Vector3(0.008726646, -3.1415927, 0), Vector3(0.02617994, 0, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("オブジェクト中心/モデル変身後リアル/Camera3D")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"make_current"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("オブジェクト中心/モデル変身後リアル/Camera3D:attributes:dof_blur_near_enabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.6, 0.9853695, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l67yi"]
+_data = {
+&"RESET": SubResource("Animation_flexk"),
+&"開始": SubResource("Animation_cp7fx")
+}
+
+[sub_resource type="Animation" id="Animation_jl4qb"]
+resource_name = "Iポーズ"
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("metarig/GeneralSkeleton:Hips")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("metarig/GeneralSkeleton:Spine")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -4.927839e-11, 3.3891032e-13, -8.6006945e-17, 1)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("metarig/GeneralSkeleton:Chest")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -8.988642e-14, 1.8130775e-09, -2.235083e-10, 1)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("metarig/GeneralSkeleton:UpperChest")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0, -6.821209e-13, 3.694822e-12, 1)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("metarig/GeneralSkeleton:Neck")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 8.6736174e-19, -1.4210855e-14, -3.637979e-12, 1)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("metarig/GeneralSkeleton:Head")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/6/type = "rotation_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("metarig/GeneralSkeleton:LeftShoulder")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0.5, 0.5, 0.5, -0.5)
+tracks/7/type = "rotation_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("metarig/GeneralSkeleton:LeftUpperArm")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, -2.3372546e-07, 0.78404695, -0.6207015, -2.1436547e-07)
+tracks/8/type = "rotation_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("metarig/GeneralSkeleton:LeftLowerArm")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, -3.161014e-08, -0.7071067, -3.161014e-08, 0.7071068)
+tracks/9/type = "rotation_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("metarig/GeneralSkeleton:LeftHand")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 2.1418122e-08, 0.70710677, -2.0728725e-08, 0.70710677)
+tracks/10/type = "rotation_3d"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("metarig/GeneralSkeleton:hand.L.001")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/11/type = "rotation_3d"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("metarig/GeneralSkeleton:LeftLittleProximal")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, 1, 2.9802322e-08, -2.9802322e-08, 2.3841858e-07, 1)
+tracks/12/type = "rotation_3d"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("metarig/GeneralSkeleton:LeftLittleIntermediate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, 1, 0, -5.9604645e-08, 0, 1)
+tracks/13/type = "rotation_3d"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("metarig/GeneralSkeleton:LeftLittleDistal")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = PackedFloat32Array(0, 1, 4.4703494e-08, 1.4901165e-08, -1.4901165e-08, 1)
+tracks/14/type = "rotation_3d"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("metarig/GeneralSkeleton:hand.L.005")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/15/type = "rotation_3d"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("metarig/GeneralSkeleton:LeftRingProximal")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = PackedFloat32Array(0, 1, 2.9802322e-08, -2.9802322e-08, 2.3841858e-07, 1)
+tracks/16/type = "rotation_3d"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("metarig/GeneralSkeleton:LeftRingIntermediate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = PackedFloat32Array(0, 1, 0, 5.9604645e-08, -4.4703484e-08, 1)
+tracks/17/type = "rotation_3d"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("metarig/GeneralSkeleton:LeftRingDistal")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = PackedFloat32Array(0, 1, 0, 1.4901161e-08, 1.4901161e-08, 1)
+tracks/18/type = "rotation_3d"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("metarig/GeneralSkeleton:hand.L.009")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/19/type = "rotation_3d"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("metarig/GeneralSkeleton:LeftMiddleProximal")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = PackedFloat32Array(0, 1, 2.9802322e-08, -2.9802322e-08, 2.3841858e-07, 1)
+tracks/20/type = "rotation_3d"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("metarig/GeneralSkeleton:LeftMiddleIntermediate")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = PackedFloat32Array(0, 1, 0, 1.4901161e-08, 0, 1)
+tracks/21/type = "rotation_3d"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("metarig/GeneralSkeleton:LeftMiddleDistal")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = PackedFloat32Array(0, 1, 0, 1.4901161e-08, 0, 1)
+tracks/22/type = "rotation_3d"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("metarig/GeneralSkeleton:hand.L.013")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/23/type = "rotation_3d"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("metarig/GeneralSkeleton:LeftIndexProximal")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = PackedFloat32Array(0, 1, 2.9802322e-08, -2.9802322e-08, 2.3841858e-07, 1)
+tracks/24/type = "rotation_3d"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("metarig/GeneralSkeleton:LeftIndexIntermediate")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = PackedFloat32Array(0, 1, 0, 1.4901161e-08, 0, 1)
+tracks/25/type = "rotation_3d"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("metarig/GeneralSkeleton:LeftIndexDistal")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = PackedFloat32Array(0, 1, -2.9802322e-08, 0, 0, 1)
+tracks/26/type = "rotation_3d"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("metarig/GeneralSkeleton:LeftThumbMetacarpal")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = PackedFloat32Array(0, 1, -0.2141869, 0.67388725, 0.21418682, 0.67388725)
+tracks/27/type = "rotation_3d"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("metarig/GeneralSkeleton:LeftThumbProximal")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = PackedFloat32Array(0, 1, -2.9802322e-08, 1.490116e-08, -2.9802322e-08, 1)
+tracks/28/type = "rotation_3d"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("metarig/GeneralSkeleton:LeftThumbDistal")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = PackedFloat32Array(0, 1, 1.4901163e-08, -1.4901163e-08, 2.9802326e-08, 1)
+tracks/29/type = "rotation_3d"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("metarig/GeneralSkeleton:RightShoulder")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = PackedFloat32Array(0, 1, 0.5, -0.5, -0.5, -0.5)
+tracks/30/type = "rotation_3d"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("metarig/GeneralSkeleton:RightUpperArm")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = PackedFloat32Array(0, 1, 5.56137e-09, 0.7933534, -0.60876137, 1.2969418e-08)
+tracks/31/type = "rotation_3d"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("metarig/GeneralSkeleton:RightLowerArm")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = PackedFloat32Array(0, 1, 1.0536712e-08, 0.7071068, -3.161014e-08, 0.7071067)
+tracks/32/type = "rotation_3d"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("metarig/GeneralSkeleton:RightHand")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = PackedFloat32Array(0, 1, -7.1240724e-09, -0.70710677, 7.1240724e-09, 0.70710677)
+tracks/33/type = "rotation_3d"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("metarig/GeneralSkeleton:hand.R.001")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/34/type = "rotation_3d"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("metarig/GeneralSkeleton:RightLittleProximal")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = PackedFloat32Array(0, 1, -4.4703484e-08, 4.4703484e-08, 0, 1)
+tracks/35/type = "rotation_3d"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("metarig/GeneralSkeleton:RightLittleIntermediate")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = PackedFloat32Array(0, 1, -1.4901161e-08, 0, 1.4901161e-08, 1)
+tracks/36/type = "rotation_3d"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("metarig/GeneralSkeleton:RightLittleDistal")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/37/type = "rotation_3d"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("metarig/GeneralSkeleton:hand.R.005")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/38/type = "rotation_3d"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("metarig/GeneralSkeleton:RightRingProximal")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = PackedFloat32Array(0, 1, -4.4703484e-08, 4.4703484e-08, 0, 1)
+tracks/39/type = "rotation_3d"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("metarig/GeneralSkeleton:RightRingIntermediate")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = PackedFloat32Array(0, 1, -1.4901161e-08, 0, 1.4901161e-08, 1)
+tracks/40/type = "rotation_3d"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("metarig/GeneralSkeleton:RightRingDistal")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = PackedFloat32Array(0, 1, 4.470349e-08, -1.4901163e-08, 2.9802326e-08, 1)
+tracks/41/type = "rotation_3d"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("metarig/GeneralSkeleton:hand.R.009")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/42/type = "rotation_3d"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("metarig/GeneralSkeleton:RightMiddleProximal")
+tracks/42/interp = 1
+tracks/42/loop_wrap = true
+tracks/42/keys = PackedFloat32Array(0, 1, -4.4703484e-08, 4.4703484e-08, 0, 1)
+tracks/43/type = "rotation_3d"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("metarig/GeneralSkeleton:RightMiddleIntermediate")
+tracks/43/interp = 1
+tracks/43/loop_wrap = true
+tracks/43/keys = PackedFloat32Array(0, 1, 0, 2.9802322e-08, 0, 1)
+tracks/44/type = "rotation_3d"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("metarig/GeneralSkeleton:RightMiddleDistal")
+tracks/44/interp = 1
+tracks/44/loop_wrap = true
+tracks/44/keys = PackedFloat32Array(0, 1, 0, 2.9802322e-08, 0, 1)
+tracks/45/type = "rotation_3d"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("metarig/GeneralSkeleton:hand.R.013")
+tracks/45/interp = 1
+tracks/45/loop_wrap = true
+tracks/45/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/46/type = "rotation_3d"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("metarig/GeneralSkeleton:RightIndexProximal")
+tracks/46/interp = 1
+tracks/46/loop_wrap = true
+tracks/46/keys = PackedFloat32Array(0, 1, -4.4703484e-08, 4.4703484e-08, 0, 1)
+tracks/47/type = "rotation_3d"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("metarig/GeneralSkeleton:RightIndexIntermediate")
+tracks/47/interp = 1
+tracks/47/loop_wrap = true
+tracks/47/keys = PackedFloat32Array(0, 1, 2.9802322e-08, -2.9802322e-08, 1.8328428e-06, 1)
+tracks/48/type = "rotation_3d"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("metarig/GeneralSkeleton:RightIndexDistal")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = PackedFloat32Array(0, 1, 1.4901161e-08, 2.9802322e-08, 5.9604645e-08, 1)
+tracks/49/type = "rotation_3d"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("metarig/GeneralSkeleton:RightThumbMetacarpal")
+tracks/49/interp = 1
+tracks/49/loop_wrap = true
+tracks/49/keys = PackedFloat32Array(0, 1, -0.21418673, -0.67388725, -0.2141867, 0.67388725)
+tracks/50/type = "rotation_3d"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("metarig/GeneralSkeleton:RightThumbProximal")
+tracks/50/interp = 1
+tracks/50/loop_wrap = true
+tracks/50/keys = PackedFloat32Array(0, 1, -1.4901163e-08, 4.440893e-16, -2.9802326e-08, 1)
+tracks/51/type = "rotation_3d"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("metarig/GeneralSkeleton:RightThumbDistal")
+tracks/51/interp = 1
+tracks/51/loop_wrap = true
+tracks/51/keys = PackedFloat32Array(0, 1, -4.4703473e-08, -1.4901158e-08, 0, 1)
+tracks/52/type = "rotation_3d"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath("metarig/GeneralSkeleton:pelvis.L")
+tracks/52/interp = 1
+tracks/52/loop_wrap = true
+tracks/52/keys = PackedFloat32Array(0, 1, 0.13917208, 0.61951464, 0.6539602, -0.4113013)
+tracks/53/type = "rotation_3d"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("metarig/GeneralSkeleton:pelvis.R")
+tracks/53/interp = 1
+tracks/53/loop_wrap = true
+tracks/53/keys = PackedFloat32Array(0, 1, -0.16488394, 0.60422796, 0.6509235, 0.42897606)
+tracks/54/type = "rotation_3d"
+tracks/54/imported = false
+tracks/54/enabled = true
+tracks/54/path = NodePath("metarig/GeneralSkeleton:LeftUpperLeg")
+tracks/54/interp = 1
+tracks/54/loop_wrap = true
+tracks/54/keys = PackedFloat32Array(0, 1, -2.3069654e-13, 7.615461e-11, 1, -1.5279497e-10)
+tracks/55/type = "rotation_3d"
+tracks/55/imported = false
+tracks/55/enabled = true
+tracks/55/path = NodePath("metarig/GeneralSkeleton:LeftLowerLeg")
+tracks/55/interp = 1
+tracks/55/loop_wrap = true
+tracks/55/keys = PackedFloat32Array(0, 1, 0, 1, 1.8626454e-09, 1.8189896e-12)
+tracks/56/type = "rotation_3d"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("metarig/GeneralSkeleton:LeftFoot")
+tracks/56/interp = 1
+tracks/56/loop_wrap = true
+tracks/56/keys = PackedFloat32Array(0, 1, -1.3119442e-09, 0.7071068, -0.7071068, 6.636894e-10)
+tracks/57/type = "rotation_3d"
+tracks/57/imported = false
+tracks/57/enabled = true
+tracks/57/path = NodePath("metarig/GeneralSkeleton:RightUpperLeg")
+tracks/57/interp = 1
+tracks/57/loop_wrap = true
+tracks/57/keys = PackedFloat32Array(0, 1, -2.1037824e-13, -3.8950704e-10, 1, 6.184496e-11)
+tracks/58/type = "rotation_3d"
+tracks/58/imported = false
+tracks/58/enabled = true
+tracks/58/path = NodePath("metarig/GeneralSkeleton:RightLowerLeg")
+tracks/58/interp = 1
+tracks/58/loop_wrap = true
+tracks/58/keys = PackedFloat32Array(0, 1, 0, 1, 1.8626454e-09, 1.8189896e-12)
+tracks/59/type = "rotation_3d"
+tracks/59/imported = false
+tracks/59/enabled = true
+tracks/59/path = NodePath("metarig/GeneralSkeleton:RightFoot")
+tracks/59/interp = 1
+tracks/59/loop_wrap = true
+tracks/59/keys = PackedFloat32Array(0, 1, 1.0958593e-09, 0.7071067, -0.7071068, 7.665871e-10)
+tracks/60/type = "rotation_3d"
+tracks/60/imported = false
+tracks/60/enabled = true
+tracks/60/path = NodePath("metarig/GeneralSkeleton:neutral_bone")
+tracks/60/interp = 1
+tracks/60/loop_wrap = true
+tracks/60/keys = PackedFloat32Array(0, 1, -0.70710677, 0, 0, 0.70710677)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_flexk"]
+_data = {
+&"Iポーズ": SubResource("Animation_jl4qb")
+}
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_lgpgq"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 1.71
+dof_blur_near_distance = 0.57
+dof_blur_near_transition = -1.0
+dof_blur_amount = 0.23
+
+[node name="演出基盤" unique_id=854987473 instance=ExtResource("1_3agr6")]
+"表示チャンク" = Array[String](["uid://bquk5np5h6bcp", "uid://c275pgjaskd22", "uid://diei7bi4xbe7s", "uid://dern5ym5fk3v", "uid://cnb30g1fvobjf", "uid://cgqb5idijloc1", "uid://blmeex0lgt1h0", "uid://2at6wo8xtm2q", "uid://b4lufcu7mmsmp", "uid://boqodcxr22pc6", "uid://y3s8v80wrcxj", "uid://pfhe8iewxrq8", "uid://bmduaxqeo7fhq", "uid://c3vndidk5sjxg", "uid://dhf60otjcqsb1", "uid://wcdfeyq2cfjt", "uid://srl1f87bbrju"])
+
+[node name="AnimationPlayer" parent="." index="2" unique_id=341811062]
+libraries/ = SubResource("AnimationLibrary_l67yi")
+
+[node name="オブジェクト中心" parent="." index="3" unique_id=610700827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.80891, -0.79488873, -277.1027)
+
+[node name="演出カメラ" parent="オブジェクト中心" index="0" unique_id=1454396540]
+transform = Transform3D(-0.9692643, 0.0009459974, -0.2460198, 0, 0.9999926, 0.0038451802, 0.24602161, 0.003726996, -0.9692572, -1.5688477, 2.4895687, -2.6782227)
+
+[node name="モデル変身後リアル" parent="オブジェクト中心" index="3" unique_id=1568459967 instance=ExtResource("2_jl4qb")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5055923, 0, 1.9238281)
+
+[node name="モデルアニメーション" parent="オブジェクト中心/モデル変身後リアル" index="0" unique_id=693588934]
+"libraries/外部" = SubResource("AnimationLibrary_flexk")
+autoplay = &"外部/Iポーズ"
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/モデル変身後リアル/metarig" parent_id_path=PackedInt32Array(1568459967, 1840881477) index="0" unique_id=773163326]
+bones/7/position = Vector3(-0.110581264, 0.27743888, -0.057601955)
+bones/30/position = Vector3(0.11187036, 0.25536057, -0.057601184)
+
+[node name="Camera3D" type="Camera3D" parent="オブジェクト中心/モデル変身後リアル" index="2" unique_id=632573450]
+transform = Transform3D(1, 9.688271e-10, 1.07398535e-11, -9.688271e-10, 0.99975437, 0.02216418, 1.0736301e-11, -0.02216418, 0.99975437, -0.05404663, 1.7156069, 0.41854095)
+attributes = SubResource("CameraAttributesPractical_lgpgq")
+current = true
+fov = 50.0
+
+[editable path="オブジェクト中心/モデル変身後リアル"]
+[editable path="オブジェクト中心/モデル変身後リアル/metarig/GeneralSkeleton/ボーン追従/blockbench_export"]

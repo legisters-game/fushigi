@@ -7,13 +7,18 @@
 [ext_resource type="PackedScene" uid="uid://uknsp7tmjptt" path="res://街チャンク処理/パーツ/オクルージョンカリング.tscn" id="5_t1dmk"]
 [ext_resource type="ArrayOccluder3D" uid="uid://b1o6pu7s6osda" path="res://街チャンク処理/街オクルージョン/240,-432.occ" id="6_ttjbk"]
 
+[sub_resource type="NavigationMesh" id="NavigationMesh_g8dpb"]
+filter_baking_aabb = AABB(0, 6.875, 0, 42.35, 22.645, 14.15)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_jy1ms"]
 size = Vector3(3.2000008, 4, 0.30000997)
 
 [node name="240,-432,a" type="NavigationRegion3D" unique_id=962074949]
+navigation_mesh = SubResource("NavigationMesh_g8dpb")
 
 [node name="240,-432,a" type="MeshInstance3D" parent="." unique_id=382871652]
 transform = Transform3D(16, 0, 0, 0, -6.993822e-07, -16, 0, 16, -6.993822e-07, 0, 0, 0)
+layers = 1025
 mesh = ExtResource("1_ng846")
 script = ExtResource("2_kiuwa")
 "メタ情報" = 2

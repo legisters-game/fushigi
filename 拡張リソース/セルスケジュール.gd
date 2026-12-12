@@ -10,7 +10,7 @@ class_name セルスケジュール extends Resource
 @export_subgroup("オプション")
 @export_file("*.tscn") var ディメンション:String=""
 @export_range(0,100) var ディメンションオブジェクト番号:int
-@export var アニメーション:String
+@export var アニメーション:特殊アニメオブジェクト
 
 
 

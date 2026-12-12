@@ -5,7 +5,7 @@ class_name 演出モデルクラス
 @export var NPCオーバーライド:スケジュール管理クラス.NPC
 @export var プレイヤーの見た目をジャック:bool
 @export var 子を隠す:bool
-
+@onready var 大元:Node3D=$"R-G MC Rig MoCap v1_0"
 var 引き継ぎ_追従:Array[BoneAttachment3D]
 #@export_tool_button("キャストオフ") var グロー=
 # Called when the node enters the scene tree for the first time.
@@ -65,6 +65,8 @@ func プレイヤーにオーバーライド()->void:
 					消すノード.get_parent().remove_child(消すノード)
 					モデル依存名=消すノード.name
 					消すノード.queue_free()
+			if 大元:大元.queue_free()
+			await RenderingServer.frame_pre_draw
 			var 追加ノード:Node3D=欲しいノード
 			欲しいノード.get_parent().remove_child(欲しいノード)
 			add_child(追加ノード)
@@ -129,9 +131,11 @@ func キャラクターオーバーライド()->void:
 					if 消すノード.has_node("GeneralSkeleton"):
 						消すノード.get_node("GeneralSkeleton").unique_name_in_owner = false
 					消すノード.queue_free()
+			if 大元:大元.queue_free()
+			await RenderingServer.frame_pre_draw
 			var 追加ノード:Node3D=欲しいノード.duplicate(DuplicateFlags.DUPLICATE_USE_INSTANTIATION)
 			add_child(追加ノード)
-			
+			追加ノード.name="R-G MC Rig MoCap v1_0"
 			追加ノード.owner=$AnimationPlayer.owner
 			for 子:Node in 追加ノード.get_children():
 				子.owner=$AnimationPlayer.owner
@@ -152,8 +156,7 @@ func キャラクターオーバーライド()->void:
 			#$AnimationPlayer.reset_section()
 			
 			$AnimationPlayer.clear_caches()
-			
-		
+
 
 
 func アニメーション用IKノード取得()->Array[Node]:

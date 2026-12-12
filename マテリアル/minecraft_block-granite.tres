@@ -1,10 +1,19 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://cgmjrvbjnap6f"]
 
 [ext_resource type="Texture2D" uid="uid://rmf8m80mq7ic" path="res://1/都市3d仮_granite.png" id="1_jluje"]
+[ext_resource type="Texture2D" uid="uid://dcaf2gvvouy4f" path="res://マテリアル/鏡面反射/granite_n.png" id="2_l5j68"]
+[ext_resource type="Texture2D" uid="uid://d3ciu15tf612w" path="res://マテリアル/立体補間/granite_a.png" id="3_ee6lc"]
 
 [resource]
 resource_name = "minecraft_block-granite"
 albedo_texture = ExtResource("1_jluje")
 metallic = 1.0
-roughness = 0.5
+metallic_texture = ExtResource("3_ee6lc")
+metallic_texture_channel = 1
+roughness_texture = ExtResource("3_ee6lc")
+normal_enabled = true
+normal_texture = ExtResource("2_l5j68")
+ao_enabled = true
+ao_texture = ExtResource("2_l5j68")
+ao_texture_channel = 2
 texture_filter = 2

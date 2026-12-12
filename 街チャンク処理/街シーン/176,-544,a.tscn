@@ -12,6 +12,7 @@ size = Vector3(7.9999995, 0.79999924, 0.45000005)
 
 [node name="176,-544,a" type="MeshInstance3D" parent="." unique_id=477151948]
 transform = Transform3D(16, 0, 0, 0, -6.993822e-07, -16, 0, 16, -6.993822e-07, 0, 0, 0)
+layers = 1025
 mesh = ExtResource("1_2os6y")
 script = ExtResource("2_3m35y")
 "メタ情報" = 10

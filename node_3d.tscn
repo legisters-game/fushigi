@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://g3hku684m62q" path="res://ワールド/時間太陽.tscn" id="1_g3783"]
 [ext_resource type="Script" uid="uid://bkyis8py715oh" path="res://街チャンク処理/全体制御.gd" id="1_yoow5"]
-[ext_resource type="Resource" uid="uid://dxp01ejlp5maj" path="res://シナリオ/シナリオシーン/プロローグ_温泉/ミッション/温泉から出る.tres" id="2_vmvb8"]
+[ext_resource type="Resource" uid="uid://dutmtmlcw8may" path="res://シナリオ/シナリオシーン/プロローグ就寝/ミッション/キャンプに行く.tres" id="2_4i7mf"]
 [ext_resource type="Texture2D" uid="uid://tw5f5apsusr5" path="res://ワールド/星テクスチャ.tres" id="2_yoow5"]
 [ext_resource type="PackedScene" uid="uid://6jh6664vjvwy" path="res://街チャンク処理/都市3d仮.tscn" id="4_ealrb"]
 [ext_resource type="Script" uid="uid://jbipv512vlpt" path="res://拡張リソース/ワールド光源.gd" id="4_vmvb8"]
@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" uid="uid://c55qafle272gq" path="res://エンティティ/表情管理/わでいど/わでいど.png" id="28_vmvb8"]
 [ext_resource type="Resource" uid="uid://c3pi3kffcft0g" path="res://セリフ/ボイスセリフ.tres" id="29_g4s1x"]
 [ext_resource type="PackedScene" uid="uid://bsi4qrtmhdsr7" path="res://GUI/UI.tscn" id="30_pb8dk"]
+[ext_resource type="Texture2D" uid="uid://dpkvi8bjcal46" path="res://GUI/マップ/背景.jpg" id="33_4i7mf"]
 [ext_resource type="PackedScene" uid="uid://b3klsbc61uf40" path="res://アクションガイド/目的地/目的地.tscn" id="36_vmvb8"]
 [ext_resource type="PackedScene" uid="uid://buwi56bftrlec" path="res://エンティティ/プレイヤー/プレイヤー.tscn" id="207_ccj11"]
 [ext_resource type="PackedScene" uid="uid://nfkdvrm1gp82" path="res://カメラ/カメラ制御.tscn" id="208_ir4n0"]
@@ -110,14 +111,6 @@ volumetric_fog_albedo = Color(0, 0, 0, 1)
 volumetric_fog_sky_affect = 0.671
 adjustment_enabled = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vmvb8"]
-resource_name = "material"
-transparency = 4
-cull_mode = 2
-albedo_texture = ExtResource("28_vmvb8")
-roughness = 0.5
-texture_filter = 0
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4i7mf"]
 resource_name = "material"
 transparency = 4
@@ -142,6 +135,22 @@ albedo_texture = ExtResource("28_vmvb8")
 roughness = 0.5
 texture_filter = 0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4s1x"]
+resource_name = "material"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("28_vmvb8")
+roughness = 0.5
+texture_filter = 0
+
+[sub_resource type="Environment" id="Environment_wn7l5"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+adjustment_enabled = true
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_b5jwi"]
+viewport_path = NodePath("Control/Control/Node/SubViewport")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ajunh"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_um0fc"]
@@ -151,22 +160,22 @@ subdivide_width = 20
 subdivide_depth = 20
 center_offset = Vector3(0, 0.622, 0)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4s1x"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pf4ct"]
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("209_yj0qq")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pf4ct"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5w2ad"]
 resource_name = "R_eye_color"
 cull_mode = 2
 albedo_texture = ExtResource("209_yj0qq")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5w2ad"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8p5mg"]
 resource_name = "L_eye_color"
 cull_mode = 2
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("209_yj0qq")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8p5mg"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dsgk7"]
 resource_name = "material_0"
 transparency = 4
 albedo_texture = ExtResource("209_yj0qq")
@@ -175,15 +184,6 @@ texture_filter = 0
 texture_repeat = false
 grow_amount = 6.684
 proximity_fade_distance = 1925.62
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dsgk7"]
-resource_name = "Skin"
-transparency = 4
-vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("209_yj0qq")
-metallic_specular = 0.0
-texture_filter = 2
-grow = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_72tv7"]
 resource_name = "Skin"
@@ -204,6 +204,15 @@ texture_filter = 2
 grow = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s7uix"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("209_yj0qq")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4hyfj"]
 resource_name = "Skin_Head_only"
 transparency = 4
 cull_mode = 2
@@ -212,20 +221,11 @@ albedo_texture = ExtResource("209_yj0qq")
 roughness = 0.9
 texture_filter = 2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4hyfj"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8d0ks"]
 resource_name = "Mouse"
 cull_mode = 2
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("209_yj0qq")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8d0ks"]
-resource_name = "Skin"
-transparency = 4
-vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("209_yj0qq")
-metallic_specular = 0.0
-texture_filter = 2
-grow = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8kg7c"]
 resource_name = "Skin"
@@ -248,6 +248,15 @@ grow = true
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ykyjb"]
 resource_name = "Skin"
 transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("209_yj0qq")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sivbr"]
+resource_name = "Skin"
+transparency = 4
 cull_mode = 2
 vertex_color_use_as_albedo = true
 albedo_color = Color(0, 0, 0, 1)
@@ -255,7 +264,7 @@ albedo_texture = ExtResource("209_yj0qq")
 roughness = 0.9
 texture_filter = 2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sivbr"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4yprr"]
 resource_name = "Skin"
 transparency = 4
 vertex_color_use_as_albedo = true
@@ -264,7 +273,7 @@ metallic_specular = 0.0
 texture_filter = 2
 grow = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4yprr"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ofy4"]
 resource_name = "Skin.004"
 transparency = 4
 cull_mode = 2
@@ -272,15 +281,6 @@ diffuse_mode = 2
 albedo_texture = ExtResource("209_yj0qq")
 roughness = 0.9
 texture_filter = 2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ofy4"]
-resource_name = "Skin"
-transparency = 4
-vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("209_yj0qq")
-metallic_specular = 0.0
-texture_filter = 2
-grow = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a41ck"]
 resource_name = "Skin"
@@ -292,12 +292,6 @@ texture_filter = 2
 grow = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_alien"]
-resource_name = "Pupils(右目)"
-cull_mode = 2
-vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("209_yj0qq")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8jhw1"]
 resource_name = "Skin"
 transparency = 4
 vertex_color_use_as_albedo = true
@@ -306,7 +300,22 @@ metallic_specular = 0.0
 texture_filter = 2
 grow = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8jhw1"]
+resource_name = "Pupils(右目)"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("209_yj0qq")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_if4ww"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("209_yj0qq")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brp11"]
 resource_name = "Skin.003"
 transparency = 4
 albedo_texture = ExtResource("209_yj0qq")
@@ -315,7 +324,7 @@ texture_filter = 2
 
 [node name="Node3d" type="Node3D" unique_id=2085154183 groups=["全体制御"]]
 script = ExtResource("1_yoow5")
-"実験" = ExtResource("2_vmvb8")
+"実験" = ExtResource("2_4i7mf")
 
 [node name="時間太陽" parent="." unique_id=858381750 node_paths=PackedStringArray("夜月") instance=ExtResource("1_g3783")]
 transform = Transform3D(-0.012148508, 0.9789084, 0.20393795, -0.006881592, -0.20403, 0.97894037, 0.99990255, 0.010489249, 0.009215106, 0, 0, 0)
@@ -381,46 +390,45 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.15866, 25.048, 237.73334)
 "キャラ" = 14
 
 [node name="GeneralSkeleton" parent="NPC制御/わでいど/原点/slim/アーマチュア" parent_id_path=PackedInt32Array(1102978789, 1510505477, 2064962654) index="0" unique_id=1938702739]
-bones/0/position = Vector3(0, 0.48017892, 0)
-bones/0/rotation = Quaternion(-0.017020328, -0.12666118, 0.023863778, 0.99151295)
-bones/1/rotation = Quaternion(0.0009304891, 0.0004884215, -6.9891845e-05, 0.9999995)
-bones/2/rotation = Quaternion(-0.018577157, -0.010308702, -0.012259882, 0.9996991)
-bones/3/rotation = Quaternion(0.5206966, 0.4657495, 0.5653383, -0.43857157)
-bones/4/rotation = Quaternion(-0.11241488, 0.8173558, -0.563505, -0.041887272)
-bones/5/rotation = Quaternion(0.13867912, -0.69337445, 0.13867897, 0.69337445)
-bones/6/rotation = Quaternion(0.06591516, 0.7805587, 0.0185759, 0.6213198)
-bones/8/rotation = Quaternion(0.5206516, -0.47211263, -0.5460069, -0.45596942)
-bones/9/rotation = Quaternion(0.05102133, 0.7965565, -0.596932, 0.081035756)
-bones/10/rotation = Quaternion(0.17485993, 0.6851452, -0.17485999, 0.6851453)
-bones/11/rotation = Quaternion(0.010534433, -0.79165304, -0.02791392, 0.610242)
-bones/13/rotation = Quaternion(0.054892298, 0.0039853957, 0.029766168, 0.99804056)
-bones/14/rotation = Quaternion(-0.07622175, 0.01907743, 0.012996406, 0.99682367)
-bones/16/rotation = Quaternion(0.016792739, 0.10848032, 0.9897392, 0.091468245)
-bones/17/rotation = Quaternion(-0.0060471734, 0.9741145, -0.21345821, 0.074162886)
-bones/18/rotation = Quaternion(0.15759487, 0.6259535, -0.7601393, 0.07439412)
-bones/20/rotation = Quaternion(-0.0001316599, 0.99986947, 0.008209914, 0.013915259)
-bones/21/rotation = Quaternion(-0.06776835, 0.13771093, 0.9851114, 0.077452)
-bones/22/rotation = Quaternion(0.008184564, 0.9660908, -0.2526667, 0.05254782)
-bones/23/rotation = Quaternion(0.057959907, 0.6263647, -0.7773348, -0.0076520187)
-bones/25/rotation = Quaternion(1.00142486e-07, 0.9999602, 0.00893109, -9.689105e-09)
+bones/0/position = Vector3(0.0055598547, 0.4660781, 0.002671781)
+bones/0/rotation = Quaternion(-0.030090652, -0.016658973, -0.08384504, 0.9958851)
+bones/1/rotation = Quaternion(-0.023894727, -0.0072339214, 0.08451537, 0.9961094)
+bones/2/rotation = Quaternion(0.007944139, -0.0024827363, 0.022092389, 0.99972135)
+bones/3/rotation = Quaternion(0.5134981, 0.4702659, 0.5770709, -0.42680082)
+bones/4/rotation = Quaternion(-0.08825596, 0.7741143, -0.6268627, 0.0011091814)
+bones/5/rotation = Quaternion(0.1299773, -0.6950582, 0.12997724, 0.6950582)
+bones/6/rotation = Quaternion(0.058219776, 0.7945856, 0.024094313, 0.60387397)
+bones/8/rotation = Quaternion(0.52942026, -0.45532763, -0.57220924, -0.43007863)
+bones/9/rotation = Quaternion(0.02837696, 0.85174125, -0.51722294, 0.07881634)
+bones/10/rotation = Quaternion(0.17357497, 0.68547195, -0.17357479, 0.68547195)
+bones/11/rotation = Quaternion(0.011914364, -0.8004196, -0.0036126547, 0.5993107)
+bones/13/rotation = Quaternion(0.045216776, -0.0012376971, -0.052684363, 0.99758625)
+bones/14/rotation = Quaternion(-0.082950346, -0.014773878, 0.0074549383, 0.99641633)
+bones/16/rotation = Quaternion(0.057646167, 0.13385083, 0.9840257, -0.10224621)
+bones/17/rotation = Quaternion(-0.013631191, 0.9520645, -0.2994237, 0.061098598)
+bones/18/rotation = Quaternion(-0.013905324, 0.5952831, -0.8032208, 0.016765779)
+bones/20/rotation = Quaternion(8.245633e-08, 0.9999976, -0.0022258034, -9.481685e-07)
+bones/21/rotation = Quaternion(-0.07058482, 0.021128478, 0.9936756, -0.08473686)
+bones/22/rotation = Quaternion(-0.000157059, 0.98791766, -0.14690386, -0.049375344)
+bones/23/rotation = Quaternion(0.010157869, 0.64523655, -0.763482, 0.025731534)
+bones/25/rotation = Quaternion(-3.2600867e-05, 0.9999775, 0.006708738, 0.0002789045)
 
 [node name="Body" parent="NPC制御/わでいど/原点/slim/アーマチュア/GeneralSkeleton" index="0" unique_id=1523429165]
-surface_material_override/0 = SubResource("StandardMaterial3D_vmvb8")
-
-[node name="Body_outer" parent="NPC制御/わでいど/原点/slim/アーマチュア/GeneralSkeleton" index="1" unique_id=1634507990]
 surface_material_override/0 = SubResource("StandardMaterial3D_4i7mf")
 
-[node name="Face" parent="NPC制御/わでいど/原点/slim/アーマチュア/GeneralSkeleton" index="2" unique_id=410574088]
+[node name="Body_outer" parent="NPC制御/わでいど/原点/slim/アーマチュア/GeneralSkeleton" index="1" unique_id=1634507990]
 surface_material_override/0 = SubResource("StandardMaterial3D_3s0n5")
 
-[node name="Face_outer" parent="NPC制御/わでいど/原点/slim/アーマチュア/GeneralSkeleton" index="3" unique_id=1572632922]
+[node name="Face" parent="NPC制御/わでいど/原点/slim/アーマチュア/GeneralSkeleton" index="2" unique_id=410574088]
 surface_material_override/0 = SubResource("StandardMaterial3D_qpkl4")
 
-[node name="リュー" parent="NPC制御" unique_id=1245074584 node_paths=PackedStringArray("ターゲットマーカー") instance=ExtResource("27_3s0n5")]
-transform = Transform3D(1.03, 0, 0, 0, 1.03, 0, 0, 0, 1.03, 1.7190367, 0, 0)
+[node name="Face_outer" parent="NPC制御/わでいど/原点/slim/アーマチュア/GeneralSkeleton" index="3" unique_id=1572632922]
+surface_material_override/0 = SubResource("StandardMaterial3D_g4s1x")
+
+[node name="リュー" parent="NPC制御" unique_id=1245074584 instance=ExtResource("27_3s0n5")]
+transform = Transform3D(1.03, 0, 0, 0, 1.03, 0, 0, 0, 1.03, 185.96707, 0.4357965, 70.672)
 "デフォルトセリフ" = Array[ExtResource("28_qpkl4")]([ExtResource("29_g4s1x")])
 "キャラ" = 1
-"ターゲットマーカー" = NodePath("../../プレイヤー位置/プレイヤー/ケツ")
 
 [node name="Control" parent="." unique_id=2117861670 instance=ExtResource("30_pb8dk")]
 
@@ -428,11 +436,46 @@ transform = Transform3D(1.03, 0, 0, 0, 1.03, 0, 0, 0, 1.03, 1.7190367, 0, 0)
 "太陽" = NodePath("../../時間太陽")
 
 [node name="メッセージボックス" parent="Control" index="1" unique_id=1796908698 node_paths=PackedStringArray("追尾カメラ")]
+visible = false
 "追尾カメラ" = NodePath("../../カメラ制御")
 
 [node name="目的地" parent="Control/ミッションマネージャー" parent_id_path=PackedInt32Array(2117861670, 1051933576) index="1" unique_id=1789454795 instance=ExtResource("36_vmvb8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.605, 33.822, 494.217)
-"無効" = true
+visible = false
+
+[node name="画面フェード" parent="Control" index="3" unique_id=298488208]
+visible = true
+
+[node name="マップ" parent="Control" index="4" unique_id=1643835536 node_paths=PackedStringArray("マップマネージャー", "全体制御")]
+"マップマネージャー" = NodePath("Node")
+"全体制御" = NodePath("../..")
+"仮テクスチャ" = ExtResource("33_4i7mf")
+"制限範囲の最小" = Vector2(-214.085, -964.385)
+"制限範囲の最大" = Vector2(965.11, 253.105)
+"マップオフセット" = Vector2(0, -1.055)
+
+[node name="演出用テクスチャ" parent="Control/マップ" index="0" unique_id=1775785465]
+visible = false
+
+[node name="SubViewport" parent="Control/マップ/Node" parent_id_path=PackedInt32Array(2117861670, 546437393) index="0" unique_id=1828500286]
+gui_disable_input = true
+positional_shadow_atlas_quad_0 = 0
+positional_shadow_atlas_quad_1 = 0
+positional_shadow_atlas_quad_2 = 0
+positional_shadow_atlas_quad_3 = 0
+render_target_update_mode = 4
+
+[node name="Camera3D" parent="Control/マップ/Node/SubViewport" index="0" unique_id=181821909]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3.345, 0)
+cull_mask = 1024
+environment = SubResource("Environment_wn7l5")
+
+[node name="TextureRect2" type="TextureRect" parent="Control/マップ" index="2" unique_id=1979932938]
+visible = false
+layout_mode = 0
+offset_right = 512.0
+offset_bottom = 512.0
+texture = SubResource("ViewportTexture_b5jwi")
 
 [node name="海" type="MeshInstance3D" parent="." unique_id=1741056873 node_paths=PackedStringArray("プレイヤー")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1258.081, -0.99, 761.289)
@@ -445,7 +488,7 @@ script = ExtResource("218_ym7tp")
 [node name="プレイヤー位置" type="RemoteTransform3D" parent="." unique_id=154085013]
 
 [node name="プレイヤー" parent="プレイヤー位置" unique_id=1999271142 node_paths=PackedStringArray("レベル制御", "メッセージボックス", "追尾物") instance=ExtResource("207_ccj11")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -147.969, 26.418, 105.433)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -147.969, 25.838, 105.433)
 "レベル制御" = NodePath("../..")
 "メッセージボックス" = NodePath("../../Control/メッセージボックス")
 "追尾物" = NodePath("../../NPC制御/わでいど/カメラ基準点")
@@ -460,85 +503,87 @@ visible = true
 process_mode = 0
 
 [node name="GeneralSkeleton" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(1999271142, 652042102, 231553116) index="0" unique_id=1885119474]
-bones/11/rotation = Quaternion(-0.017761763, -0.12907624, 0.025625316, 0.9911445)
-bones/12/rotation = Quaternion(-0.019539006, -0.010669204, -0.012683093, 0.9996717)
-bones/13/rotation = Quaternion(-0.07614989, 0.017753135, 0.013319733, 0.9968494)
-bones/41/rotation = Quaternion(-0.01962186, -0.010561167, -0.012591972, 0.9996724)
-bones/42/rotation = Quaternion(0.52056754, -0.47229958, -0.5456414, -0.4563092)
-bones/43/rotation = Quaternion(0.055113666, 0.79345936, -0.60000485, 0.0859017)
-bones/44/rotation = Quaternion(0.17004333, 0.6863564, -0.1700434, 0.68635654)
-bones/45/rotation = Quaternion(0.009283533, -0.7940604, -0.027043173, 0.607166)
-bones/46/rotation = Quaternion(0.5208734, 0.46549633, 0.5655492, -0.4383587)
-bones/47/rotation = Quaternion(-0.118499644, 0.8163266, -0.56407136, -0.03731393)
-bones/48/rotation = Quaternion(0.1361977, -0.6938662, 0.13619755, 0.6938662)
-bones/49/rotation = Quaternion(0.06643794, 0.783524, 0.01608608, 0.6175902)
-bones/51/rotation = Quaternion(-0.0685231, 0.13862257, 0.9848552, 0.07841382)
-bones/52/rotation = Quaternion(0.008238283, 0.9664645, -0.2511492, 0.05293941)
-bones/53/rotation = Quaternion(0.01492546, 0.101914205, 0.9903245, 0.09299587)
-bones/54/rotation = Quaternion(-0.006550386, 0.9757061, -0.20564839, 0.075256646)
+bones/1/rotation = Quaternion(-0.025257304, -0.007708373, 0.085914955, 0.9959525)
+bones/11/position = Vector3(5.09387e-10, 1.15797754e-07, 4.0369447e-10)
+bones/11/rotation = Quaternion(-0.033349976, -0.023582982, -0.08382042, 0.9956435)
+bones/12/rotation = Quaternion(0.0076877167, -0.002572766, 0.022659766, 0.9997104)
+bones/13/rotation = Quaternion(-0.08249304, -0.010045181, 0.005282102, 0.996527)
+bones/41/rotation = Quaternion(0.0079371445, -0.004085605, 0.02230827, 0.9997114)
+bones/42/rotation = Quaternion(0.52943665, -0.45530045, -0.5722123, -0.43008333)
+bones/43/rotation = Quaternion(0.03343414, 0.8485962, -0.5216314, 0.08165382)
+bones/44/rotation = Quaternion(0.16959201, 0.68646824, -0.16959183, 0.68646824)
+bones/45/rotation = Quaternion(0.011237681, -0.80135024, -0.003522323, 0.59807956)
+bones/46/rotation = Quaternion(0.51385087, 0.46995407, 0.57670945, -0.42720807)
+bones/47/rotation = Quaternion(-0.08849512, 0.772648, -0.6286242, 0.0038993503)
+bones/48/rotation = Quaternion(0.13103798, -0.694859, 0.13103792, 0.694859)
+bones/49/rotation = Quaternion(0.05670774, 0.792571, 0.026366184, 0.6065643)
+bones/51/rotation = Quaternion(-0.07020434, 0.022641277, 0.99350065, -0.08669129)
+bones/52/rotation = Quaternion(-0.0006655031, 0.9878327, -0.14669962, -0.051626902)
+bones/53/rotation = Quaternion(0.05927922, 0.1266979, 0.9847236, -0.103697345)
+bones/54/rotation = Quaternion(-0.0133876875, 0.9514431, -0.30119166, 0.062132724)
 
 [node name="R_Pupils_001" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="0" unique_id=793088975]
-transform = Transform3D(-0.002860546, -0.24472882, -0.9695873, -0.9743707, 0.21877289, -0.05234474, 0.22492969, 0.9445879, -0.23908237, -0.15075675, 1.0038989, 0.11466698)
+transform = Transform3D(0.04258653, -0.10463654, -0.9935983, -0.9641615, 0.25636813, -0.06832315, 0.26187605, 0.9608989, -0.08996869, -0.12593722, 1.0065733, 0.08589443)
 
 [node name="L_Pupils_001" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="1" unique_id=718024765]
-transform = Transform3D(-0.002860546, -0.24472882, -0.9695873, -0.9743707, 0.21877289, -0.05234474, 0.22492969, 0.9445879, -0.23908237, 0.026677743, 1.0134779, 0.15841903)
+transform = Transform3D(0.04258653, -0.10463654, -0.9935983, -0.9641615, 0.25636813, -0.06832315, 0.26187605, 0.9608989, -0.08996869, 0.05589124, 1.0190763, 0.10235867)
 
 [node name="head" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="2" unique_id=526805165]
-transform = Transform3D(0.9695873, 0.002860546, -0.24472882, 0.05234474, 0.9743707, 0.21877289, 0.23908237, -0.22492969, 0.9445879, -0.021055719, 0.73029673, -0.04191026)
+transform = Transform3D(0.9935983, -0.04258653, -0.10463654, 0.06832315, 0.9641615, 0.25636813, 0.08996869, -0.26187605, 0.9608989, -0.017513119, 0.72750795, -0.077089086)
 
 [node name="_設定" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="0" unique_id=2100519528]
-surface_material_override/0 = SubResource("StandardMaterial3D_g4s1x")
+surface_material_override/0 = SubResource("StandardMaterial3D_pf4ct")
 
 [node name="Eye_001" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="1" unique_id=536784393]
-surface_material_override/0 = SubResource("StandardMaterial3D_pf4ct")
-surface_material_override/1 = SubResource("StandardMaterial3D_5w2ad")
+surface_material_override/0 = SubResource("StandardMaterial3D_5w2ad")
+surface_material_override/1 = SubResource("StandardMaterial3D_8p5mg")
 
 [node name="Head" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="2" unique_id=1097678551]
-surface_material_override/0 = SubResource("StandardMaterial3D_8p5mg")
-
-[node name="Body" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="3" unique_id=1191555467]
 surface_material_override/0 = SubResource("StandardMaterial3D_dsgk7")
 
-[node name="Body_Layer" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="4" unique_id=288742404]
+[node name="Body" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="3" unique_id=1191555467]
 surface_material_override/0 = SubResource("StandardMaterial3D_72tv7")
 
-[node name="Face" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="5" unique_id=1155965203]
+[node name="Body_Layer" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="4" unique_id=288742404]
 surface_material_override/0 = SubResource("StandardMaterial3D_x6a8j")
-surface_material_override/1 = SubResource("StandardMaterial3D_s7uix")
-surface_material_override/2 = SubResource("StandardMaterial3D_4hyfj")
+
+[node name="Face" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="5" unique_id=1155965203]
+surface_material_override/0 = SubResource("StandardMaterial3D_s7uix")
+surface_material_override/1 = SubResource("StandardMaterial3D_4hyfj")
+surface_material_override/2 = SubResource("StandardMaterial3D_8d0ks")
 
 [node name="Head_Layer" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="6" unique_id=1719889094]
-surface_material_override/0 = SubResource("StandardMaterial3D_8d0ks")
-
-[node name="L_Arm" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="7" unique_id=228398112]
 surface_material_override/0 = SubResource("StandardMaterial3D_8kg7c")
 
-[node name="L_Arm_Layer" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="8" unique_id=235349872]
+[node name="L_Arm" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="7" unique_id=228398112]
 surface_material_override/0 = SubResource("StandardMaterial3D_wwdad")
 
-[node name="L_Iris" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="9" unique_id=1755597838]
+[node name="L_Arm_Layer" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="8" unique_id=235349872]
 surface_material_override/0 = SubResource("StandardMaterial3D_ykyjb")
 
-[node name="L_Leg" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="10" unique_id=1969792067]
+[node name="L_Iris" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="9" unique_id=1755597838]
 surface_material_override/0 = SubResource("StandardMaterial3D_sivbr")
 
-[node name="L_Leg_Layer" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="11" unique_id=1062506192]
+[node name="L_Leg" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="10" unique_id=1969792067]
 surface_material_override/0 = SubResource("StandardMaterial3D_4yprr")
 
-[node name="R_Arm" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="12" unique_id=2115760600]
+[node name="L_Leg_Layer" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="11" unique_id=1062506192]
 surface_material_override/0 = SubResource("StandardMaterial3D_1ofy4")
 
-[node name="R_Arm_Layer" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="13" unique_id=64783215]
+[node name="R_Arm" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="12" unique_id=2115760600]
 surface_material_override/0 = SubResource("StandardMaterial3D_a41ck")
 
-[node name="R_Iris" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="14" unique_id=958330044]
+[node name="R_Arm_Layer" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="13" unique_id=64783215]
 surface_material_override/0 = SubResource("StandardMaterial3D_alien")
 
-[node name="R_Leg" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="15" unique_id=1542895517]
+[node name="R_Iris" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="14" unique_id=958330044]
 surface_material_override/0 = SubResource("StandardMaterial3D_8jhw1")
 
-[node name="R_Leg_Layer" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="16" unique_id=1783786112]
+[node name="R_Leg" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="15" unique_id=1542895517]
 surface_material_override/0 = SubResource("StandardMaterial3D_if4ww")
+
+[node name="R_Leg_Layer" parent="プレイヤー位置/プレイヤー/原点/モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="16" unique_id=1783786112]
+surface_material_override/0 = SubResource("StandardMaterial3D_brp11")
 
 [node name="カメラ基準点" parent="プレイヤー位置/プレイヤー" index="3" unique_id=1770975331]
 process_mode = 0
@@ -558,6 +603,9 @@ process_mode = 0
 transform = Transform3D(1, 0, 0, 0, -0.19459394, 0.9808839, 0, -0.9808839, -0.19459394, 0, 0, 0)
 visible = false
 light_color = Color(0.5647059, 0.5803922, 0.5647059, 1)
+
+[node name="位置決め" type="Marker3D" parent="." unique_id=623394859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 209.06978, 0, 137.94931)
 
 [connection signal="hidden" from="Control/ミッションマネージャー" to="Control/ミッションマネージャー/目的地" method="_on_ミッションマネージャー_hidden"]
 

@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://cf1yigrthkiyo"]
+
+[ext_resource type="PackedScene" uid="uid://blg0wki80emvo" path="res://シナリオ/演出基盤.tscn" id="1_8qg3v"]
+[ext_resource type="PackedScene" uid="uid://bs8n5xvhfrqsw" path="res://エンティティ/演出用/演出モデル.tscn" id="2_1ipoc"]
+[ext_resource type="Texture2D" uid="uid://dmvvrkvg13t3c" path="res://エンティティ/表情管理/リュー/ryu.png" id="3_36isw"]
+[ext_resource type="Texture2D" uid="uid://c55qafle272gq" path="res://エンティティ/表情管理/わでいど/わでいど.png" id="4_bujbw"]
+[ext_resource type="Texture2D" uid="uid://drwhf8mnwocxj" path="res://エンティティ/表情管理/かるかん/karukan2.png" id="5_savwl"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8tjtt"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_t0oqu"]
+sky_material = SubResource("ProceduralSkyMaterial_8tjtt")
+
+[sub_resource type="Environment" id="Environment_q48u2"]
+background_mode = 1
+background_color = Color(0.14406264, 0.14406252, 0.14406258, 1)
+sky = SubResource("Sky_t0oqu")
+tonemap_mode = 3
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_bounce_feedback = 0.4
+sdfgi_min_cell_size = 0.15625
+sdfgi_y_scale = 2
+sdfgi_energy = 1.8
+glow_enabled = true
+
+[sub_resource type="Animation" id="Animation_36isw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("オブジェクト中心/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(4.9673853, 1.4038254, 0.6204839)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.044562444, -0.24026747, 0.010913764)]
+}
+
+[sub_resource type="Animation" id="Animation_bujbw"]
+resource_name = "開始"
+length = 10.0
+step = 0.1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:セリフ管理")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(10),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"演出終了"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/Camera3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.6, 1.7, 2.2, 2.3, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(4.9673853, 1.4038254, 0.6204839), Vector3(4.9673853, 1.4038254, 0.6204839), Vector3(-0.1805768, 1.4599649, 0.5906429), Vector3(-0.1805768, 1.4599649, 0.5906429), Vector3(-5.8061566, 1.4790946, 0.59524727), Vector3(-5.8061566, 1.4790946, 0.59524727)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("オブジェクト中心/Camera3D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.6, 1.7, 2.2, 2.3, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.044562444, -0.24026747, 0.010913764), Vector3(-0.044562444, -0.24026747, 0.010913764), Vector3(-0.09788761, -0.088668615, 0.015656844), Vector3(-0.09788761, -0.088668615, 0.015656844), Vector3(-0.09788762, -0.20144068, 0.015656851), Vector3(-0.09788762, -0.20144068, 0.015656851)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("オブジェクト中心/Camera3D")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"make_current"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_savwl"]
+_data = {
+&"RESET": SubResource("Animation_36isw"),
+&"開始": SubResource("Animation_bujbw")
+}
+
+[node name="演出基盤" unique_id=854987473 instance=ExtResource("1_8qg3v")]
+"表示チャンク" = Array[String](["uid://c0swxdqclkb5r"])
+
+[node name="DirectionalLight3D" parent="." index="0" unique_id=1645973784]
+transform = Transform3D(0.8083884, -0.5097855, 0.29432473, 0.35081264, 0.8187303, 0.45454544, -0.47269318, -0.26419643, 0.8406912, 0, 0, 0)
+light_energy = 1.0
+
+[node name="WorldEnvironment" parent="." index="1" unique_id=1342154977]
+environment = SubResource("Environment_q48u2")
+
+[node name="AnimationPlayer" parent="." index="2" unique_id=341811062]
+libraries/ = SubResource("AnimationLibrary_savwl")
+
+[node name="ブレン" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="3" unique_id=1106972114 instance=ExtResource("2_1ipoc")]
+"スキン" = ExtResource("3_36isw")
+
+[node name="ハート" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="4" unique_id=1713307191 instance=ExtResource("2_1ipoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.119437, 0, 0)
+"スキン" = ExtResource("4_bujbw")
+
+[node name="チェイス" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="5" unique_id=1987921831 instance=ExtResource("2_1ipoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.827468, 0, 0)
+"スキン" = ExtResource("5_savwl")
+
+[node name="Camera3D" type="Camera3D" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="6" unique_id=1132496553]
+transform = Transform3D(0.97133225, -2.7939677e-09, -0.2377262, 0.010902713, 0.9989478, 0.044547696, 0.23747605, -0.045862474, 0.97031015, 4.9673853, 1.4038254, 0.6204839)

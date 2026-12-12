@@ -6,15 +6,19 @@ extends MeshInstance3D
 @export_flags("地形判定無し","透明壁無し","高画質無し","平面で障害物無し")var メタ情報:int=0
 enum {地形判定無し=1,透明壁無し=2,高画質無し=4,平面で障害物無し=8}
 var オーナー:NavigationRegion3D
+var 自身シーンではない:bool
 
 func _ready() -> void:
 	scale=Vector3(16,16,16)
 	position=Vector3.ZERO
 	rotation_degrees=Vector3(90,0,0)
+	layers=1025
 	var ナビノード:Node=get_parent()
+	##ナビノード.navigation_mesh.filter_baking_aabb=transform*mesh.get_aabb()
 	ナビノード.position=Vector3.ZERO
 	ナビノード.scale=Vector3(1,1,1)
 	ナビノード.rotation_degrees=Vector3.ZERO
+	if ナビノード.get_parent() and not ナビノード.get_parent()is SubViewport:自身シーンではない=true
 	if has_node("街全体ビュー"):
 		get_node("街全体ビュー").queue_free()
 	for i:StaticBody3D in find_children("地形当たり判定","StaticBody3D"):
@@ -43,16 +47,31 @@ func _ready() -> void:
 		視覚範囲制御.scale=scale
 		get_parent().add_child(視覚範囲制御)
 		視覚範囲制御.owner=$"../"
-	else:
+		#レベルをエディタで開いても消えない処理に変更
+	elif 自身シーンではない and  not レベルシーン検出():
 		for 子:Node in get_children():
 			子.get_parent().remove_child(子)
 			子.queue_free()
+	print(ナビノード.get_parent(),自身シーンではない)
+	#layers=1024
+
+
+func レベルシーン検出()->bool:
+	var 親ひっかけ:Node
+	親ひっかけ=get_parent()
+	while 親ひっかけ:
+		if 親ひっかけ is レベル基礎クラス:
+			return true
+		親ひっかけ=親ひっかけ.get_parent()
+	return false
+	
+	
 	
 func 視覚有効()->void:
-	layers=1
+	layers=1025
 	
 func 視覚無効()->void:
-	layers=0
+	layers=1024
 func 街切り替え()->void:
 	if has_node("街全体ビュー"):
 		get_node("街全体ビュー").queue_free()

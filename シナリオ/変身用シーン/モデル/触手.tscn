@@ -21,13 +21,13 @@ stencil_color = Color(1, 0, 0, 1)
 
 [node name="触手" unique_id=383486941 instance=ExtResource("1_3kx45")]
 
-[node name="アーマチュア_001" parent="." index="0" unique_id=1459744620]
+[node name="アーマチュア_001" parent="." index="0" unique_id=780623797]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -0.00044279546, 0.0046115816, 0.0009574294)
 
-[node name="平面" parent="アーマチュア_001/Skeleton3D" parent_id_path=PackedInt32Array(1666049147) index="0" unique_id=1646900443]
+[node name="平面" parent="アーマチュア_001/Skeleton3D" parent_id_path=PackedInt32Array(213659255) index="0" unique_id=64918470]
 surface_material_override/0 = SubResource("StandardMaterial3D_70mrl")
 
-[node name="FABRIK3D" type="FABRIK3D" parent="アーマチュア_001/Skeleton3D" parent_id_path=PackedInt32Array(1666049147) index="1" unique_id=1519812341]
+[node name="FABRIK3D" type="FABRIK3D" parent="アーマチュア_001/Skeleton3D" parent_id_path=PackedInt32Array(213659255) index="1" unique_id=1519812341]
 angular_delta_limit = 0.5235987755982988
 setting_count = 1
 settings/0/target_node = NodePath("")

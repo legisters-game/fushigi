@@ -4,16 +4,21 @@
 [ext_resource type="Script" uid="uid://dunk7b3n3p2st" path="res://街チャンク処理/パーツ/街メッシュルート.gd" id="2_ayupe"]
 [ext_resource type="PackedScene" uid="uid://cy1sm8tj6b2n2" path="res://街チャンク処理/パーツ/当たり判定制御.tscn" id="3_4reqc"]
 [ext_resource type="Shape3D" uid="uid://brahnwg3rteng" path="res://街チャンク処理/街コリジョン/656,-192.tres" id="4_4wxog"]
+[ext_resource type="PackedScene" uid="uid://cka4um77qarw1" path="res://街チャンク処理/パーツ/レベルエリアゲート_外部.tscn" id="5_51dyx"]
 [ext_resource type="PackedScene" uid="uid://uknsp7tmjptt" path="res://街チャンク処理/パーツ/オクルージョンカリング.tscn" id="7_bas30"]
 [ext_resource type="ArrayOccluder3D" uid="uid://wftmdmyyo328" path="res://街チャンク処理/街オクルージョン/656,-192.occ" id="8_l0mfv"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yiwti"]
 size = Vector3(6.4000015, 4.8, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_b5jwi"]
+size = Vector3(0.56274414, 0.3241577, 0.2581482)
+
 [node name="656,-192,a" type="NavigationRegion3D" unique_id=488303124]
 
 [node name="656,-192,a" type="MeshInstance3D" parent="." unique_id=140725787]
 transform = Transform3D(16, 0, 0, 0, -6.993822e-07, -16, 0, 16, -6.993822e-07, 0, 0, 0)
+layers = 1025
 mesh = ExtResource("1_q2r7v")
 script = ExtResource("2_ayupe")
 "メタ情報" = 2
@@ -35,6 +40,16 @@ collision_mask = 3
 [node name="地形コリジョン" type="CollisionShape3D" parent="656,-192,a/中心/当たり判定制御/地形当たり判定" unique_id=394843010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.666374, 11.623272, -5.080694e-07)
 shape = ExtResource("4_4wxog")
+
+[node name="レベルゲート" parent="656,-192,a/中心/当たり判定制御" unique_id=1487963978 instance=ExtResource("5_51dyx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5717316, -0.69734097, -3.3228407)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="656,-192,a/中心/当たり判定制御/レベルゲート" unique_id=602033384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26428223, -0.01864624, -0.018051147)
+shape = SubResource("BoxShape3D_b5jwi")
+
+[node name="Marker3D" type="Marker3D" parent="656,-192,a/中心/当たり判定制御/レベルゲート" unique_id=1456615169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15890312, 0, 0.091801405)
 
 [node name="656,-192,a_oc" parent="656,-192,a/中心" unique_id=1955116240 instance=ExtResource("7_bas30")]
 occluder = ExtResource("8_l0mfv")

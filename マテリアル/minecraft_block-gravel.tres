@@ -1,10 +1,20 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://b0k3bp4o7hoet"]
 
 [ext_resource type="Texture2D" uid="uid://bda46lrbnchuu" path="res://1/都市3d仮_gravel.png" id="1_yhvbk"]
+[ext_resource type="Texture2D" uid="uid://b56pbp6m3uujt" path="res://マテリアル/鏡面反射/gravel_n.png" id="2_6gtgs"]
+[ext_resource type="Texture2D" uid="uid://6d3eideuy5wl" path="res://マテリアル/立体補間/gravel_a.png" id="3_up26o"]
 
 [resource]
 resource_name = "minecraft_block-gravel"
 albedo_texture = ExtResource("1_yhvbk")
 metallic = 1.0
-roughness = 0.5
+metallic_texture = ExtResource("3_up26o")
+metallic_texture_channel = 1
+roughness_texture = ExtResource("3_up26o")
+normal_enabled = true
+normal_texture = ExtResource("2_6gtgs")
+ao_enabled = true
+ao_light_affect = 1.0
+ao_texture = ExtResource("2_6gtgs")
+ao_texture_channel = 2
 texture_filter = 2

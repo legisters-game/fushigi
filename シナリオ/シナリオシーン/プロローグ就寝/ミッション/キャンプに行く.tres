@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="ミッションデータ" format=3 uid="uid://dutmtmlcw8may"]
+
+[ext_resource type="Script" uid="uid://bjjvp7rx64bcv" path="res://拡張リソース/ミッション.gd" id="1_dvsmm"]
+[ext_resource type="Script" uid="uid://d4j8xlv2dxato" path="res://拡張リソース/NPCスケジューラ.gd" id="2_obpb5"]
+[ext_resource type="Script" uid="uid://2jb1vfql7n4p" path="res://拡張リソース/セルスケジュール.gd" id="3_kf440"]
+[ext_resource type="Script" uid="uid://4uxnotone8su" path="res://拡張リソース/セリフオブジェクト.gd" id="4_kibua"]
+[ext_resource type="Script" uid="uid://kroxk78py1a2" path="res://拡張リソース/特殊アニメーションオブジェクト.gd" id="5_obpb5"]
+
+[sub_resource type="Resource" id="Resource_n6nle"]
+script = ExtResource("4_kibua")
+"セリフ" = "まずはキャンプができそうなエリアを見つけるところから始めるか。"
+metadata/_custom_type_script = "uid://4uxnotone8su"
+
+[sub_resource type="Resource" id="Resource_imn4s"]
+script = ExtResource("3_kf440")
+"名前" = "キャンプ待ち"
+"開始時間" = 0.73
+"終了時間" = 0.24
+"セリフ" = Array[ExtResource("4_kibua")]([SubResource("Resource_n6nle")])
+"ディメンション" = "uid://dmbek8jwtnvaw"
+"ディメンションオブジェクト番号" = 1
+metadata/_custom_type_script = "uid://2jb1vfql7n4p"
+
+[sub_resource type="Resource" id="Resource_0uiso"]
+script = ExtResource("2_obpb5")
+"スケジュールリスト" = Array[ExtResource("3_kf440")]([SubResource("Resource_imn4s")])
+metadata/_custom_type_script = "uid://d4j8xlv2dxato"
+
+[sub_resource type="Resource" id="Resource_vi7id"]
+script = ExtResource("5_obpb5")
+"アニメーションパス" = "uid://dnn2vedrcwo8t"
+"回転座標" = Vector3(0, 73.5, 0)
+metadata/_custom_type_script = "uid://kroxk78py1a2"
+
+[sub_resource type="Resource" id="Resource_dvobo"]
+script = ExtResource("3_kf440")
+"名前" = "空腹"
+"終了時間" = 1.0
+"目的置" = Vector3(185.96707, 0.4357965, 70.672)
+"アニメーション" = SubResource("Resource_vi7id")
+metadata/_custom_type_script = "uid://2jb1vfql7n4p"
+
+[sub_resource type="Resource" id="Resource_wfl45"]
+script = ExtResource("2_obpb5")
+"スケジュールリスト" = Array[ExtResource("3_kf440")]([SubResource("Resource_dvobo")])
+metadata/_custom_type_script = "uid://d4j8xlv2dxato"
+
+[resource]
+script = ExtResource("1_dvsmm")
+"ミッション名" = "キャンプをしに行こう！"
+"条件フラグ" = "キャンプ到着"
+"条件数" = 1
+"表示用条件" = "キャンプができそうな場所を見つけに行く。"
+"優先度" = 2
+"キャラセリフ上書きリスト" = Dictionary[int, ExtResource("2_obpb5")]({
+0: SubResource("Resource_0uiso"),
+1: SubResource("Resource_wfl45")
+})
+metadata/_custom_type_script = "uid://bjjvp7rx64bcv"

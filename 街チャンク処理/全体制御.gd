@@ -6,6 +6,7 @@ var 都市プレイヤー座標:Vector3
 var ディメンション:String
 var レベルルート:レベル基礎クラス
 var ディメンション階層:int
+var GUI使用中:bool=true
 var ムービー予約中:bool
 
 var 読み込み中チャンク:Array[String]
@@ -287,7 +288,7 @@ func シナリオ演出実行(演出パス: String)->演出基盤クラス:
 			
 		# プレイヤーを止める（Regiさんのプレイヤーノードに合わせて調整）
 		get_tree().get_first_node_in_group("プレイヤー").移動操作ロック=true
-		get_tree().get_first_node_in_group("プレイヤー").move_direction=Vector3.ZERO
+		get_tree().get_first_node_in_group("プレイヤー").移動ベクトル=Vector3.ZERO
 		
 
 		get_node("演出ルート").add_child(演出インスタンス)

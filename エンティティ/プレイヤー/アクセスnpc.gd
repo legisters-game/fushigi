@@ -3,6 +3,8 @@ extends Area3D
 
 
 func _on_body_entered(body: Node3D) -> void:
+	var 親:プレイヤークラス= get_parent()
+	if 親.座っている:return
 	if body is NPCクラス:
 		if body.アクションポイント:
 			body.アクションポイント.show()

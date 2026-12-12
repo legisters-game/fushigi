@@ -1,3 +1,4 @@
+@tool
 extends レベル基礎クラス
 class_name エレベーターレベルクラス
 @onready var 表示板:Label3D=$Label3D
@@ -12,13 +13,13 @@ class_name エレベーターレベルクラス
 func _ready() -> void:
 	super()
 	
-	var 新規配列:Array[String]
+	var 新規パス配列:Array[String]
 	var 新規番号配列:Array[int]
 	var 新規階層名配列:Array[String]
 	var インデックス:int=0
-	for i:String in 階層:
-		if i and i!="":
-			新規配列.append(i)
+	for 階層のシーンパス:String in 階層:
+		if 階層のシーンパス and 階層のシーンパス!="":
+			新規パス配列.append(階層のシーンパス)
 			if アクセス番号.size()-1>=インデックス:
 				新規番号配列.append(アクセス番号[インデックス])
 			else:
@@ -29,22 +30,17 @@ func _ready() -> void:
 			else:
 				新規階層名配列.append("")
 		インデックス+=1
-	階層=新規配列
+	階層=新規パス配列
 	アクセス番号=新規番号配列
 	階層名=新規階層名配列
 	
 	表示板.初期化(2,階層.size()+1)
 	インデックス=0
-	for i:String in 階層名:
+	for この階層の名前:String in 階層名:
 		var ボタンインスタンス:エレベーターボタンGUI=ボタンシーン.instantiate()
-		ボタンインスタンス.初期化(インデックス,self,i)
+		ボタンインスタンス.初期化(インデックス,self,この階層の名前)
 		GUI.get_node("HFlowContainer/VBoxContainer").add_child(ボタンインスタンス)
 		インデックス+=1
-	
-	
-	#出口.アクセスレベル=
-	
-
 
 func _exit_tree() -> void:
 	データロガー.ディメンションセーブロック=false
@@ -55,7 +51,7 @@ func 初期化(現階:int)->void:
 	出口.アクセスレベル=階層[現階-1]
 	出口.アクセス番号=アクセス番号[現階-1]
 	出口.階層=現階
-	
+
 
 func 階層選択(階層インデックス:int)->void:
 	if 階層インデックス+1==出口.階層:
@@ -74,7 +70,7 @@ func 階層選択(階層インデックス:int)->void:
 	初期化(階層インデックス+1)
 	GUI.hide()
 	get_tree().get_first_node_in_group("UI").show()
-	
+
 
 func 効果音再生(再生:bool=true)->void:
 	var 音量:float=0

@@ -1,10 +1,20 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://e3qp8wrc2d65"]
 
 [ext_resource type="Texture2D" uid="uid://bw1mmcs6jd4l0" path="res://1/都市3d仮_mossy_stone_bricks.png" id="1_gdnyx"]
+[ext_resource type="Texture2D" uid="uid://ccx6pbs3sx7aj" path="res://マテリアル/鏡面反射/mossy_stone_bricks_n.png" id="2_f00kh"]
+[ext_resource type="Texture2D" uid="uid://cnqpr046f0nx8" path="res://マテリアル/立体補間/mossy_stone_bricks_a.png" id="3_i6ry0"]
 
 [resource]
 resource_name = "minecraft_block-mossy_stone_bricks"
 albedo_texture = ExtResource("1_gdnyx")
 metallic = 1.0
-roughness = 0.5
+metallic_texture = ExtResource("3_i6ry0")
+metallic_texture_channel = 1
+roughness_texture = ExtResource("3_i6ry0")
+normal_enabled = true
+normal_texture = ExtResource("2_f00kh")
+ao_enabled = true
+ao_light_affect = 1.0
+ao_texture = ExtResource("2_f00kh")
+ao_texture_channel = 2
 texture_filter = 2

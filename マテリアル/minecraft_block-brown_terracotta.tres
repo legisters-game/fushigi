@@ -1,10 +1,15 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dgdrsks8que7l"]
 
 [ext_resource type="Texture2D" uid="uid://b4kc0mc4tifww" path="res://1/都市3d仮_brown_terracotta.png" id="1_gotbi"]
+[ext_resource type="Texture2D" uid="uid://b4f6sbu5hp0fd" path="res://マテリアル/立体補間/brown_terracotta_a.png" id="2_ob7t5"]
 
 [resource]
 resource_name = "minecraft_block-brown_terracotta"
 albedo_texture = ExtResource("1_gotbi")
 metallic = 1.0
-roughness = 0.5
+metallic_texture = ExtResource("2_ob7t5")
+metallic_texture_channel = 1
+roughness_texture = ExtResource("2_ob7t5")
+normal_enabled = true
+ao_enabled = true
 texture_filter = 2

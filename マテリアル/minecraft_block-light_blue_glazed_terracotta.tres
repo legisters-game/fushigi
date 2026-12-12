@@ -1,10 +1,13 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://coqu31c2kurus"]
 
 [ext_resource type="Texture2D" uid="uid://dq7inwqhqdmit" path="res://1/都市3d仮_light_blue_glazed_terracotta.png" id="1_j3f6d"]
+[ext_resource type="Texture2D" uid="uid://ds4tn3vae4n45" path="res://マテリアル/立体補間/lime_terracotta_a.png" id="2_khjw1"]
 
 [resource]
 resource_name = "minecraft_block-light_blue_glazed_terracotta"
 albedo_texture = ExtResource("1_j3f6d")
 metallic = 1.0
-roughness = 0.5
+metallic_texture = ExtResource("2_khjw1")
+metallic_texture_channel = 1
+roughness_texture = ExtResource("2_khjw1")
 texture_filter = 2

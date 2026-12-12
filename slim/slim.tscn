@@ -116,10 +116,11 @@ bind/25/pose = Transform3D(1, -1.1368684e-13, 1.4210834e-14, -9.947607e-14, 2.07
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mpnky"]
 resource_name = "material"
+transparency = 4
 cull_mode = 2
-albedo_color = Color(0.31426466, 0.51104414, 0.9064143, 1)
 albedo_texture = ExtResource("3_tx30l")
 roughness = 0.5
+texture_filter = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_6jkdf"]
 resource_name = "slim_立方体_007"
@@ -143,10 +144,11 @@ blend_shape_mode = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_di6ok"]
 resource_name = "material"
+transparency = 4
 cull_mode = 2
-albedo_color = Color(0.31426466, 0.51104414, 0.9064143, 1)
 albedo_texture = ExtResource("3_tx30l")
 roughness = 0.5
+texture_filter = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_u6vi5"]
 resource_name = "slim_立方体_006"
@@ -169,10 +171,11 @@ blend_shape_mode = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xe2kw"]
 resource_name = "material"
+transparency = 4
 cull_mode = 2
-albedo_color = Color(0.31426466, 0.51104414, 0.9064143, 1)
 albedo_texture = ExtResource("3_tx30l")
 roughness = 0.5
+texture_filter = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_7a0tl"]
 resource_name = "slim_立方体_008"
@@ -195,10 +198,11 @@ blend_shape_mode = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tx30l"]
 resource_name = "material"
+transparency = 4
 cull_mode = 2
-albedo_color = Color(0.31426466, 0.51104414, 0.9064143, 1)
 albedo_texture = ExtResource("3_tx30l")
 roughness = 0.5
+texture_filter = 0
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xe2kw"]
 _data = {

@@ -16,7 +16,7 @@ var 到着:bool
 var 停止:bool
 ##目標到着位置
 var 到着位置:Vector3
-
+var 特殊アニメーション:特殊アニメオブジェクト
 signal メッセージ送信した
 
 #会話終了時元の回転に戻すため
@@ -54,6 +54,7 @@ func スケジュールループスタート()->void:
 			queue_free()
 		if not NPC管理.全体スケジュール.has(キャラ) :
 			到着位置=global_position #到着位置を上書き
+			特殊アニメーション=null
 			#break
 		await get_tree().create_timer(0.2).timeout
 		#{"目的地": Vector3, "強制到着":bool,"ディメンション":String}
@@ -63,7 +64,7 @@ func スケジュールループスタート()->void:
 		if 辞書["強制到着"] and not 待機 and not 停止:
 			#歩ける状態なら目的地にワープ↓
 			if not 座っている:global_position = 辞書["目的地"]
-			move_direction = Vector3.ZERO
+			移動ベクトル = Vector3.ZERO
 			待機 = true#目的地に到着してないといけないを通知、入力はZEROに↑
 		#まだ到着する予定ではない
 		elif not 辞書["強制到着"]:
@@ -71,6 +72,7 @@ func スケジュールループスタート()->void:
 			到着 = false#到着はまだしていないから2
 			# 目的地の更新（後述の移動制御へ）
 			到着位置 = 辞書["目的地"]#目標到着位置を上書き
+			特殊アニメーション=辞書["アニメーション"]
 		#辞書ディメンション シーンパスが入る
 		var 辞書ディメンション:String
 		if 辞書["ディメンション"]!="":#目的の位置が建物内の場合↓
@@ -91,7 +93,8 @@ func スケジュールループスタート()->void:
 				#ディメンション側にオブジェクトが登録されている場合↓
 				if レベル制御.レベルルート.NPC用オブジェクト.size() > 辞書["ディメンションオブジェクト番号"] and レベル制御.レベルルート.NPC用オブジェクト[辞書["ディメンションオブジェクト番号"]]:
 					レベル制御.レベルルート.NPC用オブジェクト[辞書["ディメンションオブジェクト番号"]].実行(self)
-					到着=true#到着はさせておく
+					特殊アニメーション=辞書["アニメーション"]
+					到着処理()#到着はさせておく
 				elif not レベル制御.レベルルート.NPC用オブジェクト.size() > 辞書["ディメンションオブジェクト番号"]:
 					printerr("レベル側で設定したNPC用オブジェクトが存在しません。\nアクセスインデクス:",辞書["ディメンションオブジェクト番号"])
 					breakpoint
@@ -102,7 +105,7 @@ func メッセージ送信(向くターゲット:Node3D=null)->void:
 		#メッセージボックスで停止をfalseにする
 		停止=true
 		var NPC管理: スケジュール管理クラス = get_parent()
-		move_direction = Vector3.ZERO
+		移動ベクトル = Vector3.ZERO
 		var メッセージリスト:Array[セリフオブジェクト]= NPC管理.メッセージ取得(キャラ)
 		NPC管理.レベル制御.GUI.メッセージボックス.相手NPC=self
 		if 到着 and メッセージリスト:
@@ -117,7 +120,7 @@ func メッセージ送信(向くターゲット:Node3D=null)->void:
 			モデル.顔ボーン.target_node=向くターゲット.get_path()
 	else:
 		停止=true
-		move_direction = Vector3.ZERO
+		移動ベクトル = Vector3.ZERO
 		if get_tree().get_first_node_in_group("UI")and get_tree().get_first_node_in_group("UI").get_node("メッセージボックス"):
 			get_tree().get_first_node_in_group("UI").get_node("メッセージボックス").相手NPC=self
 			get_tree().get_first_node_in_group("UI").get_node("メッセージボックス").表示(スケジュール管理クラス.NPC.find_key(キャラ),デフォルトセリフ)
@@ -162,8 +165,8 @@ func _process(delta: float) -> void:
 	# 範囲外スタートかつゴールも範囲外の場合のみ即ワープ
 	if ナビメッシュの外にいる and ゴールがナビメッシュの外である:
 		if not 座っている:global_position = 到着位置
-		到着 = true
-		move_direction = Vector3.ZERO
+		到着処理()
+		移動ベクトル = Vector3.ZERO
 		return
 	
 	var closest_point:Vector3 = NavigationServer3D.map_get_closest_point(マップRID, 到着位置)
@@ -173,16 +176,16 @@ func _process(delta: float) -> void:
 	
 	# 1. 目的地に十分近い（到達済み）
 	if dist_2d_to_goal < 0.1:
-		move_direction = Vector3.ZERO
-		到着 = true
+		移動ベクトル = Vector3.ZERO
+		到着処理()
 		return
 		
 	# 2. NavMeshの端まで到達している（これ以上歩けない）ならワープ
 	# かつ、プレイヤーの可視範囲外ならワープ許可（可視範囲内ならその場に留まるなど工夫可）
 	if dist_2d_to_edge < 0.5:
 		if not 座っている:global_position = 到着位置
-		到着 = true
-		move_direction = Vector3.ZERO
+		到着処理()
+		移動ベクトル = Vector3.ZERO
 		return
 
 	# 3. ナビゲーション移動（端を目指す or 目的地を目指す）
@@ -190,11 +193,16 @@ func _process(delta: float) -> void:
 	nav_agent.target_position = closest_point if dist_2d_to_edge > 0.5 else 到着位置
 	
 	var next_path_position:Vector3 = nav_agent.get_next_path_position()
-	move_direction = global_position.direction_to(next_path_position)
-	move_direction.y = 0
+	移動ベクトル = global_position.direction_to(next_path_position)
+	移動ベクトル.y = 0
 	
 	# 回転処理（既存）
-	if move_direction.length() > 0.1:
-		var target_dir:float = Vector2(move_direction.x, move_direction.z).angle()
+	if 移動ベクトル.length() > 0.1:
+		var target_dir:float = Vector2(移動ベクトル.x, 移動ベクトル.z).angle()
 		var target_rotation:float = -target_dir + PI/2
 		rotation.y = lerp_angle(rotation.y, target_rotation, 10.0 * delta)
+
+
+func 到着処理()->void:
+	到着=true
+	特殊アニメ再生(特殊アニメーション)

@@ -290,6 +290,8 @@ func _ロード完了処理(シーンパッケージ: PackedScene)->void:
 	if シーンパッケージ and 解放された:
 		var インスタンス:Node = シーンパッケージ.instantiate()
 		add_child(インスタンス)
+		#仮メッシュにグループを持たせてナビ生成を補助する
+		インスタンス.get_children()[0].add_to_group("ナビ")
 		解放された = false
 		セットアップ完了通知(インスタンス)
 
@@ -303,11 +305,12 @@ func セットアップ完了通知(_instance)->void:
 			#ナビが外部保存されているか
 			if not ナビ生成済み:
 				var パス:String="user://nv/"+str(name)+".res"
-				var ロードナビゲーションメッシュ:NavigationMesh = ResourceLoader.load(パス) as NavigationMesh
+				var ロードナビゲーションメッシュ:NavigationMesh = ResourceLoader.load(パス)
 				#内部リソースを参照しに行って、使用されていることを把握して、使用する↓
 				if ロードナビゲーションメッシュ:
 					#されてたら読み込み
 					子ノード.navigation_mesh=ロードナビゲーションメッシュ
+					#子ノード.bake_navigation_mesh()
 				else:
 					#されてなければ、ベイク書き込み、そして外部に保存する。
 					子ノード.navigation_mesh=ナビメッシュ.duplicate()#空のリソースとしてコピーを作成する。
@@ -317,13 +320,16 @@ func セットアップ完了通知(_instance)->void:
 					#子ノード.navigation_mesh.agent_max_climb=0.55
 					#子ノード.navigation_mesh.border_size=0
 					子ノード.navigation_mesh.agent_height=2.1
+					var メッシュノード:MeshInstance3D=find_children("*","MeshInstance3D",true,false)[0]
+					var ベースaabb:AABB=メッシュノード.transform*メッシュノード.mesh.get_aabb()
+					子ノード.navigation_mesh.filter_baking_aabb = ベースaabb.grow(snapped(0.8, 子ノード.navigation_mesh.cell_size))
 					#await get_tree().create_timer(randi_range(1,60)).tim
 					子ノード.bake_navigation_mesh()
-					
+					while 子ノード.is_baking() and is_inside_tree():
+						await get_tree().create_timer(0.1).timeout
 					var error:Error = ResourceSaver.save(子ノード.navigation_mesh, パス)
 					if error == OK:
-						pass
-						#print("ナビメッシュの保存に成功しました: ", path)
+						print("ナビメッシュの保存に成功しました: ")
 					else:
 						print("保存エラー: ", error)
 			

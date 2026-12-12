@@ -21,9 +21,11 @@ size = Vector3(0.38757324, 2.434433, 2.5231934)
 size = Vector3(1, 1.5307617, 1.2149658)
 
 [node name="エレベーター" type="Node3D" unique_id=1237990882 node_paths=PackedStringArray("テレポート先", "カメラ")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -50, 0)
 script = ExtResource("1_1xjj5")
 "階層" = Array[String](["res://node_3d.tscn", "res://character_body_3d.tscn", "res://node_3d.tscn"])
-"アクセス番号" = Array[int]([1, 2, 2, 4, 5])
+"アクセス番号" = Array[int]([1, 2, 2])
+"階層名" = Array[String](["", "", ""])
 "ボタンシーン" = ExtResource("8_mw3nl")
 "テレポート先" = [NodePath("Marker3D")]
 "カメラ" = NodePath("Camera3D")
@@ -47,6 +49,7 @@ shape = SubResource("BoxShape3D_xon7x")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1793832697]
 transform = Transform3D(-0.733706, -0.382525, 0.56156045, -7.450581e-09, 0.8264719, 0.5629781, -0.679467, 0.41306037, -0.6063874, 1.7580158, 3.8109334, -1.7866259)
+current = true
 script = ExtResource("8_mmikx")
 shake_intensity = 0.03
 shake_speed = 18.0

@@ -188,6 +188,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10841054, 0)
 [node name="レクレイス" parent="オブジェクト中心" index="4" unique_id=1106972114 instance=ExtResource("2_xpxkp")]
 transform = Transform3D(-0.75699514, 0, 0.6534205, 0, 1, 0, -0.6534205, 0, -0.75699514, -5.5839996, -1.095, 4.5630646)
 "プレイヤーの見た目をジャック" = true
+"子を隠す" = true
 "スキン" = ExtResource("3_a7eyr")
 
 [node name="AnimationPlayer" parent="オブジェクト中心/レクレイス" index="1" unique_id=1180611621]
@@ -197,6 +198,7 @@ autoplay = &"追加/座る"
 [node name="キール" parent="オブジェクト中心" index="5" unique_id=2081884090 instance=ExtResource("2_xpxkp")]
 transform = Transform3D(-0.9659258, 0, -0.2588191, 0, 1, 0, 0.2588191, 0, -0.9659258, -3.893406, -1.0950017, 4.78928)
 "オーバーライド" = true
+"子を隠す" = true
 "スキン" = ExtResource("4_xpxkp")
 
 [node name="AnimationPlayer" parent="オブジェクト中心/キール" index="1" unique_id=1180611621]

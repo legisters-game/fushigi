@@ -1,0 +1,1677 @@
+[gd_scene format=3 uid="uid://bf3xtqp2qx5ar"]
+
+[ext_resource type="PackedScene" uid="uid://blg0wki80emvo" path="res://シナリオ/演出基盤.tscn" id="1_q82ur"]
+[ext_resource type="PackedScene" uid="uid://bs8n5xvhfrqsw" path="res://エンティティ/演出用/演出モデル.tscn" id="2_8qji4"]
+[ext_resource type="Texture2D" uid="uid://diy1qbve8cgei" path="res://エンティティ/表情管理/レクレイス/レクレイス.png" id="3_bmamu"]
+[ext_resource type="Texture2D" uid="uid://djjposi4fiokw" path="res://エンティティ/表情管理/たっく/tack.png" id="4_ctrqc"]
+[ext_resource type="Texture2D" uid="uid://dakr2xgiwt63d" path="res://エンティティ/表情管理/ヒジキ/hiziki.png" id="5_ae2at"]
+[ext_resource type="Texture2D" uid="uid://c0urupsn73e88" path="res://エンティティ/表情管理/キング/kingh.png" id="6_ltu0o"]
+[ext_resource type="Texture2D" uid="uid://dhk3gfedg17rk" path="res://エンティティ/表情管理/ななし/nanasi.png" id="7_ae2at"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8tjtt"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_t0oqu"]
+sky_material = SubResource("ProceduralSkyMaterial_8tjtt")
+
+[sub_resource type="Environment" id="Environment_8qji4"]
+background_mode = 2
+background_energy_multiplier = 2.34
+sky = SubResource("Sky_t0oqu")
+sky_rotation = Vector3(3.0386183, 0, 0)
+tonemap_mode = 3
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_bounce_feedback = 0.4
+sdfgi_min_cell_size = 0.15625
+sdfgi_y_scale = 2
+sdfgi_energy = 1.8
+glow_enabled = true
+
+[sub_resource type="Animation" id="Animation_bmamu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("オブジェクト中心/演出モデル:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/演出モデル:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("オブジェクト中心/Camera3D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.277, 1.216)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("オブジェクト中心/Node3D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-2.426324, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("オブジェクト中心/Node3D/ブレイブ:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -2.8797932, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("オブジェクト中心/Node3D/スナイプ:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -2.7493796, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("オブジェクト中心/Node3D/レーザー:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -2.8797932, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("オブジェクト中心/Camera3D:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.06280947, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_wsgwm"]
+resource_name = "開始"
+length = 10.0
+step = 0.1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:セリフ管理")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(10),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"演出終了"
+}]
+}
+tracks/1/type = "animation"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/演出モデル/AnimationPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": PackedStringArray("前"),
+"times": PackedFloat32Array(0.8)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("オブジェクト中心/演出モデル:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 1, 3, 3.29),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.90307426, 0, 0), Vector3(0.90307426, 0, 0), Vector3(-0.7262721, 0, 0), Vector3(-2.701, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("オブジェクト中心/演出モデル:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4, 1, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.45393765, 0), Vector3(0, -0.45393765, 0), Vector3(0, 0.34906584, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("オブジェクト中心/Camera3D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3, 3.3, 3.5, 3.6, 3.8, 3.9, 4.1, 4.2, 4.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.277, 1.216), Vector3(0, 1.277, 1.216), Vector3(2.325, 1.442, -0.409), Vector3(2.325, 1.442, -0.409), Vector3(0.715, 1.442, -0.409), Vector3(0.715, 1.442, -0.409), Vector3(-0.545, 1.442, -0.409), Vector3(-0.545, 1.442, -0.409), Vector3(-6.87, 1.442, -0.409), Vector3(-6.87, 1.442, -0.409)]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("オブジェクト中心/Camera3D")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"make_current"
+}]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("オブジェクト中心/Node3D:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1, 3, 3.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-2.426324, 0, 0), Vector3(-2.426324, 0, 0), Vector3(0.7817473, 0, 0), Vector3(0.782, -0.075, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("オブジェクト中心/Node3D/ブレイブ:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(1, 3, 3.3, 4.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 3.4906585, 0), Vector3(0, 2.625184, 0), Vector3(0, 6.290167, 0), Vector3(0, 6.290167, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("オブジェクト中心/Node3D/スナイプ:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(1, 3, 3.3, 4.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 3.6215582, 0), Vector3(0, 2.8672783, 0), Vector3(0, 6.227335, 0), Vector3(0, 6.227335, 0)]
+}
+tracks/9/type = "animation"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("オブジェクト中心/Node3D/レーザー/AnimationPlayer")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"clips": PackedStringArray("前", "アイドル"),
+"times": PackedFloat32Array(0.98, 2.9199998)
+}
+tracks/10/type = "animation"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("オブジェクト中心/Node3D/スナイプ/AnimationPlayer")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"clips": PackedStringArray("前", "アイドル"),
+"times": PackedFloat32Array(1.13, 2.2799997)
+}
+tracks/11/type = "animation"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("オブジェクト中心/Node3D/ブレイブ/AnimationPlayer")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"clips": PackedStringArray("前", "アイドル"),
+"times": PackedFloat32Array(0.8899999, 2.6200001)
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("オブジェクト中心/Node3D/レーザー:rotation")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(3, 3.3, 4.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -2.8797932, 0), Vector3(0, -6.3093653, 0), Vector3(0, -6.3093653, 0)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("オブジェクト中心/Camera3D:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(3, 3.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.06280947, 0, 0), Vector3(-0.15882497, 0, 0)]
+}
+tracks/14/type = "animation"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("オブジェクト中心/Node3D/げんむ/AnimationPlayer")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"clips": PackedStringArray("アイドル"),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0xgsn"]
+_data = {
+&"RESET": SubResource("Animation_bmamu"),
+&"開始": SubResource("Animation_wsgwm")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ae2at"]
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_bmamu")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ltu0o"]
+resource_name = "R_eye_color"
+cull_mode = 2
+albedo_texture = ExtResource("3_bmamu")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shrdw"]
+resource_name = "L_eye_color"
+cull_mode = 2
+albedo_texture = ExtResource("3_bmamu")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xdgi1"]
+resource_name = "material_0"
+transparency = 4
+albedo_texture = ExtResource("3_bmamu")
+metallic_specular = 0.0
+texture_filter = 0
+texture_repeat = false
+grow_amount = 6.684
+proximity_fade_distance = 1925.62
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l43sb"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_bmamu")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vkcn5"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_bmamu")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1sqdi"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_bmamu")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yyipr"]
+resource_name = "Skin_Head_only"
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_bmamu")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a4p4v"]
+resource_name = "Mouse"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_bmamu")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dihhc"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_bmamu")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_22fmj"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_bmamu")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ejjj2"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_bmamu")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ca706"]
+resource_name = "Pupils(左目)"
+cull_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("3_bmamu")
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vgnbo"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_bmamu")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f4b5n"]
+resource_name = "Skin.004"
+transparency = 4
+cull_mode = 2
+diffuse_mode = 2
+albedo_texture = ExtResource("3_bmamu")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w5qyk"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_bmamu")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6jc16"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_bmamu")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kp2ba"]
+resource_name = "Pupils(右目)"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("3_bmamu")
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6oblc"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_bmamu")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hfck8"]
+resource_name = "Skin.003"
+transparency = 4
+albedo_texture = ExtResource("3_bmamu")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wsgwm"]
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+disable_fog = true
+albedo_color = Color(0.63501865, 0.63501835, 6.70404e-07, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p335r"]
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+disable_fog = true
+albedo_color = Color(0.8235294, 0, 0.6509804, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_kurx0"]
+width = 1
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_ae2at"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 1.37
+dof_blur_far_transition = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kb1es"]
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_ctrqc")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kxph0"]
+resource_name = "R_eye_color"
+cull_mode = 2
+albedo_texture = ExtResource("4_ctrqc")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k8ged"]
+resource_name = "L_eye_color"
+cull_mode = 2
+albedo_texture = ExtResource("4_ctrqc")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_640i6"]
+resource_name = "material_0"
+transparency = 4
+albedo_texture = ExtResource("4_ctrqc")
+metallic_specular = 0.0
+texture_filter = 0
+texture_repeat = false
+grow_amount = 6.684
+proximity_fade_distance = 1925.62
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h7stl"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_ctrqc")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bgw3x"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_ctrqc")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_147av"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_ctrqc")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pn8bm"]
+resource_name = "Skin_Head_only"
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_ctrqc")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n2dwy"]
+resource_name = "Mouse"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_ctrqc")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n4sn4"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_ctrqc")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rrbg6"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_ctrqc")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ljgj"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_ctrqc")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uu2pn"]
+resource_name = "Pupils(左目)"
+cull_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("4_ctrqc")
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iyp3u"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_ctrqc")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_exwo4"]
+resource_name = "Skin.004"
+transparency = 4
+cull_mode = 2
+diffuse_mode = 2
+albedo_texture = ExtResource("4_ctrqc")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q3alj"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_ctrqc")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wwo3e"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_ctrqc")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pypns"]
+resource_name = "Pupils(右目)"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("4_ctrqc")
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6mx5j"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_ctrqc")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chsko"]
+resource_name = "Skin.003"
+transparency = 4
+albedo_texture = ExtResource("4_ctrqc")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_itpty"]
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_ae2at")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j3d0h"]
+resource_name = "R_eye_color"
+cull_mode = 2
+albedo_texture = ExtResource("5_ae2at")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g5xeu"]
+resource_name = "L_eye_color"
+cull_mode = 2
+albedo_texture = ExtResource("5_ae2at")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p0aqh"]
+resource_name = "material_0"
+transparency = 4
+albedo_texture = ExtResource("5_ae2at")
+metallic_specular = 0.0
+texture_filter = 0
+texture_repeat = false
+grow_amount = 6.684
+proximity_fade_distance = 1925.62
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dew6h"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2p342"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjfsl"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uj5lu"]
+resource_name = "Skin_Head_only"
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_ae2at")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dq880"]
+resource_name = "Mouse"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_ae2at")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hs6hu"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oqr6w"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dfa42"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_380r8"]
+resource_name = "Pupils(左目)"
+cull_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("5_ae2at")
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gwii3"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8qdpv"]
+resource_name = "Skin.004"
+transparency = 4
+cull_mode = 2
+diffuse_mode = 2
+albedo_texture = ExtResource("5_ae2at")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s163j"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3x6f"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f0gmn"]
+resource_name = "Pupils(右目)"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("5_ae2at")
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vdoby"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e6ly6"]
+resource_name = "Skin.003"
+transparency = 4
+albedo_texture = ExtResource("5_ae2at")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n7x4m"]
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_ltu0o")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xt8u"]
+resource_name = "R_eye_color"
+cull_mode = 2
+albedo_texture = ExtResource("6_ltu0o")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57pu3"]
+resource_name = "L_eye_color"
+cull_mode = 2
+albedo_texture = ExtResource("6_ltu0o")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s7swo"]
+resource_name = "material_0"
+transparency = 4
+albedo_texture = ExtResource("6_ltu0o")
+metallic_specular = 0.0
+texture_filter = 0
+texture_repeat = false
+grow_amount = 6.684
+proximity_fade_distance = 1925.62
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c772l"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_ltu0o")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o4qha"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_ltu0o")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iv1m7"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_ltu0o")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l1b8e"]
+resource_name = "Skin_Head_only"
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_ltu0o")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vwmli"]
+resource_name = "Mouse"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_ltu0o")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_joji1"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_ltu0o")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_43tnv"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_ltu0o")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3a25d"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_ltu0o")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dsvs2"]
+resource_name = "Pupils(左目)"
+cull_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("6_ltu0o")
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brvcd"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_ltu0o")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aepk1"]
+resource_name = "Skin.004"
+transparency = 4
+cull_mode = 2
+diffuse_mode = 2
+albedo_texture = ExtResource("6_ltu0o")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y31o0"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_ltu0o")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_boudf"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_ltu0o")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vklk0"]
+resource_name = "Pupils(右目)"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("6_ltu0o")
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rsl3c"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_ltu0o")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_omgvr"]
+resource_name = "Skin.003"
+transparency = 4
+albedo_texture = ExtResource("6_ltu0o")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hodte"]
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_ae2at")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjlj2"]
+resource_name = "R_eye_color"
+cull_mode = 2
+albedo_texture = ExtResource("7_ae2at")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gek2q"]
+resource_name = "L_eye_color"
+cull_mode = 2
+albedo_texture = ExtResource("7_ae2at")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ioguy"]
+resource_name = "material_0"
+transparency = 4
+albedo_texture = ExtResource("7_ae2at")
+metallic_specular = 0.0
+texture_filter = 0
+texture_repeat = false
+grow_amount = 6.684
+proximity_fade_distance = 1925.62
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3lafl"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8putj"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hw17o"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ypvoo"]
+resource_name = "Skin_Head_only"
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_ae2at")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6vme0"]
+resource_name = "Mouse"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_ae2at")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5iqwm"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iqhgi"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t08vg"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8vkfi"]
+resource_name = "Pupils(左目)"
+cull_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("7_ae2at")
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mcv6s"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pkjg7"]
+resource_name = "Skin.004"
+transparency = 4
+cull_mode = 2
+diffuse_mode = 2
+albedo_texture = ExtResource("7_ae2at")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yjlwm"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mkyf0"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tirdf"]
+resource_name = "Pupils(右目)"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("7_ae2at")
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2iud"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_ae2at")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wswva"]
+resource_name = "Skin.003"
+transparency = 4
+albedo_texture = ExtResource("7_ae2at")
+roughness = 0.9
+texture_filter = 2
+
+[node name="演出基盤" unique_id=854987473 instance=ExtResource("1_q82ur")]
+"表示チャンク" = Array[String](["uid://c0swxdqclkb5r"])
+
+[node name="WorldEnvironment" parent="." index="1" unique_id=1342154977]
+environment = SubResource("Environment_8qji4")
+
+[node name="AnimationPlayer" parent="." index="2" unique_id=341811062]
+libraries/ = SubResource("AnimationLibrary_0xgsn")
+speed_scale = 0.5
+
+[node name="演出カメラ" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="0" unique_id=1454396540]
+transform = Transform3D(0.98368627, -0.0005799492, 0.17989174, 0, 0.9999948, 0.003223862, -0.17989267, -0.0031712689, 0.98368114, -0.29526997, 2.4895687, 3.2461772)
+
+[node name="演出モデル" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="3" unique_id=1106972114 instance=ExtResource("2_8qji4")]
+"スキン" = ExtResource("3_bmamu")
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(1106972114, 231553116) index="0" unique_id=1885119474]
+bones/1/rotation = Quaternion(0.031836074, 0.03442284, -0.00851361, 0.99886394)
+bones/11/position = Vector3(5.563135e-15, 2.4317237e-22, -2.4317156e-22)
+bones/11/rotation = Quaternion(0.009378573, -0.013749409, -0.010818257, 0.99980295)
+bones/12/rotation = Quaternion(0.011101793, 0.017235372, -0.006015821, 0.9997717)
+bones/13/rotation = Quaternion(-0.027009927, -0.017647043, 0.017132437, 0.99933255)
+bones/41/rotation = Quaternion(0.010832217, 0.01761742, -0.0056393524, 0.9997702)
+bones/42/rotation = Quaternion(0.51976067, -0.4606408, -0.5884853, -0.41393748)
+bones/43/rotation = Quaternion(-0.22640741, 0.89423996, -0.36039808, 0.1385203)
+bones/44/rotation = Quaternion(0.14547268, 0.691981, -0.14547265, 0.691981)
+bones/45/rotation = Quaternion(0.069000244, -0.73066217, -0.06432164, 0.67619115)
+bones/46/rotation = Quaternion(0.5256435, 0.45397073, 0.59046215, -0.41105217)
+bones/47/rotation = Quaternion(0.0110273855, 0.8425588, -0.5114219, -0.16858475)
+bones/48/rotation = Quaternion(0.042032667, -0.7058564, 0.042032674, 0.7058564)
+bones/49/rotation = Quaternion(0.06845188, 0.749491, -0.12158012, 0.64714444)
+bones/51/rotation = Quaternion(-0.13186161, -0.10519573, 0.98486555, 0.039829586)
+bones/52/rotation = Quaternion(0.038641118, 0.9529633, -0.28799024, 0.08619423)
+bones/53/rotation = Quaternion(0.051062472, 0.33065954, 0.942367, -0.0011312574)
+bones/54/rotation = Quaternion(0.017238239, 0.9643066, -0.26244956, -0.030594505)
+
+[node name="R_Pupils_001" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="0" unique_id=793088975]
+transform = Transform3D(0.022754325, -0.0012515485, -0.99974024, -0.9992461, 0.031424396, -0.022782408, 0.03144476, 0.9995051, -0.00053554773, -0.07468669, 0.9678754, 0.2383524)
+
+[node name="L_Pupils_001" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="1" unique_id=718024765]
+transform = Transform3D(0.022754325, -0.0012515485, -0.99974024, -0.9992461, 0.031424396, -0.022782408, 0.03144476, 0.9995051, -0.00053554773, 0.10826577, 0.9720446, 0.2384504)
+
+[node name="head" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="2" unique_id=526805165]
+transform = Transform3D(0.99974024, -0.022754325, -0.0012515485, 0.022782408, 0.9992461, 0.031424396, 0.00053554773, -0.03144476, 0.9995051, 0.0048500593, 0.73120934, 0.0062750503)
+
+[node name="_設定" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="0" unique_id=2100519528]
+surface_material_override/0 = SubResource("StandardMaterial3D_ae2at")
+
+[node name="Eye_001" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="1" unique_id=536784393]
+surface_material_override/0 = SubResource("StandardMaterial3D_ltu0o")
+surface_material_override/1 = SubResource("StandardMaterial3D_shrdw")
+
+[node name="Head" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="2" unique_id=1097678551]
+surface_material_override/0 = SubResource("StandardMaterial3D_xdgi1")
+
+[node name="Body" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="3" unique_id=1191555467]
+surface_material_override/0 = SubResource("StandardMaterial3D_l43sb")
+
+[node name="Body_Layer" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="4" unique_id=288742404]
+surface_material_override/0 = SubResource("StandardMaterial3D_vkcn5")
+
+[node name="Face" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="5" unique_id=1155965203]
+surface_material_override/0 = SubResource("StandardMaterial3D_1sqdi")
+surface_material_override/1 = SubResource("StandardMaterial3D_yyipr")
+surface_material_override/2 = SubResource("StandardMaterial3D_a4p4v")
+
+[node name="Head_Layer" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="6" unique_id=1719889094]
+surface_material_override/0 = SubResource("StandardMaterial3D_dihhc")
+
+[node name="L_Arm" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="7" unique_id=228398112]
+surface_material_override/0 = SubResource("StandardMaterial3D_22fmj")
+
+[node name="L_Arm_Layer" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="8" unique_id=235349872]
+surface_material_override/0 = SubResource("StandardMaterial3D_ejjj2")
+
+[node name="L_Iris" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="9" unique_id=1755597838]
+surface_material_override/0 = SubResource("StandardMaterial3D_ca706")
+
+[node name="L_Leg" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="10" unique_id=1969792067]
+surface_material_override/0 = SubResource("StandardMaterial3D_vgnbo")
+
+[node name="L_Leg_Layer" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="11" unique_id=1062506192]
+surface_material_override/0 = SubResource("StandardMaterial3D_f4b5n")
+
+[node name="R_Arm" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="12" unique_id=2115760600]
+surface_material_override/0 = SubResource("StandardMaterial3D_w5qyk")
+
+[node name="R_Arm_Layer" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="13" unique_id=64783215]
+surface_material_override/0 = SubResource("StandardMaterial3D_6jc16")
+
+[node name="R_Iris" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="14" unique_id=958330044]
+surface_material_override/0 = SubResource("StandardMaterial3D_kp2ba")
+
+[node name="R_Leg" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="15" unique_id=1542895517]
+surface_material_override/0 = SubResource("StandardMaterial3D_6oblc")
+
+[node name="R_Leg_Layer" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="16" unique_id=1783786112]
+surface_material_override/0 = SubResource("StandardMaterial3D_hfck8")
+
+[node name="左" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
+external_force = Vector3(-0.0033693826, 0.099181175, 0)
+
+[node name="右" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
+external_force = Vector3(0.0033693826, 0.099181175, 0)
+
+[node name="体" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
+external_force = Vector3(0.012747952, -0.025280349, -0.0008494965)
+
+[node name="Sprite3D" type="Sprite3D" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="4" unique_id=580946630]
+transform = Transform3D(452.595, 0, 0, 0, -9.651912e-06, -220.81, 0, 220.81, -9.651912e-06, 0, 0.59556484, -28)
+material_override = SubResource("StandardMaterial3D_wsgwm")
+material_overlay = SubResource("StandardMaterial3D_p335r")
+cast_shadow = 0
+gi_mode = 0
+pixel_size = 0.3401
+axis = 1
+shaded = true
+texture = SubResource("GradientTexture1D_kurx0")
+
+[node name="Camera3D" type="Camera3D" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="5" unique_id=1952408502]
+transform = Transform3D(1, 0, 0, 0, 0.99802816, 0.062768176, 0, -0.062768176, 0.99802816, 0, 1.277, 1.216)
+attributes = SubResource("CameraAttributesPractical_ae2at")
+fov = 66.7
+
+[node name="Node3D" type="Node3D" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="6" unique_id=1211435333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.426324, 0, 0)
+
+[node name="レーザー" parent="オブジェクト中心/Node3D" index="0" unique_id=2073486520 instance=ExtResource("2_8qji4")]
+transform = Transform3D(-0.96592593, 0, -0.25881916, 0, 1, 0, 0.25881916, 0, -0.96592593, -1.3411193, -0.04022479, -1.011788)
+"スキン" = ExtResource("4_ctrqc")
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(2073486520, 231553116) index="0" unique_id=1885119474]
+bones/1/rotation = Quaternion(0.037183817, -0.05377893, -0.02172067, 0.99762386)
+bones/11/position = Vector3(5.563135e-15, 2.4317237e-22, -2.4317156e-22)
+bones/11/rotation = Quaternion(-0.0106849205, -0.12742841, 0.024845855, 0.99147904)
+bones/12/rotation = Quaternion(-0.043308116, -0.012903843, -0.011258751, 0.9989151)
+bones/13/rotation = Quaternion(-0.05643003, 0.016903626, 0.011604849, 0.99819607)
+bones/41/rotation = Quaternion(-0.0434277, -0.013133265, -0.010492733, 0.99891514)
+bones/42/rotation = Quaternion(0.5150578, -0.48029327, -0.5371836, -0.464185)
+bones/43/rotation = Quaternion(0.09110477, 0.77838665, -0.6134302, 0.09755772)
+bones/44/rotation = Quaternion(0.17156608, 0.6859776, -0.17156611, 0.68597746)
+bones/45/rotation = Quaternion(0.0025724433, -0.7902503, -0.03290651, 0.61189467)
+bones/46/rotation = Quaternion(0.525037, 0.46129936, 0.5645439, -0.43912333)
+bones/47/rotation = Quaternion(-0.15714999, 0.80508834, -0.5698265, -0.049339976)
+bones/48/rotation = Quaternion(0.13633803, -0.6938386, 0.13633797, 0.6938386)
+bones/49/rotation = Quaternion(0.06359253, 0.7769099, 0.024832, 0.6258998)
+bones/51/rotation = Quaternion(-0.06746937, 0.13845228, 0.9851751, 0.075557604)
+bones/52/rotation = Quaternion(0.008369728, 0.9678349, -0.24653488, 0.04945856)
+bones/53/rotation = Quaternion(0.014826578, 0.10365151, 0.9903715, 0.0905583)
+bones/54/rotation = Quaternion(-0.007055198, 0.9761728, -0.20305645, 0.07619041)
+
+[node name="R_Pupils_001" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="0" unique_id=793088975]
+transform = Transform3D(-0.0011778041, 0.010454342, -0.9999446, -0.9801736, 0.19811295, 0.003225781, 0.19813572, 0.98012316, 0.010013714, -0.06227104, 1.003967, 0.15637593)
+
+[node name="L_Pupils_001" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="1" unique_id=718024765]
+transform = Transform3D(-0.0011778041, 0.010454342, -0.9999446, -0.9801736, 0.19811295, 0.003225781, 0.19813572, 0.98012316, 0.010013714, 0.12071881, 1.0033767, 0.1545434)
+
+[node name="head" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="2" unique_id=526805165]
+transform = Transform3D(0.9999446, 0.0011778041, 0.010454342, -0.003225781, 0.9801736, 0.19811295, -0.010013714, -0.19813572, 0.98012316, 0.008948953, 0.7298603, -0.03333449)
+
+[node name="_設定" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="0" unique_id=2100519528]
+surface_material_override/0 = SubResource("StandardMaterial3D_kb1es")
+
+[node name="Eye_001" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="1" unique_id=536784393]
+surface_material_override/0 = SubResource("StandardMaterial3D_kxph0")
+surface_material_override/1 = SubResource("StandardMaterial3D_k8ged")
+
+[node name="Head" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="2" unique_id=1097678551]
+surface_material_override/0 = SubResource("StandardMaterial3D_640i6")
+
+[node name="Body" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="3" unique_id=1191555467]
+surface_material_override/0 = SubResource("StandardMaterial3D_h7stl")
+
+[node name="Body_Layer" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="4" unique_id=288742404]
+surface_material_override/0 = SubResource("StandardMaterial3D_bgw3x")
+
+[node name="Face" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="5" unique_id=1155965203]
+surface_material_override/0 = SubResource("StandardMaterial3D_147av")
+surface_material_override/1 = SubResource("StandardMaterial3D_pn8bm")
+surface_material_override/2 = SubResource("StandardMaterial3D_n2dwy")
+
+[node name="Head_Layer" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="6" unique_id=1719889094]
+surface_material_override/0 = SubResource("StandardMaterial3D_n4sn4")
+
+[node name="L_Arm" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="7" unique_id=228398112]
+surface_material_override/0 = SubResource("StandardMaterial3D_rrbg6")
+
+[node name="L_Arm_Layer" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="8" unique_id=235349872]
+surface_material_override/0 = SubResource("StandardMaterial3D_1ljgj")
+
+[node name="L_Iris" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="9" unique_id=1755597838]
+surface_material_override/0 = SubResource("StandardMaterial3D_uu2pn")
+
+[node name="L_Leg" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="10" unique_id=1969792067]
+surface_material_override/0 = SubResource("StandardMaterial3D_iyp3u")
+
+[node name="L_Leg_Layer" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="11" unique_id=1062506192]
+surface_material_override/0 = SubResource("StandardMaterial3D_exwo4")
+
+[node name="R_Arm" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="12" unique_id=2115760600]
+surface_material_override/0 = SubResource("StandardMaterial3D_q3alj")
+
+[node name="R_Arm_Layer" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="13" unique_id=64783215]
+surface_material_override/0 = SubResource("StandardMaterial3D_wwo3e")
+
+[node name="R_Iris" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="14" unique_id=958330044]
+surface_material_override/0 = SubResource("StandardMaterial3D_pypns")
+
+[node name="R_Leg" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="15" unique_id=1542895517]
+surface_material_override/0 = SubResource("StandardMaterial3D_6mx5j")
+
+[node name="R_Leg_Layer" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="16" unique_id=1783786112]
+surface_material_override/0 = SubResource("StandardMaterial3D_chsko")
+
+[node name="左" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
+external_force = Vector3(0.04937787, -0.09004509, 0)
+
+[node name="右" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
+external_force = Vector3(0.0033693826, 0.099181175, 0)
+
+[node name="体" parent="オブジェクト中心/Node3D/レーザー/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
+external_force = Vector3(0.012747952, -0.025280349, -0.0008494965)
+
+[node name="スナイプ" parent="オブジェクト中心/Node3D" index="1" unique_id=1620270561 instance=ExtResource("2_8qji4")]
+transform = Transform3D(-0.92406553, 0, -0.3822344, 0, 1, 0, 0.3822344, 0, -0.92406553, 0.051379442, -0.04022479, -1.011788)
+"スキン" = ExtResource("5_ae2at")
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(1620270561, 231553116) index="0" unique_id=1885119474]
+bones/1/rotation = Quaternion(0.033839587, 0.037110172, 0.02479912, 0.99843013)
+bones/11/position = Vector3(5.563135e-15, 2.4317237e-22, -2.4317156e-22)
+bones/11/rotation = Quaternion(-0.030102668, 0.001245986, -0.028183028, 0.9991487)
+bones/12/rotation = Quaternion(-0.0010981804, -0.00358777, 0.0030001318, 0.9999885)
+bones/13/rotation = Quaternion(-0.09542813, -0.000926379, -0.0010895971, 0.99543536)
+bones/41/rotation = Quaternion(-0.0010545844, -0.0036190387, 0.002919667, 0.9999887)
+bones/42/rotation = Quaternion(0.5223303, -0.46184003, -0.576393, -0.4261994)
+bones/43/rotation = Quaternion(-0.010697078, 0.8322991, -0.5452598, 0.099275045)
+bones/44/rotation = Quaternion(0.1722687, 0.6858014, -0.17226867, 0.6858014)
+bones/45/rotation = Quaternion(0.018536367, -0.79661727, -0.0035940406, 0.6041892)
+bones/46/rotation = Quaternion(0.51319677, 0.46958834, 0.5799591, -0.42398515)
+bones/47/rotation = Quaternion(-0.049082287, 0.813519, -0.5790997, -0.02052792)
+bones/48/rotation = Quaternion(0.1323328, -0.6946135, 0.13233271, 0.69461364)
+bones/49/rotation = Quaternion(0.071929194, 0.7885304, 0.008445503, 0.6107165)
+bones/51/rotation = Quaternion(-0.061838925, 0.050251737, 0.99654675, -0.02335286)
+bones/52/rotation = Quaternion(-0.011152636, 0.98237324, -0.17321181, -0.06939758)
+bones/53/rotation = Quaternion(0.04461319, 0.10371827, 0.9925675, -0.045409724)
+bones/54/rotation = Quaternion(0.0163429, 0.97099775, -0.23604222, 0.034356166)
+
+[node name="R_Pupils_001" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="0" unique_id=793088975]
+transform = Transform3D(0.0021727437, -0.00982596, -0.9999492, -0.98136514, 0.19210847, -0.004020111, 0.19213827, 0.9813243, -0.009225454, -0.0787372, 1.0037264, 0.18737437)
+
+[node name="L_Pupils_001" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="1" unique_id=718024765]
+transform = Transform3D(0.0021727437, -0.00982596, -0.9999492, -0.98136514, 0.19210847, -0.004020111, 0.19213827, 0.9813243, -0.009225454, 0.1042535, 1.004462, 0.18906261)
+
+[node name="head" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="2" unique_id=526805165]
+transform = Transform3D(0.9999492, -0.0021727437, -0.00982596, 0.004020111, 0.98136514, 0.19210847, 0.009225454, -0.19213827, 0.9813243, -0.0018857645, 0.7313186, -0.002585444)
+
+[node name="_設定" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="0" unique_id=2100519528]
+surface_material_override/0 = SubResource("StandardMaterial3D_itpty")
+
+[node name="Eye_001" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="1" unique_id=536784393]
+surface_material_override/0 = SubResource("StandardMaterial3D_j3d0h")
+surface_material_override/1 = SubResource("StandardMaterial3D_g5xeu")
+
+[node name="Head" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="2" unique_id=1097678551]
+surface_material_override/0 = SubResource("StandardMaterial3D_p0aqh")
+
+[node name="Body" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="3" unique_id=1191555467]
+surface_material_override/0 = SubResource("StandardMaterial3D_dew6h")
+
+[node name="Body_Layer" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="4" unique_id=288742404]
+surface_material_override/0 = SubResource("StandardMaterial3D_2p342")
+
+[node name="Face" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="5" unique_id=1155965203]
+surface_material_override/0 = SubResource("StandardMaterial3D_jjfsl")
+surface_material_override/1 = SubResource("StandardMaterial3D_uj5lu")
+surface_material_override/2 = SubResource("StandardMaterial3D_dq880")
+
+[node name="Head_Layer" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="6" unique_id=1719889094]
+surface_material_override/0 = SubResource("StandardMaterial3D_hs6hu")
+
+[node name="L_Arm" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="7" unique_id=228398112]
+surface_material_override/0 = SubResource("StandardMaterial3D_oqr6w")
+
+[node name="L_Arm_Layer" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="8" unique_id=235349872]
+surface_material_override/0 = SubResource("StandardMaterial3D_dfa42")
+
+[node name="L_Iris" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="9" unique_id=1755597838]
+surface_material_override/0 = SubResource("StandardMaterial3D_380r8")
+
+[node name="L_Leg" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="10" unique_id=1969792067]
+surface_material_override/0 = SubResource("StandardMaterial3D_gwii3")
+
+[node name="L_Leg_Layer" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="11" unique_id=1062506192]
+surface_material_override/0 = SubResource("StandardMaterial3D_8qdpv")
+
+[node name="R_Arm" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="12" unique_id=2115760600]
+surface_material_override/0 = SubResource("StandardMaterial3D_s163j")
+
+[node name="R_Arm_Layer" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="13" unique_id=64783215]
+surface_material_override/0 = SubResource("StandardMaterial3D_s3x6f")
+
+[node name="R_Iris" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="14" unique_id=958330044]
+surface_material_override/0 = SubResource("StandardMaterial3D_f0gmn")
+
+[node name="R_Leg" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="15" unique_id=1542895517]
+surface_material_override/0 = SubResource("StandardMaterial3D_vdoby")
+
+[node name="R_Leg_Layer" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="16" unique_id=1783786112]
+surface_material_override/0 = SubResource("StandardMaterial3D_e6ly6")
+
+[node name="左" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
+external_force = Vector3(-0.0033693826, 0.099181175, 0)
+
+[node name="右" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
+external_force = Vector3(0.0033693826, 0.099181175, 0)
+
+[node name="体" parent="オブジェクト中心/Node3D/スナイプ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
+external_force = Vector3(0.012747952, -0.025280349, -0.0008494965)
+
+[node name="ブレイブ" parent="オブジェクト中心/Node3D" index="2" unique_id=1778383517 instance=ExtResource("2_8qji4")]
+transform = Transform3D(-0.96592593, 0, -0.25881916, 0, 1, 0, 0.25881916, 0, -0.96592593, 1.4817235, -0.04022479, -1.011788)
+"スキン" = ExtResource("6_ltu0o")
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(1778383517, 231553116) index="0" unique_id=1885119474]
+bones/1/rotation = Quaternion(0.032759577, 0.03245241, -0.0084850425, 0.9989003)
+bones/11/position = Vector3(5.563135e-15, 2.4317237e-22, -2.4317156e-22)
+bones/11/rotation = Quaternion(-0.0060500675, -0.072844975, -0.0012621421, 0.99732417)
+bones/12/rotation = Quaternion(-0.03973737, -0.013272062, -0.0034075542, 0.99911624)
+bones/13/rotation = Quaternion(-0.066031165, 0.0103242295, 0.006515818, 0.9977429)
+bones/41/rotation = Quaternion(-0.039742697, -0.013269866, -0.0027207015, 0.9991182)
+bones/42/rotation = Quaternion(0.51745605, -0.4732178, -0.5557727, -0.4465658)
+bones/43/rotation = Quaternion(0.06477303, 0.79744595, -0.591027, 0.10281796)
+bones/44/rotation = Quaternion(0.16724892, 0.68704283, -0.16724907, 0.6870427)
+bones/45/rotation = Quaternion(0.011111738, -0.7948601, -0.01991488, 0.6063641)
+bones/46/rotation = Quaternion(0.5194065, 0.46824557, 0.56093866, -0.4430698)
+bones/47/rotation = Quaternion(-0.12087299, 0.8098307, -0.5723848, -0.04404214)
+bones/48/rotation = Quaternion(0.12996241, -0.69506097, 0.12996244, 0.6950611)
+bones/49/rotation = Quaternion(0.06466241, 0.78377265, 0.019308617, 0.6173706)
+bones/51/rotation = Quaternion(-0.059252337, 0.07874483, 0.9944882, 0.035803158)
+bones/52/rotation = Quaternion(0.007368925, 0.9874375, -0.15627, -0.02219504)
+bones/53/rotation = Quaternion(0.023328766, 0.07647411, 0.9958737, 0.042931367)
+bones/54/rotation = Quaternion(-0.003520587, 0.9849581, -0.15178357, 0.08250406)
+
+[node name="R_Pupils_001" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="0" unique_id=793088975]
+transform = Transform3D(0.0031103764, -0.005244158, -0.99998134, -0.97766, 0.2101503, -0.004143027, 0.21016812, 0.97765476, -0.0044733714, -0.07278746, 1.0060254, 0.15446506)
+
+[node name="L_Pupils_001" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="1" unique_id=718024765]
+transform = Transform3D(0.0031103764, -0.005244158, -0.99998134, -0.97766, 0.2101503, -0.004143027, 0.21016812, 0.97765476, -0.0044733714, 0.110209115, 1.0067836, 0.15528369)
+
+[node name="head" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="2" unique_id=526805165]
+transform = Transform3D(0.99998134, -0.0031103764, -0.005244158, 0.004143027, 0.97766, 0.2101503, 0.0044733714, -0.21016812, 0.97765476, 0.0031856, 0.73016167, -0.030802637)
+
+[node name="_設定" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="0" unique_id=2100519528]
+surface_material_override/0 = SubResource("StandardMaterial3D_n7x4m")
+
+[node name="Eye_001" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="1" unique_id=536784393]
+surface_material_override/0 = SubResource("StandardMaterial3D_7xt8u")
+surface_material_override/1 = SubResource("StandardMaterial3D_57pu3")
+
+[node name="Head" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="2" unique_id=1097678551]
+surface_material_override/0 = SubResource("StandardMaterial3D_s7swo")
+
+[node name="Body" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="3" unique_id=1191555467]
+surface_material_override/0 = SubResource("StandardMaterial3D_c772l")
+
+[node name="Body_Layer" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="4" unique_id=288742404]
+surface_material_override/0 = SubResource("StandardMaterial3D_o4qha")
+
+[node name="Face" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="5" unique_id=1155965203]
+surface_material_override/0 = SubResource("StandardMaterial3D_iv1m7")
+surface_material_override/1 = SubResource("StandardMaterial3D_l1b8e")
+surface_material_override/2 = SubResource("StandardMaterial3D_vwmli")
+
+[node name="Head_Layer" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="6" unique_id=1719889094]
+surface_material_override/0 = SubResource("StandardMaterial3D_joji1")
+
+[node name="L_Arm" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="7" unique_id=228398112]
+surface_material_override/0 = SubResource("StandardMaterial3D_43tnv")
+
+[node name="L_Arm_Layer" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="8" unique_id=235349872]
+surface_material_override/0 = SubResource("StandardMaterial3D_3a25d")
+
+[node name="L_Iris" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="9" unique_id=1755597838]
+surface_material_override/0 = SubResource("StandardMaterial3D_dsvs2")
+
+[node name="L_Leg" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="10" unique_id=1969792067]
+surface_material_override/0 = SubResource("StandardMaterial3D_brvcd")
+
+[node name="L_Leg_Layer" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="11" unique_id=1062506192]
+surface_material_override/0 = SubResource("StandardMaterial3D_aepk1")
+
+[node name="R_Arm" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="12" unique_id=2115760600]
+surface_material_override/0 = SubResource("StandardMaterial3D_y31o0")
+
+[node name="R_Arm_Layer" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="13" unique_id=64783215]
+surface_material_override/0 = SubResource("StandardMaterial3D_boudf")
+
+[node name="R_Iris" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="14" unique_id=958330044]
+surface_material_override/0 = SubResource("StandardMaterial3D_vklk0")
+
+[node name="R_Leg" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="15" unique_id=1542895517]
+surface_material_override/0 = SubResource("StandardMaterial3D_rsl3c")
+
+[node name="R_Leg_Layer" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="16" unique_id=1783786112]
+surface_material_override/0 = SubResource("StandardMaterial3D_omgvr")
+
+[node name="左" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
+external_force = Vector3(-0.0033693826, 0.099181175, 0)
+
+[node name="右" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
+external_force = Vector3(0.0033693826, 0.099181175, 0)
+
+[node name="体" parent="オブジェクト中心/Node3D/ブレイブ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
+external_force = Vector3(0.012747952, -0.025280349, -0.0008494965)
+
+[node name="げんむ" parent="オブジェクト中心/Node3D" index="3" unique_id=159476684 instance=ExtResource("2_8qji4")]
+transform = Transform3D(0.99997574, 0, 0.006981492, 0, 1, 0, -0.006981492, 0, 0.99997574, -7.518276, -0.04022479, -1.011788)
+"スキン" = ExtResource("7_ae2at")
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(159476684, 231553116) index="0" unique_id=1885119474]
+bones/1/rotation = Quaternion(0.034181613, 0.029121602, -0.008148611, 0.99895805)
+bones/11/position = Vector3(5.563135e-15, 2.4317237e-22, -2.4317156e-22)
+bones/11/rotation = Quaternion(-0.03167718, -0.024751885, -0.08361624, 0.9956868)
+bones/12/rotation = Quaternion(0.0137505075, -0.0012344945, 0.022781856, 0.99964523)
+bones/13/rotation = Quaternion(-0.088197105, -0.010719801, 0.0047349543, 0.9960341)
+bones/41/rotation = Quaternion(0.014052118, -0.003094006, 0.022257205, 0.99964875)
+bones/42/rotation = Quaternion(0.52962244, -0.45520127, -0.57179034, -0.43052042)
+bones/43/rotation = Quaternion(0.03166148, 0.84892, -0.52227247, 0.07459232)
+bones/44/rotation = Quaternion(0.17040919, 0.68626577, -0.1704091, 0.6862659)
+bones/45/rotation = Quaternion(0.010031216, -0.80241567, -0.005223608, 0.59665847)
+bones/46/rotation = Quaternion(0.51358986, 0.46995246, 0.57775044, -0.42611587)
+bones/47/rotation = Quaternion(-0.081760325, 0.774293, -0.6274934, 0.0061486)
+bones/48/rotation = Quaternion(0.13303997, -0.69447863, 0.13303988, 0.6944785)
+bones/49/rotation = Quaternion(0.056465432, 0.7940464, 0.022885723, 0.6047961)
+bones/51/rotation = Quaternion(-0.07015367, 0.021887764, 0.99354404, -0.08642705)
+bones/52/rotation = Quaternion(-0.0013089034, 0.9881875, -0.14477743, -0.050232965)
+bones/53/rotation = Quaternion(0.05952354, 0.12608896, 0.9847798, -0.10376588)
+bones/54/rotation = Quaternion(-0.013364041, 0.9515432, -0.3000948, 0.06580417)
+
+[node name="R_Pupils_001" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="0" unique_id=793088975]
+transform = Transform3D(0.052080143, -0.031983, -0.99813056, -0.9875028, 0.14722186, -0.05624305, 0.1487455, 0.988586, -0.023915967, -0.10992746, 0.9900184, 0.20890313)
+
+[node name="L_Pupils_001" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="1" unique_id=718024765]
+transform = Transform3D(0.052080143, -0.031983, -0.99813056, -0.9875028, 0.14722186, -0.05624305, 0.1487455, 0.988586, -0.023915967, 0.07273042, 1.0003109, 0.21327971)
+
+[node name="head" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="2" unique_id=526805165]
+transform = Transform3D(0.99813056, -0.052080143, -0.031983, 0.05624305, 0.9875028, 0.14722186, 0.023915967, -0.1487455, 0.988586, -0.016375396, 0.7308077, 0.008267501)
+
+[node name="_設定" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="0" unique_id=2100519528]
+surface_material_override/0 = SubResource("StandardMaterial3D_hodte")
+
+[node name="Eye_001" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="1" unique_id=536784393]
+surface_material_override/0 = SubResource("StandardMaterial3D_jjlj2")
+surface_material_override/1 = SubResource("StandardMaterial3D_gek2q")
+
+[node name="Head" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="2" unique_id=1097678551]
+surface_material_override/0 = SubResource("StandardMaterial3D_ioguy")
+
+[node name="Body" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="3" unique_id=1191555467]
+surface_material_override/0 = SubResource("StandardMaterial3D_3lafl")
+
+[node name="Body_Layer" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="4" unique_id=288742404]
+surface_material_override/0 = SubResource("StandardMaterial3D_8putj")
+
+[node name="Face" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="5" unique_id=1155965203]
+surface_material_override/0 = SubResource("StandardMaterial3D_hw17o")
+surface_material_override/1 = SubResource("StandardMaterial3D_ypvoo")
+surface_material_override/2 = SubResource("StandardMaterial3D_6vme0")
+
+[node name="Head_Layer" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="6" unique_id=1719889094]
+surface_material_override/0 = SubResource("StandardMaterial3D_5iqwm")
+
+[node name="L_Arm" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="7" unique_id=228398112]
+surface_material_override/0 = SubResource("StandardMaterial3D_iqhgi")
+
+[node name="L_Arm_Layer" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="8" unique_id=235349872]
+surface_material_override/0 = SubResource("StandardMaterial3D_t08vg")
+
+[node name="L_Iris" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="9" unique_id=1755597838]
+surface_material_override/0 = SubResource("StandardMaterial3D_8vkfi")
+
+[node name="L_Leg" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="10" unique_id=1969792067]
+surface_material_override/0 = SubResource("StandardMaterial3D_mcv6s")
+
+[node name="L_Leg_Layer" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="11" unique_id=1062506192]
+surface_material_override/0 = SubResource("StandardMaterial3D_pkjg7")
+
+[node name="R_Arm" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="12" unique_id=2115760600]
+surface_material_override/0 = SubResource("StandardMaterial3D_yjlwm")
+
+[node name="R_Arm_Layer" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="13" unique_id=64783215]
+surface_material_override/0 = SubResource("StandardMaterial3D_mkyf0")
+
+[node name="R_Iris" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="14" unique_id=958330044]
+surface_material_override/0 = SubResource("StandardMaterial3D_tirdf")
+
+[node name="R_Leg" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="15" unique_id=1542895517]
+surface_material_override/0 = SubResource("StandardMaterial3D_h2iud")
+
+[node name="R_Leg_Layer" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="16" unique_id=1783786112]
+surface_material_override/0 = SubResource("StandardMaterial3D_wswva")
+
+[node name="左" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
+external_force = Vector3(-0.0033693826, 0.099181175, 0)
+
+[node name="右" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
+external_force = Vector3(0.0033693826, 0.099181175, 0)
+
+[node name="体" parent="オブジェクト中心/Node3D/げんむ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
+external_force = Vector3(0.012747952, -0.025280349, -0.0008494965)
+
+[editable path="オブジェクト中心/演出モデル"]
+[editable path="オブジェクト中心/Node3D/レーザー"]
+[editable path="オブジェクト中心/Node3D/スナイプ"]
+[editable path="オブジェクト中心/Node3D/ブレイブ"]
+[editable path="オブジェクト中心/Node3D/げんむ"]

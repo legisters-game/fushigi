@@ -265,9 +265,9 @@ mesh = ExtResource("8_bpsjp")
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
 mesh = ExtResource("9_prm0e")
 
-[node name="-16,128_a_Chunk" type="Node3D" parent="街全体ビュー" unique_id=1594971026]
+[node name="-16,128,a_Chunk" type="Node3D" parent="街全体ビュー" unique_id=1594971026]
 
-[node name="-16,128_a" type="MeshInstance3D" parent="街全体ビュー/-16,128_a_Chunk" unique_id=814277640]
+[node name="-16,128,a" type="MeshInstance3D" parent="街全体ビュー/-16,128,a_Chunk" unique_id=814277640]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
 mesh = ExtResource("10_36ii8")
 

@@ -479,10 +479,6 @@ bones/12/rotation = Quaternion(0, 0, 0, 1)
 bones/12/scale = Vector3(1, 1, 1)
 bones/13/rotation = Quaternion(0, 0, 0, 1)
 bones/13/scale = Vector3(1, 1, 1)
-bones/15/rotation = Quaternion(2.0879657e-23, 1e-45, 6.1294764e-23, 1)
-bones/16/rotation = Quaternion(2.0879657e-23, 1e-45, 6.1294764e-23, 1)
-bones/17/rotation = Quaternion(2.0879657e-23, 1e-45, 6.1294764e-23, 1)
-bones/18/rotation = Quaternion(2.0879657e-23, 1e-45, 6.1294764e-23, 1)
 bones/41/rotation = Quaternion(0, 0, 0, 1)
 bones/42/rotation = Quaternion(0.5, -0.5, -0.5, -0.5)
 bones/43/rotation = Quaternion(0, 1, 0, 0)
@@ -562,13 +558,13 @@ surface_material_override/0 = SubResource("StandardMaterial3D_re5eh")
 surface_material_override/0 = SubResource("StandardMaterial3D_7b713")
 
 [node name="左" parent="オブジェクト中心/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
-external_force = Vector3(0.035937827, -0.06418686, 0)
+external_force = Vector3(0.044659518, 0.061807677, 0)
 
 [node name="右" parent="オブジェクト中心/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
-external_force = Vector3(-0.035937827, -0.06418686, 0)
+external_force = Vector3(-0.044659518, 0.061807677, 0)
 
 [node name="体" parent="オブジェクト中心/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
-external_force = Vector3(0.012643021, 0.015286837, 0.020707678)
+external_force = Vector3(0.013652591, 0.02014565, 0.019737784)
 
 [node name="AnimationPlayer" parent="オブジェクト中心/レクレイス" index="1" unique_id=1180611621]
 libraries/mixamo = SubResource("AnimationLibrary_bslyf")

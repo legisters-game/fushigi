@@ -28,6 +28,7 @@ func _ready() -> void:
 	音声有効=データロガー.システム設定読み込み("音声有効")
 
 func 表示(誰:String,メッセージ内容:Array[セリフオブジェクト])->void:
+	#メッセージがない時は無効にしたまえ
 	show()
 	名前.text=誰
 	#外部でtrueにして強制的にログを終了させる
@@ -55,6 +56,7 @@ func 表示(誰:String,メッセージ内容:Array[セリフオブジェクト])
 			await ログ進行
 		else:
 			await ログ進行
+	await RenderingServer.frame_pre_draw
 	if 相手NPC:
 		相手NPC.表情切り替え(表情オブジェクト.表情.通常)
 		相手NPC.会話前回転戻し()

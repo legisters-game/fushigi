@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="特殊アニメオブジェクト" format=3 uid="uid://j0ie84cytmie"]
+
+[ext_resource type="Script" uid="uid://kroxk78py1a2" path="res://拡張リソース/特殊アニメーションオブジェクト.gd" id="1_ybsjr"]
+
+[resource]
+script = ExtResource("1_ybsjr")
+metadata/_custom_type_script = "uid://kroxk78py1a2"

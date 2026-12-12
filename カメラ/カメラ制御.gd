@@ -26,7 +26,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	if not 目標:
+	if not 目標 or 親.GUI使用中:
 		return
 	
 	rotation_degrees.y-=視点回転.x*delta*感度
@@ -51,7 +51,7 @@ func _physics_process(delta: float) -> void:
 	視点回転=Vector2.ZERO
 
 func _input(event: InputEvent) -> void:
-	if Engine.is_editor_hint():return
+	if Engine.is_editor_hint()or 親.GUI使用中:return
 	if event is InputEventMouseMotion:
 		var マウス:InputEventMouseMotion=event
 		視点回転=マウス.screen_relative
