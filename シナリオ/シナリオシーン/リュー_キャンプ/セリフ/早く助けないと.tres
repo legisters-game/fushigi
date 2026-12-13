@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="セリフオブジェクト" format=3 uid="uid://dw1l3prdixtd3"]
+
+[ext_resource type="Script" uid="uid://4uxnotone8su" path="res://拡張リソース/セリフオブジェクト.gd" id="1_02pi7"]
+
+[resource]
+script = ExtResource("1_02pi7")
+"セリフ" = "早く助けないと…"
+metadata/_custom_type_script = "uid://4uxnotone8su"

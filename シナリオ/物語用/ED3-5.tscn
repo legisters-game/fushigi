@@ -237,6 +237,11 @@ _data = {
 &"開始": SubResource("Animation_f1fak")
 }
 
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_57jdk"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 0.01
+dof_blur_far_transition = 2.9
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vnj0b"]
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("3_vnj0b")
@@ -816,7 +821,7 @@ _data = {
 }
 
 [node name="演出基盤" unique_id=854987473 instance=ExtResource("1_kdlwe")]
-"表示チャンク" = Array[String](["res://街チャンク処理/街シーン/544,-96,a.tscn", "res://街チャンク処理/街シーン/608,-160,a.tscn", "res://街チャンク処理/街シーン/464,-128,a.tscn", "res://街チャンク処理/街シーン/496,-48,a.tscn", "res://街チャンク処理/街シーン/464,32,a.tscn"])
+"表示チャンク" = Array[String](["uid://ca8hsftxt2cq8", "uid://b3t446kj4god1", "uid://byjuxt2gpeljf", "uid://byaniw7i71213", "uid://cfq0wgy56sopc", "uid://coiffeicehu3k", "uid://bmuk1gs00nh3v"])
 
 [node name="DirectionalLight3D" parent="." index="0" unique_id=1645973784]
 transform = Transform3D(0.061048508, 0.7119201, -0.6996019, 0, 0.70090926, 0.71325046, 0.9981348, -0.043542877, 0.042789463, 0, 0, 0)
@@ -833,7 +838,8 @@ libraries/ = SubResource("AnimationLibrary_vnj0b")
 transform = Transform3D(0.85979766, 0, 0.51063496, 0, 1, 0, -0.51063496, 0, 0.85979766, 317.85745, 3.1926851, -101.744865)
 
 [node name="演出カメラ" parent="オブジェクト中心" index="0" unique_id=1454396540 node_paths=PackedStringArray("ターゲット")]
-transform = Transform3D(0.36310732, 0.093217894, -0.9270724, 0, 0.9949828, 0.10004633, 0.9317472, -0.036327556, 0.36128557, -22.100952, -0.96415687, -13.066452)
+transform = Transform3D(0.75502294, 0.0065034456, -0.65566605, 0, 0.9999509, 0.009918351, 0.6556983, -0.0074885823, 0.7549858, -22.100952, -0.96415687, -13.066452)
+attributes = SubResource("CameraAttributesPractical_57jdk")
 "ターゲット" = [NodePath("../プレイヤー開始位置"), NodePath("../プレイヤー終了位置"), NodePath("../プレイヤー終了位置2")]
 "ターゲット番号" = 1
 "切り替え時間" = 0.3
@@ -853,65 +859,114 @@ transform = Transform3D(0.1246556, 0, -0.99219966, 0, 1, 0, 0.99219966, 0, 0.124
 "スキン" = ExtResource("3_vnj0b")
 
 [node name="GeneralSkeleton" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(1106972114, 231553116) index="0" unique_id=1885119474]
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
 bones/4/rotation = Quaternion(0.5000002, 0.49999997, 0.4999999, -0.49999997)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
 bones/8/rotation = Quaternion(0.70710677, 4.214687e-08, -1.1238248e-08, 0.70710677)
+bones/8/skin_scale = Vector3(1, 1, 1)
 bones/9/rotation = Quaternion(0.70710677, -2.669254e-08, 0.70710677, 2.6692538e-08)
+bones/9/skin_scale = Vector3(1, 1, 1)
 bones/10/rotation = Quaternion(0.5000003, 0.5000002, 0.4999998, -0.49999973)
+bones/10/skin_scale = Vector3(1, 1, 1)
 bones/11/position = Vector3(5.563135e-15, 2.4317237e-22, -2.4317156e-22)
+bones/11/skin_scale = Vector3(1, 1, 1)
 bones/12/position = Vector3(0.0002975464, 0.36532652, -0.0018005371)
 bones/12/rotation = Quaternion(0.009885556, 0.012560942, -0.020601926, 0.99966)
 bones/12/scale = Vector3(1, 0.9999999, 0.99999994)
+bones/12/skin_scale = Vector3(1, 1, 1)
 bones/13/position = Vector3(-1.4512887e-05, 0.3659995, 4.8635793e-06)
 bones/13/rotation = Quaternion(0.0013821713, -0.07762535, 0.028587673, 0.9965717)
 bones/13/scale = Vector3(1, 0.99999994, 0.99999976)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/skin_scale = Vector3(1, 1, 1)
+bones/15/skin_scale = Vector3(1, 1, 1)
+bones/16/skin_scale = Vector3(1, 1, 1)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/skin_scale = Vector3(1, 1, 1)
+bones/19/skin_scale = Vector3(1, 1, 1)
+bones/20/skin_scale = Vector3(1, 1, 1)
+bones/21/skin_scale = Vector3(1, 1, 1)
+bones/22/skin_scale = Vector3(1, 1, 1)
+bones/23/skin_scale = Vector3(1, 1, 1)
+bones/24/skin_scale = Vector3(1, 1, 1)
+bones/25/skin_scale = Vector3(1, 1, 1)
+bones/26/skin_scale = Vector3(1, 1, 1)
+bones/27/skin_scale = Vector3(1, 1, 1)
+bones/28/skin_scale = Vector3(1, 1, 1)
+bones/29/skin_scale = Vector3(1, 1, 1)
+bones/30/skin_scale = Vector3(1, 1, 1)
+bones/31/skin_scale = Vector3(1, 1, 1)
 bones/32/rotation = Quaternion(-1.0956856e-22, -0.70710677, 1.6862519e-22, 0.70710677)
+bones/32/skin_scale = Vector3(1, 1, 1)
 bones/33/rotation = Quaternion(-1.0956856e-22, -0.70710677, 1.6862519e-22, 0.70710677)
+bones/33/skin_scale = Vector3(1, 1, 1)
+bones/34/skin_scale = Vector3(1, 1, 1)
+bones/35/skin_scale = Vector3(1, 1, 1)
+bones/36/skin_scale = Vector3(1, 1, 1)
 bones/37/rotation = Quaternion(-1.0956856e-22, -0.70710677, 1.6862519e-22, 0.70710677)
+bones/37/skin_scale = Vector3(1, 1, 1)
 bones/38/rotation = Quaternion(-1.0956856e-22, -0.70710677, 1.6862519e-22, 0.70710677)
+bones/38/skin_scale = Vector3(1, 1, 1)
+bones/39/skin_scale = Vector3(1, 1, 1)
+bones/40/skin_scale = Vector3(1, 1, 1)
+bones/41/skin_scale = Vector3(1, 1, 1)
 bones/42/position = Vector3(-0.3660189, 0.24398768, -8.7493885e-05)
 bones/42/rotation = Quaternion(0.49685735, -0.41139472, -0.6260458, -0.43812543)
 bones/42/scale = Vector3(1.0000001, 0.9999999, 1.0000004)
+bones/42/skin_scale = Vector3(1, 1, 1)
+bones/43/skin_scale = Vector3(1, 1, 1)
 bones/44/position = Vector3(-0.021266667, 0.24584827, 1.1970699e-05)
 bones/44/rotation = Quaternion(0.20022605, 0.6736494, -0.0870681, 0.7060632)
 bones/44/scale = Vector3(0.99999976, 1, 0.99999976)
+bones/44/skin_scale = Vector3(1, 1, 1)
 bones/45/rotation = Quaternion(-0.013975877, -0.7570019, -0.057508547, 0.65072703)
+bones/45/skin_scale = Vector3(1, 1, 1)
+bones/46/skin_scale = Vector3(1, 1, 1)
 bones/47/position = Vector3(2.5294346e-06, -1.0166898e-05, -1.4585801e-06)
 bones/47/rotation = Quaternion(-0.0001052032, 0.8811179, -0.44860813, -0.14960702)
 bones/47/scale = Vector3(1.0000002, 1.0000001, 1)
+bones/47/skin_scale = Vector3(1, 1, 1)
 bones/48/position = Vector3(0.021185255, 0.24584492, 2.4412302e-05)
 bones/48/rotation = Quaternion(0.12217751, -0.60667974, 0.22189878, 0.7535075)
 bones/48/scale = Vector3(0.99999976, 0.9999998, 0.9999998)
+bones/48/skin_scale = Vector3(1, 1, 1)
 bones/49/rotation = Quaternion(0.0012786837, 0.7390464, 0.081276745, 0.6687322)
+bones/49/skin_scale = Vector3(1, 1, 1)
+bones/50/skin_scale = Vector3(1, 1, 1)
 bones/51/position = Vector3(-0.12200928, -0.24399994, -9.156389e-05)
 bones/51/rotation = Quaternion(-0.03125559, 0.05296498, 0.99169916, 0.11291852)
 bones/51/scale = Vector3(0.9999998, 0.9999999, 1)
+bones/51/skin_scale = Vector3(1, 1, 1)
 bones/52/position = Vector3(8.9574e-06, 0.33549744, -3.2517422e-05)
 bones/52/rotation = Quaternion(0.040128384, 0.98246056, -0.1792777, -0.031945426)
 bones/52/scale = Vector3(0.9999999, 0.99999994, 0.99999976)
+bones/52/skin_scale = Vector3(1, 1, 1)
 bones/53/position = Vector3(0.12198639, -0.24399994, -1.1149661e-08)
 bones/53/rotation = Quaternion(0.007588247, 0.1404527, 0.9855431, -0.094447814)
 bones/53/scale = Vector3(1.0000001, 0.99999994, 0.9999999)
+bones/53/skin_scale = Vector3(1, 1, 1)
 bones/54/position = Vector3(1.5977714e-05, 0.33549014, -2.248032e-05)
 bones/54/rotation = Quaternion(0.041802928, 0.9484834, -0.29682156, 0.10260946)
 bones/54/scale = Vector3(0.9999999, 1, 1)
+bones/54/skin_scale = Vector3(1, 1, 1)
+bones/55/skin_scale = Vector3(1, 1, 1)
+bones/56/skin_scale = Vector3(1, 1, 1)
+bones/57/skin_scale = Vector3(1, 1, 1)
 
-[node name="R_Pupils_001" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="0" unique_id=793088975]
-transform = Transform3D(0.015798617, -0.13034923, -0.99134225, -0.99969465, -0.020891875, -0.013184688, -0.018992389, 0.9912477, -0.13063952, -0.0927778, 0.9558944, 0.23737204)
-
-[node name="L_Pupils_001" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="1" unique_id=718024765]
-transform = Transform3D(0.015798617, -0.13034923, -0.99134225, -0.99969465, -0.020891875, -0.013184688, -0.018992389, 0.9912477, -0.13063952, 0.088637814, 0.9583072, 0.26127905)
-
-[node name="head" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="2" unique_id=526805165]
-transform = Transform3D(0.99134225, -0.015798617, -0.13034923, 0.013184688, 0.99969465, -0.020891875, 0.13063952, 0.018992389, 0.9912477, 0.015449524, 0.73094416, 0.0052490234)
-
-[node name="_設定" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="0" unique_id=2100519528]
+[node name="_設定" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" parent_id_path=PackedInt32Array(1106972114, 526805165) index="0" unique_id=2100519528]
 surface_material_override/0 = SubResource("StandardMaterial3D_vnj0b")
 
-[node name="Eye_001" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="1" unique_id=536784393]
+[node name="Eye_001" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" parent_id_path=PackedInt32Array(1106972114, 526805165) index="1" unique_id=536784393]
 surface_material_override/0 = SubResource("StandardMaterial3D_cn6t0")
 surface_material_override/1 = SubResource("StandardMaterial3D_unclr")
 
-[node name="Head" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="2" unique_id=1097678551]
+[node name="Head" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" parent_id_path=PackedInt32Array(1106972114, 526805165) index="2" unique_id=1097678551]
 surface_material_override/0 = SubResource("StandardMaterial3D_l1lwb")
 
 [node name="Body" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="3" unique_id=1191555467]
@@ -959,13 +1014,13 @@ surface_material_override/0 = SubResource("StandardMaterial3D_fyidp")
 surface_material_override/0 = SubResource("StandardMaterial3D_l0xw5")
 
 [node name="左" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
-external_force = Vector3(0.038188916, 0.03372931, 0)
+external_force = Vector3(-0.045977402, 0.09384939, 0)
 
 [node name="右" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
-external_force = Vector3(-0.038188916, 0.03372931, 0)
+external_force = Vector3(0.045977402, 0.09384939, 0)
 
 [node name="体" parent="オブジェクト中心/演出モデル/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
-external_force = Vector3(-0.014937331, 0.016426438, 0.0022391777)
+external_force = Vector3(0.014734376, -0.00798011, 0.02038646)
 
 [node name="AnimationPlayer" parent="オブジェクト中心/演出モデル" index="1" unique_id=1180611621]
 "libraries/外部" = SubResource("AnimationLibrary_cn6t0")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="セリフオブジェクト" format=3 uid="uid://dgqudtikrxob0"]
+
+[ext_resource type="Script" uid="uid://4uxnotone8su" path="res://拡張リソース/セリフオブジェクト.gd" id="1_lgeam"]
+[ext_resource type="AudioStream" uid="uid://dtuwj5nc04nww" path="res://シナリオ/シナリオシーン/リュー_キャンプ/セリフ/ボイス/お腹が空いてるんですか？.wav" id="2_tpaj1"]
+
+[resource]
+script = ExtResource("1_lgeam")
+"セリフ" = "お腹が空いてるんですか？"
+"ボイス" = ExtResource("2_tpaj1")
+metadata/_custom_type_script = "uid://4uxnotone8su"

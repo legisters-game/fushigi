@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="セリフオブジェクト" format=3 uid="uid://fk2h5pxwns7c"]
+
+[ext_resource type="Script" uid="uid://4uxnotone8su" path="res://拡張リソース/セリフオブジェクト.gd" id="1_cegoo"]
+[ext_resource type="AudioStream" uid="uid://c32qrvfalwru6" path="res://シナリオ/シナリオシーン/リュー_キャンプ/セリフ/ボイス/ええ、もちろんですよ。.wav" id="2_4dj3k"]
+
+[resource]
+script = ExtResource("1_cegoo")
+"セリフ" = "ええ、もちろんですよ。
+ね、キールさん？"
+"ボイス" = ExtResource("2_4dj3k")
+metadata/_custom_type_script = "uid://4uxnotone8su"

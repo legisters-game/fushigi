@@ -1,0 +1,462 @@
+[gd_scene format=3 uid="uid://dywfrmwlnej3h"]
+
+[ext_resource type="PackedScene" uid="uid://blg0wki80emvo" path="res://シナリオ/演出基盤.tscn" id="1_vvrdw"]
+[ext_resource type="PackedScene" uid="uid://xxia3auyt7w6" path="res://乗り物/バイク/bike.glb" id="2_gjxum"]
+[ext_resource type="PackedScene" uid="uid://bs8n5xvhfrqsw" path="res://エンティティ/演出用/演出モデル.tscn" id="2_mk3a4"]
+[ext_resource type="Texture2D" uid="uid://dneasebinf66j" path="res://エンティティ/表情管理/ライダー/rider.png" id="4_gjxum"]
+[ext_resource type="Texture2D" uid="uid://coqy2vilqdvfw" path="res://エンティティ/表情管理/キング/変身/king.png" id="4_k242x"]
+
+[sub_resource type="Environment" id="Environment_hclyo"]
+background_mode = 1
+tonemap_mode = 3
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_bounce_feedback = 0.4
+sdfgi_min_cell_size = 0.15625
+sdfgi_y_scale = 2
+sdfgi_energy = 1.8
+glow_enabled = true
+glow_levels/3 = 2.9
+glow_levels/4 = 11.04
+glow_levels/5 = 2.01
+glow_normalized = true
+
+[sub_resource type="Animation" id="Animation_gjxum"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("オブジェクト中心/バイク移動:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -9)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/MeshInstance3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.27925268, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("オブジェクト中心/MeshInstance3D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("オブジェクト中心/MeshInstance3D:mesh:material:albedo_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0, 0.6)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("オブジェクト中心/演出カメラ/OmniLight3D:omni_range")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.11]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("オブジェクト中心/演出カメラ/OmniLight3D:light_specular")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3.256]
+}
+
+[sub_resource type="Animation" id="Animation_k242x"]
+resource_name = "開始"
+length = 10.0
+step = 0.1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:セリフ管理")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(10),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"演出終了"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/バイク移動:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, -9), Vector3(0, 0, 4.675)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("オブジェクト中心/MeshInstance3D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.6, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.27925268, 0), Vector3(0, -14.870205, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("オブジェクト中心/MeshInstance3D:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.6, 2.3, 3),
+"transitions": PackedFloat32Array(0.8408964, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(2.9585714, 2.9585714, 2.9585714), Vector3(22.825, 22.825, 22.825)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("オブジェクト中心/MeshInstance3D:mesh:material:albedo_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.20000005, 1.6, 2.3, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 0.015686275), Color(1, 0, 0, 0.015686275), Color(1, 0, 0, 1), Color(18.892157, 1.637231, 1.3128003, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("オブジェクト中心/演出カメラ/OmniLight3D:omni_range")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(2.3, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.11, 4096.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("オブジェクト中心/演出カメラ/OmniLight3D:light_specular")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(2.3, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [3.256, 16.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xubye"]
+_data = {
+&"RESET": SubResource("Animation_gjxum"),
+&"開始": SubResource("Animation_k242x")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k44mn"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1.9452213, 0, 0, 1)
+grow = true
+grow_amount = 0.01
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gjxum"]
+next_pass = SubResource("StandardMaterial3D_k44mn")
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+diffuse_mode = 3
+albedo_color = Color(1, 0, 0, 0.6)
+emission_enabled = true
+emission = Color(0.5058824, 0, 0, 1)
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(1.9452213, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6fltu"]
+material = SubResource("StandardMaterial3D_gjxum")
+
+[node name="演出基盤" unique_id=854987473 instance=ExtResource("1_vvrdw")]
+"表示チャンク" = Array[String](["uid://c0swxdqclkb5r"])
+
+[node name="DirectionalLight3D" parent="." index="0" unique_id=1645973784]
+transform = Transform3D(-0.8660253, -0.43301272, 0.25, 0, 0.4999999, 0.86602545, -0.5, 0.7499999, -0.43301266, 0, 0, 0)
+
+[node name="WorldEnvironment" parent="." index="1" unique_id=1342154977]
+environment = SubResource("Environment_hclyo")
+
+[node name="AnimationPlayer" parent="." index="2" unique_id=341811062]
+libraries/ = SubResource("AnimationLibrary_xubye")
+
+[node name="演出カメラ" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="0" unique_id=1454396540 node_paths=PackedStringArray("ターゲット")]
+transform = Transform3D(1, 0, 0, 0, 0.8475154, 0.5307708, 0, -0.5307708, 0.8475154, 0, 5.83, 6.745)
+"ターゲット" = [NodePath("../プレイヤー開始位置"), NodePath("../MeshInstance3D/Marker3D")]
+"ターゲット番号" = 1
+
+[node name="OmniLight3D" type="OmniLight3D" parent="オブジェクト中心/演出カメラ" index="0" unique_id=1886387586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10100412, -0.82863)
+light_specular = 3.256
+omni_range = 0.11
+
+[node name="バイク移動" type="Node3D" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="3" unique_id=454691709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
+
+[node name="バイク" parent="オブジェクト中心/バイク移動" index="0" unique_id=1604825992 instance=ExtResource("2_gjxum")]
+transform = Transform3D(-0.575, 0, 8.682258e-08, 0, 0.575, 0, -8.682258e-08, 0, -0.575, -2.3479729, 0, 1.4489911)
+
+[node name="レクレイス" parent="オブジェクト中心/バイク移動/バイク" index="1" unique_id=1106972114 instance=ExtResource("2_mk3a4")]
+transform = Transform3D(-1.7391305, 0, -2.626014e-07, 0, 1.7391305, 0, 2.626014e-07, 0, -1.7391305, -0.082389176, -0.07077352, 0.13551688)
+"子を隠す" = true
+"スキン" = ExtResource("4_gjxum")
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/バイク移動/バイク/レクレイス/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(1106972114, 231553116) index="0" unique_id=1885119474]
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/rotation = Quaternion(0.17551306, -0.0054877163, -0.033857785, 0.9838795)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/rotation = Quaternion(-0.082630746, -0.010936874, 0.018905379, 0.9963409)
+bones/11/skin_scale = Vector3(1, 1, 1)
+bones/12/rotation = Quaternion(0.019741116, -0.0008651957, -0.0033573692, 0.99979913)
+bones/12/skin_scale = Vector3(1, 1, 1)
+bones/13/rotation = Quaternion(-0.14776275, 0.030659461, 0.027925488, 0.988153)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/skin_scale = Vector3(1, 1, 1)
+bones/15/skin_scale = Vector3(1, 1, 1)
+bones/16/skin_scale = Vector3(1, 1, 1)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/skin_scale = Vector3(1, 1, 1)
+bones/19/skin_scale = Vector3(1, 1, 1)
+bones/20/skin_scale = Vector3(1, 1, 1)
+bones/21/skin_scale = Vector3(1, 1, 1)
+bones/22/skin_scale = Vector3(1, 1, 1)
+bones/23/skin_scale = Vector3(1, 1, 1)
+bones/24/skin_scale = Vector3(1, 1, 1)
+bones/25/skin_scale = Vector3(1, 1, 1)
+bones/26/skin_scale = Vector3(1, 1, 1)
+bones/27/skin_scale = Vector3(1, 1, 1)
+bones/28/skin_scale = Vector3(1, 1, 1)
+bones/29/skin_scale = Vector3(1, 1, 1)
+bones/30/skin_scale = Vector3(1, 1, 1)
+bones/31/skin_scale = Vector3(1, 1, 1)
+bones/32/skin_scale = Vector3(1, 1, 1)
+bones/33/skin_scale = Vector3(1, 1, 1)
+bones/34/skin_scale = Vector3(1, 1, 1)
+bones/35/skin_scale = Vector3(1, 1, 1)
+bones/36/skin_scale = Vector3(1, 1, 1)
+bones/37/skin_scale = Vector3(1, 1, 1)
+bones/38/skin_scale = Vector3(1, 1, 1)
+bones/39/skin_scale = Vector3(1, 1, 1)
+bones/40/skin_scale = Vector3(1, 1, 1)
+bones/41/rotation = Quaternion(0.019743016, -0.00089419674, -0.0033914708, 0.99979895)
+bones/41/skin_scale = Vector3(1, 1, 1)
+bones/42/rotation = Quaternion(0.45505324, -0.49966, -0.63255155, -0.37834504)
+bones/42/skin_scale = Vector3(1, 1, 1)
+bones/43/rotation = Quaternion(-0.31655166, 0.8704233, -0.36916426, -0.07665539)
+bones/43/skin_scale = Vector3(1, 1, 1)
+bones/44/rotation = Quaternion(0.22844653, 0.6691878, -0.22844641, 0.6691878)
+bones/44/skin_scale = Vector3(1, 1, 1)
+bones/45/rotation = Quaternion(0.051366396, -0.8342627, -0.04151512, 0.54739714)
+bones/45/skin_scale = Vector3(1, 1, 1)
+bones/46/rotation = Quaternion(0.45157743, 0.5128062, 0.60265017, -0.41221416)
+bones/46/skin_scale = Vector3(1, 1, 1)
+bones/47/rotation = Quaternion(0.19126198, 0.87934536, -0.42973715, 0.07413869)
+bones/47/skin_scale = Vector3(1, 1, 1)
+bones/48/rotation = Quaternion(0.33794203, -0.62112427, 0.33794174, 0.62112427)
+bones/48/skin_scale = Vector3(1, 1, 1)
+bones/49/rotation = Quaternion(-0.055485927, 0.8355123, 0.123014, 0.53264254)
+bones/49/skin_scale = Vector3(1, 1, 1)
+bones/50/skin_scale = Vector3(1, 1, 1)
+bones/51/rotation = Quaternion(-0.045849886, 0.6844522, 0.725869, 0.050370272)
+bones/51/skin_scale = Vector3(1, 1, 1)
+bones/52/rotation = Quaternion(0.050504427, 0.6878693, -0.72091484, -0.067578964)
+bones/52/skin_scale = Vector3(1, 1, 1)
+bones/53/rotation = Quaternion(0.07807796, 0.67046744, 0.7330128, -0.08408081)
+bones/53/skin_scale = Vector3(1, 1, 1)
+bones/54/rotation = Quaternion(0.08228099, 0.71209544, -0.69694877, -0.020308008)
+bones/54/skin_scale = Vector3(1, 1, 1)
+bones/55/skin_scale = Vector3(1, 1, 1)
+bones/56/skin_scale = Vector3(1, 1, 1)
+bones/57/skin_scale = Vector3(1, 1, 1)
+
+[node name="左" parent="オブジェクト中心/バイク移動/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
+external_force = Vector3(-0.01344574, -0.09598731, 0)
+
+[node name="右" parent="オブジェクト中心/バイク移動/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
+external_force = Vector3(0.01344574, -0.09598731, 0)
+
+[node name="体" parent="オブジェクト中心/バイク移動/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
+external_force = Vector3(0.012329158, -0.022846216, 0.014942203)
+
+[node name="AnimationPlayer" parent="オブジェクト中心/バイク移動/バイク/レクレイス" index="1" unique_id=1180611621]
+autoplay = &"座る"
+
+[node name="OmniLight3D" type="OmniLight3D" parent="オブジェクト中心/バイク移動/バイク" index="2" unique_id=133086817]
+transform = Transform3D(1.7391305, 0, -2.842171e-14, 0, 1.7391305, 0, 2.842171e-14, 0, 1.7391305, 0.26443243, 1.3530679, -1.5028958)
+light_color = Color(2.6726522, 1.4863858, 1.3241613, 1)
+light_size = 0.656
+
+[node name="バイク2" parent="オブジェクト中心/バイク移動" index="1" unique_id=2130698940 instance=ExtResource("2_gjxum")]
+transform = Transform3D(-0.575, 0, 8.682258e-08, 0, 0.575, 0, -8.682258e-08, 0, -0.575, 2.6520271, 0, 1.4489911)
+
+[node name="キング" parent="オブジェクト中心/バイク移動/バイク2" index="1" unique_id=404231839 instance=ExtResource("2_mk3a4")]
+transform = Transform3D(-1.7391305, 0, -2.6260142e-07, 0, 1.7391305, 0, 2.6260142e-07, 0, -1.7391305, -0.082389176, -0.07077352, 0.13551688)
+"子を隠す" = true
+"スキン" = ExtResource("4_k242x")
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/バイク移動/バイク2/キング/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(404231839, 231553116) index="0" unique_id=1885119474]
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/rotation = Quaternion(0.17551306, -0.0054877163, -0.033857785, 0.9838795)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/rotation = Quaternion(-0.082630746, -0.010936874, 0.018905379, 0.9963409)
+bones/11/skin_scale = Vector3(1, 1, 1)
+bones/12/rotation = Quaternion(0.019741116, -0.0008651957, -0.0033573692, 0.99979913)
+bones/12/skin_scale = Vector3(1, 1, 1)
+bones/13/rotation = Quaternion(-0.14776275, 0.030659461, 0.027925488, 0.988153)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/skin_scale = Vector3(1, 1, 1)
+bones/15/skin_scale = Vector3(1, 1, 1)
+bones/16/skin_scale = Vector3(1, 1, 1)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/skin_scale = Vector3(1, 1, 1)
+bones/19/skin_scale = Vector3(1, 1, 1)
+bones/20/skin_scale = Vector3(1, 1, 1)
+bones/21/skin_scale = Vector3(1, 1, 1)
+bones/22/skin_scale = Vector3(1, 1, 1)
+bones/23/skin_scale = Vector3(1, 1, 1)
+bones/24/skin_scale = Vector3(1, 1, 1)
+bones/25/skin_scale = Vector3(1, 1, 1)
+bones/26/skin_scale = Vector3(1, 1, 1)
+bones/27/skin_scale = Vector3(1, 1, 1)
+bones/28/skin_scale = Vector3(1, 1, 1)
+bones/29/skin_scale = Vector3(1, 1, 1)
+bones/30/skin_scale = Vector3(1, 1, 1)
+bones/31/skin_scale = Vector3(1, 1, 1)
+bones/32/skin_scale = Vector3(1, 1, 1)
+bones/33/skin_scale = Vector3(1, 1, 1)
+bones/34/skin_scale = Vector3(1, 1, 1)
+bones/35/skin_scale = Vector3(1, 1, 1)
+bones/36/skin_scale = Vector3(1, 1, 1)
+bones/37/skin_scale = Vector3(1, 1, 1)
+bones/38/skin_scale = Vector3(1, 1, 1)
+bones/39/skin_scale = Vector3(1, 1, 1)
+bones/40/skin_scale = Vector3(1, 1, 1)
+bones/41/rotation = Quaternion(0.019743016, -0.00089419674, -0.0033914708, 0.99979895)
+bones/41/skin_scale = Vector3(1, 1, 1)
+bones/42/rotation = Quaternion(0.45505324, -0.49966, -0.63255155, -0.37834504)
+bones/42/skin_scale = Vector3(1, 1, 1)
+bones/43/rotation = Quaternion(-0.31655166, 0.8704233, -0.36916426, -0.07665539)
+bones/43/skin_scale = Vector3(1, 1, 1)
+bones/44/rotation = Quaternion(0.22844653, 0.6691878, -0.22844641, 0.6691878)
+bones/44/skin_scale = Vector3(1, 1, 1)
+bones/45/rotation = Quaternion(0.051366396, -0.8342627, -0.04151512, 0.54739714)
+bones/45/skin_scale = Vector3(1, 1, 1)
+bones/46/rotation = Quaternion(0.45157743, 0.5128062, 0.60265017, -0.41221416)
+bones/46/skin_scale = Vector3(1, 1, 1)
+bones/47/rotation = Quaternion(0.19126198, 0.87934536, -0.42973715, 0.07413869)
+bones/47/skin_scale = Vector3(1, 1, 1)
+bones/48/rotation = Quaternion(0.33794203, -0.62112427, 0.33794174, 0.62112427)
+bones/48/skin_scale = Vector3(1, 1, 1)
+bones/49/rotation = Quaternion(-0.055485927, 0.8355123, 0.123014, 0.53264254)
+bones/49/skin_scale = Vector3(1, 1, 1)
+bones/50/skin_scale = Vector3(1, 1, 1)
+bones/51/rotation = Quaternion(-0.045849886, 0.6844522, 0.725869, 0.050370272)
+bones/51/skin_scale = Vector3(1, 1, 1)
+bones/52/rotation = Quaternion(0.050504427, 0.6878693, -0.72091484, -0.067578964)
+bones/52/skin_scale = Vector3(1, 1, 1)
+bones/53/rotation = Quaternion(0.07807796, 0.67046744, 0.7330128, -0.08408081)
+bones/53/skin_scale = Vector3(1, 1, 1)
+bones/54/rotation = Quaternion(0.08228099, 0.71209544, -0.69694877, -0.020308008)
+bones/54/skin_scale = Vector3(1, 1, 1)
+bones/55/skin_scale = Vector3(1, 1, 1)
+bones/56/skin_scale = Vector3(1, 1, 1)
+bones/57/skin_scale = Vector3(1, 1, 1)
+
+[node name="左" parent="オブジェクト中心/バイク移動/バイク2/キング/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
+external_force = Vector3(-0.01344574, -0.09598731, 0)
+
+[node name="右" parent="オブジェクト中心/バイク移動/バイク2/キング/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
+external_force = Vector3(0.01344574, -0.09598731, 0)
+
+[node name="体" parent="オブジェクト中心/バイク移動/バイク2/キング/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
+external_force = Vector3(0.012329158, -0.022846216, 0.014942203)
+
+[node name="AnimationPlayer" parent="オブジェクト中心/バイク移動/バイク2/キング" index="1" unique_id=1180611621]
+autoplay = &"座る"
+
+[node name="OmniLight3D" type="OmniLight3D" parent="オブジェクト中心/バイク移動/バイク2" index="2" unique_id=831140438]
+transform = Transform3D(1.7391305, 0, -2.842171e-14, 0, 1.7391305, 0, 2.842171e-14, 0, 1.7391305, 0.26443243, 1.3530679, -1.5028963)
+light_color = Color(2.1921186, 1.2148381, 1.081193, 1)
+light_size = 0.656
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="4" unique_id=168594390]
+transform = Transform3D(0.9612617, 0, -0.27563736, 0, 1, 0, 0.27563736, 0, 0.9612617, 0, 1.60583, 0)
+mesh = SubResource("BoxMesh_6fltu")
+
+[node name="Marker3D" type="Marker3D" parent="オブジェクト中心/MeshInstance3D" index="0" unique_id=433708564]
+
+[editable path="オブジェクト中心/バイク移動/バイク/レクレイス"]
+[editable path="オブジェクト中心/バイク移動/バイク2/キング"]

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="セリフオブジェクト" format=3 uid="uid://t2yf2i7l3kju"]
+
+[ext_resource type="Script" uid="uid://4uxnotone8su" path="res://拡張リソース/セリフオブジェクト.gd" id="1_umehy"]
+[ext_resource type="AudioStream" uid="uid://bw8qly7i1t6ei" path="res://シナリオ/シナリオシーン/リュー_キャンプ/セリフ/ボイス/あ、じゃあ僕が担ぎますよ.wav" id="2_o43u7"]
+
+[resource]
+script = ExtResource("1_umehy")
+"セリフ" = "あ、じゃあ僕が担ぎますよ"
+"ボイス" = ExtResource("2_o43u7")
+metadata/_custom_type_script = "uid://4uxnotone8su"

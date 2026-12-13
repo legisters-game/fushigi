@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="セリフオブジェクト" format=3 uid="uid://burey1ixlajkm"]
+
+[ext_resource type="Script" uid="uid://4uxnotone8su" path="res://拡張リソース/セリフオブジェクト.gd" id="1_p3uss"]
+[ext_resource type="AudioStream" uid="uid://d2tyvp7jvwiah" path="res://シナリオ/シナリオシーン/リュー_キャンプ/セリフ/ボイス/すまないねベイベー.wav" id="2_ki13x"]
+
+[resource]
+script = ExtResource("1_p3uss")
+"セリフ" = "すまないねベイベー"
+"ボイス" = ExtResource("2_ki13x")
+metadata/_custom_type_script = "uid://4uxnotone8su"

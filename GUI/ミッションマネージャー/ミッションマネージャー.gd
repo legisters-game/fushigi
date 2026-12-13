@@ -41,6 +41,7 @@ func ミッション進行度更新()->void:
 				get_node("VBoxContainer/HBoxContainer").get_node(ミッションと優先度[0].ミッション名).バー更新(データロガー.ミッション条件取得(ミッションと優先度[0].条件フラグ))
 
 func ミッション取得() -> Dictionary[String, Array]:
+	if not $"../../演出ルート":return{}
 	if not $"../../演出ルート".get_children().is_empty():return{}
 	var 結果辞書: Dictionary[String, Array] = {}
 	if !データロガー.config.has_section("ミッションフラグ"):

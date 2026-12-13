@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://bpxvli64nsi1b"]
+
+[ext_resource type="Script" uid="uid://sb7h2aoy4dvq" path="res://シナリオ/物語用/追加ギミック/爆発.gd" id="1_tj5bx"]
+
+[sub_resource type="Gradient" id="Gradient_yslun"]
+offsets = PackedFloat32Array(0, 0.26070037, 0.49416342, 0.7626459, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.9898247, 1, 0.75612104, 1, 0.99607843, 0.5137255, 0.08627451, 1, 1, 0, 0, 1, 0.27058825, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_y1vaw"]
+gradient = SubResource("Gradient_yslun")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4u3be"]
+lifetime_randomness = 0.5
+particle_flag_align_y = true
+particle_flag_damping_as_friction = true
+spread = 180.0
+initial_velocity_min = 8.0
+initial_velocity_max = 25.0
+scale_min = 0.29999998
+scale_max = 1.5
+color_ramp = SubResource("GradientTexture1D_y1vaw")
+
+[sub_resource type="Gradient" id="Gradient_0a8vd"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vacq8"]
+gradient = SubResource("Gradient_0a8vd")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yslun"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_vacq8")
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_tj5bx"]
+material = SubResource("StandardMaterial3D_yslun")
+size = Vector2(0.05, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_tj5bx"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.21400778, 0.3929961, 0.7159533, 1)
+colors = PackedColorArray(2.4687626, 2.4687626, 2.4687626, 1, 2.1061907, 2.1061907, 0, 1, 1, 0.53333336, 0, 1, 0.69803923, 0.25882354, 0, 0.54509807, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_viv8p"]
+gradient = SubResource("Gradient_tj5bx")
+
+[sub_resource type="Curve" id="Curve_yslun"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.21832883, 0.802721), 2.2714272, 2.2714272, 0, 0, Vector2(1, 1), -0.85809493, 0.0, 0, 0]
+point_count = 3
+metadata/_snap_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_a120h"]
+curve = SubResource("Curve_yslun")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yslun"]
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, 2, 0)
+damping_min = 3.0000002
+damping_max = 5.0
+scale_max = 8.0
+scale_curve = SubResource("CurveTexture_a120h")
+color_ramp = SubResource("GradientTexture1D_viv8p")
+
+[sub_resource type="Gradient" id="Gradient_vacq8"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pi44y"]
+gradient = SubResource("Gradient_vacq8")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfl45"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_pi44y")
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_yslun"]
+material = SubResource("StandardMaterial3D_wfl45")
+size = Vector2(1.5, 1.5)
+
+[sub_resource type="Gradient" id="Gradient_4u3be"]
+offsets = PackedFloat32Array(0, 0.20869565, 0.43768117, 0.6898551, 0.84927535, 1)
+colors = PackedColorArray(0.55373925, 0.24600345, 0, 1, 0.3137255, 0.13725491, 0, 1, 0.32544088, 0.3254409, 0.32544088, 1, 0.09239706, 0.09239707, 0.09239703, 1, 0.6627451, 0.6627451, 0.6627451, 0.47058824, 0.7411765, 0.7411765, 0.7411765, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_173i5"]
+gradient = SubResource("Gradient_4u3be")
+
+[sub_resource type="Curve" id="Curve_173i5"]
+_data = [Vector2(0.013477091, 0), 0.0, 0.0, 0, 0, Vector2(0.05929919, 0.54421765), 1.6825398, 1.6825398, 0, 0, Vector2(0.99999994, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_vacq8"]
+curve = SubResource("Curve_173i5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0a8vd"]
+lifetime_randomness = 0.3
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, 1.5, 0)
+damping_min = 2.0
+damping_max = 4.0
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_vacq8")
+color_ramp = SubResource("GradientTexture1D_173i5")
+
+[sub_resource type="QuadMesh" id="QuadMesh_0a8vd"]
+material = SubResource("StandardMaterial3D_wfl45")
+size = Vector2(1.5, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vacq8"]
+
+[node name="爆発" type="Node3D" unique_id=2041563590 node_paths=PackedStringArray("花火", "炎", "黒煙", "光")]
+script = ExtResource("1_tj5bx")
+"花火" = NodePath("火花")
+"炎" = NodePath("炎")
+"黒煙" = NodePath("黒煙")
+"光" = NodePath("OmniLight3D")
+
+[node name="火花" type="GPUParticles3D" parent="." unique_id=1476211031]
+emitting = false
+amount = 500
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_4u3be")
+draw_pass_1 = SubResource("QuadMesh_tj5bx")
+
+[node name="炎" type="GPUParticles3D" parent="." unique_id=1010831439]
+emitting = false
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_yslun")
+draw_pass_1 = SubResource("QuadMesh_yslun")
+
+[node name="黒煙" type="GPUParticles3D" parent="." unique_id=2052642517]
+emitting = false
+amount = 20
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_0a8vd")
+draw_pass_1 = SubResource("QuadMesh_0a8vd")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1413178404]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2026160108]
+shape = SubResource("BoxShape3D_vacq8")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1729348266]
+light_energy = 0.0
+
+[connection signal="finished" from="炎" to="." method="_on_炎_finished"]

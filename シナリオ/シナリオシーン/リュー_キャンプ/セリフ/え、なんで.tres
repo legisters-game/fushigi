@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="セリフオブジェクト" format=3 uid="uid://d2e6u630y1vhe"]
+
+[ext_resource type="Script" uid="uid://4uxnotone8su" path="res://拡張リソース/セリフオブジェクト.gd" id="1_hmfyh"]
+[ext_resource type="AudioStream" uid="uid://dma3lfb4o72nd" path="res://シナリオ/シナリオシーン/リュー_キャンプ/セリフ/ボイス/え、人？なんで….wav" id="2_ww3m4"]
+
+[resource]
+script = ExtResource("1_hmfyh")
+"セリフ" = "え、人？なんで…"
+"ボイス" = ExtResource("2_ww3m4")
+metadata/_custom_type_script = "uid://4uxnotone8su"

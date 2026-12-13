@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="セリフオブジェクト" format=3 uid="uid://be8arku0658kj"]
+
+[ext_resource type="Script" uid="uid://4uxnotone8su" path="res://拡張リソース/セリフオブジェクト.gd" id="1_aj37d"]
+[ext_resource type="AudioStream" uid="uid://38nckw1c5bx2" path="res://シナリオ/シナリオシーン/リュー_キャンプ/セリフ/ボイス/あ、おい、あれ見てみろ.wav" id="2_1ei0x"]
+
+[resource]
+script = ExtResource("1_aj37d")
+"セリフ" = "あ、おい、あれ見てみろ"
+"ボイス" = ExtResource("2_1ei0x")
+metadata/_custom_type_script = "uid://4uxnotone8su"

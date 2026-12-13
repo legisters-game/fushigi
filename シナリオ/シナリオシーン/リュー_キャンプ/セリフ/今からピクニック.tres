@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="セリフオブジェクト" format=3 uid="uid://b51pc4q637kdr"]
+
+[ext_resource type="Script" uid="uid://4uxnotone8su" path="res://拡張リソース/セリフオブジェクト.gd" id="1_oasqp"]
+
+[resource]
+script = ExtResource("1_oasqp")
+"セリフ" = "俺たち今からピクニックしながら
+ご飯食べるんですけど、一緒に食べませんか？"
+metadata/_custom_type_script = "uid://4uxnotone8su"

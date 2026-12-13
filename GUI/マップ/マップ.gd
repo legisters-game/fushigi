@@ -258,7 +258,8 @@ func 演出処理()->void:
 func 非表示()->void:
 	await RenderingServer.frame_pre_draw
 	hide()
-	マップマネージャー.map_tiles_cache={}
+	if マップマネージャー:
+		マップマネージャー.map_tiles_cache={}
 	Input.mouse_mode=起動前マウス状態
 	var レベル:レベル制御クラス=get_tree().get_first_node_in_group("全体制御")
 	if レベル:

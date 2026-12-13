@@ -137,7 +137,7 @@ func セリフ表示(誰: String, 内容: セリフオブジェクト)->void:
 	if 誰!="":ボックス.名前.text = 誰
 	else:誰=ボックス.名前.text
 	ボックス.メッセージラベル.text = 内容.セリフ
-	if 音声有効:
+	if 音声有効 and 内容.ボイス:
 		ボックス.get_node("AudioStreamPlayer").stream=内容.ボイス
 		ボックス.get_node("AudioStreamPlayer").play()
 		ボックス.音声再生中=true
