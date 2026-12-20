@@ -35,6 +35,7 @@ var 一時チャンク解放用:Array[チャンク管理クラス]
 var 停止準備完了: bool = false
 var セリフ再生中:bool
 var 音声有効:bool
+var UI消去:bool
 
 func _ready() -> void:
 	if has_node("街全体ビュー"):
@@ -125,6 +126,7 @@ func セリフ呼び出し(誰: String,番号: int)->void:
 func セリフ表示(誰: String, 内容: セリフオブジェクト)->void:
 	if not get_tree().get_first_node_in_group("UI"):
 		get_tree().root.add_child(load("res://GUI/UI.tscn").instantiate())
+		if UI消去:get_tree().get_first_node_in_group("UI").hide()
 		for デバッグ用UI:Control in get_tree().get_first_node_in_group("UI").get_children():
 			if not デバッグ用UI is メッセージボックスクラス:
 				デバッグ用UI.hide()
@@ -243,8 +245,9 @@ func 調整用街表示(デバッグ=false)->void:
 	
 	print_rich("[color=green]完了！！[/color]")
 	
+func UI非表示()->void:
+	UI消去=true
 
-	
 func _exit_tree() -> void:
 	for チャンクルート in 一時チャンク解放用:
 		チャンクルート.強制表示解除()

@@ -1,0 +1,866 @@
+[gd_scene format=3 uid="uid://d2ybrfyy24hb6"]
+
+[ext_resource type="PackedScene" uid="uid://blg0wki80emvo" path="res://シナリオ/演出基盤.tscn" id="1_sbh5e"]
+[ext_resource type="PackedScene" uid="uid://xxia3auyt7w6" path="res://乗り物/バイク/bike.glb" id="2_nat4i"]
+[ext_resource type="PackedScene" uid="uid://bs8n5xvhfrqsw" path="res://エンティティ/演出用/演出モデル.tscn" id="3_4yx1t"]
+[ext_resource type="Texture2D" uid="uid://dneasebinf66j" path="res://エンティティ/表情管理/ライダー/rider.png" id="4_rtp30"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rtp30"]
+sky_top_color = Color(0.4224, 0.52536005, 0.66, 1)
+sky_horizon_color = Color(0.7954707, 0.8008397, 0.8115716, 1)
+sky_curve = 0.160766
+sky_energy_multiplier = 1.1
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_4yx1t"]
+sky_material = SubResource("ProceduralSkyMaterial_rtp30")
+
+[sub_resource type="Environment" id="Environment_nat4i"]
+background_mode = 2
+sky = SubResource("Sky_4yx1t")
+tonemap_mode = 3
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_bounce_feedback = 0.4
+sdfgi_min_cell_size = 0.15625
+sdfgi_y_scale = 2
+sdfgi_energy = 1.8
+glow_enabled = true
+
+[sub_resource type="Animation" id="Animation_rtp30"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("オブジェクト中心/バイク:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-2.3479614, 0, 1.4489899)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/演出カメラ:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-2.7949219, 1.0061746, 1.9137039)]
+}
+
+[sub_resource type="Animation" id="Animation_mjwir"]
+resource_name = "開始"
+length = 10.0
+step = 0.1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:セリフ管理")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(10),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"演出終了"
+}]
+}
+tracks/1/type = "animation"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/バイク/レクレイス/AnimationPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": PackedStringArray("外部/new_animation", "[stop]"),
+"times": PackedFloat32Array(0, 0.12421739)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("オブジェクト中心/バイク:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 3.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-3.433, 0, 1.449), Vector3(16.479, 0, 1.449)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("オブジェクト中心/演出カメラ:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-2.7949219, 1.0061746, 1.9137039), Vector3(2.285, 1.006, 2.219)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e4jnn"]
+_data = {
+&"RESET": SubResource("Animation_rtp30"),
+&"開始": SubResource("Animation_mjwir")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nat4i"]
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_rtp30")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4yx1t"]
+resource_name = "R_eye_color"
+cull_mode = 2
+albedo_texture = ExtResource("4_rtp30")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rtp30"]
+resource_name = "L_eye_color"
+cull_mode = 2
+albedo_texture = ExtResource("4_rtp30")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q6q38"]
+resource_name = "material_0"
+transparency = 4
+albedo_texture = ExtResource("4_rtp30")
+metallic_specular = 0.0
+texture_filter = 0
+texture_repeat = false
+grow_amount = 6.684
+proximity_fade_distance = 1925.62
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mjwir"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_rtp30")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e4jnn"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_rtp30")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oxeog"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_rtp30")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wvj03"]
+resource_name = "Skin_Head_only"
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_rtp30")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0t1ut"]
+resource_name = "Mouse"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_rtp30")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ir5nv"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_rtp30")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kt782"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_rtp30")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pponl"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_rtp30")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_clm7x"]
+resource_name = "Pupils(左目)"
+cull_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("4_rtp30")
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a68r0"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_rtp30")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jto1k"]
+resource_name = "Skin.004"
+transparency = 4
+cull_mode = 2
+diffuse_mode = 2
+albedo_texture = ExtResource("4_rtp30")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0a0fa"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_rtp30")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pfux5"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_rtp30")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_auvg2"]
+resource_name = "Pupils(右目)"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("4_rtp30")
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_045xr"]
+resource_name = "Skin"
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_rtp30")
+metallic_specular = 0.0
+texture_filter = 2
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ij0i7"]
+resource_name = "Skin.003"
+transparency = 4
+albedo_texture = ExtResource("4_rtp30")
+roughness = 0.9
+texture_filter = 2
+
+[sub_resource type="Animation" id="Animation_q6q38"]
+resource_name = "new_animation"
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Root")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Spine")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.17551306, -0.0054877163, -0.033857785, 0.9838795)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Root_Third")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:L_Leg_IK")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.7071069, -5.6191167e-09, 0.70710665, 5.6191243e-09)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:L_Leg_Pole")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0.5000002, 0.49999994, 0.49999988, -0.49999994)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:L_Arm_IK")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0.9999916, 0.004098263, 3.004635e-08, 5.9482012e-08)
+tracks/6/type = "rotation_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:L_Arm_Pole")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0.7071008, 0.0028979823, 0.0028979604, 0.70710087)
+tracks/7/type = "rotation_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:R_Arm_IK")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 1, -3.7748947e-08, -2.9802326e-08, 5.9604645e-08)
+tracks/8/type = "rotation_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:R_Arm_Pole")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0.70710677, 4.214687e-08, -1.1238247e-08, 0.70710677)
+tracks/9/type = "rotation_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:R_Leg_IK")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 0.70710677, -2.6692538e-08, 0.70710677, 2.6692536e-08)
+tracks/10/type = "rotation_3d"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:R_Leg_Pole")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.5000003, 0.5000002, 0.49999976, -0.4999997)
+tracks/11/type = "rotation_3d"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Hips")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, 1, -0.082630746, -0.010936874, 0.018905379, 0.9963409)
+tracks/12/type = "rotation_3d"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Chest")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, 1, 0.019741116, -0.0008651957, -0.0033573692, 0.99979913)
+tracks/13/type = "rotation_3d"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Head")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = PackedFloat32Array(0, 1, -0.14776275, 0.030659461, 0.027925488, 0.988153)
+tracks/14/type = "rotation_3d"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:IK_Root")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = PackedFloat32Array(0, 1, 0.5, -0.5, -0.5, 0.5)
+tracks/15/type = "rotation_3d"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:R_Arm_IK_Switch")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = PackedFloat32Array(0, 1, 2.0879657e-23, 0, 6.1294764e-23, 1)
+tracks/16/type = "rotation_3d"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:L_Arm_IK_Switch")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = PackedFloat32Array(0, 1, 2.0879657e-23, 0, 6.1294764e-23, 1)
+tracks/17/type = "rotation_3d"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:R_Leg_IK_Switch")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = PackedFloat32Array(0, 1, 2.0879657e-23, 0, 6.1294764e-23, 1)
+tracks/18/type = "rotation_3d"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:L_Leg_IK_Switch")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = PackedFloat32Array(0, 1, 2.0879657e-23, 0, 6.1294764e-23, 1)
+tracks/19/type = "rotation_3d"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Face_Root")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = PackedFloat32Array(0, 1, 0.5, -0.5, -0.5, 0.5)
+tracks/20/type = "rotation_3d"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Pupils_Position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = PackedFloat32Array(0, 1, 4.628124e-30, 0, 5.2939553e-23, 1)
+tracks/21/type = "rotation_3d"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Eye_Open")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = PackedFloat32Array(0, 1, 4.628124e-30, 0, 5.2939553e-23, 1)
+tracks/22/type = "rotation_3d"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Face_Edit")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = PackedFloat32Array(0, 1, 4.6281248e-30, 1.1920929e-07, 5.2939553e-23, 1)
+tracks/23/type = "rotation_3d"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:R_eye_edit")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = PackedFloat32Array(0, 1, 4.62813e-30, 2.3841858e-07, -3.7057691e-22, 1)
+tracks/24/type = "rotation_3d"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:R_eye_edit.001")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = PackedFloat32Array(0, 1, 4.62813e-30, 2.3841858e-07, -3.7057691e-22, 1)
+tracks/25/type = "rotation_3d"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:L_eye_edit")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = PackedFloat32Array(0, 1, 4.62813e-30, 2.3841858e-07, -3.7057691e-22, 1)
+tracks/26/type = "rotation_3d"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:L_eye_edit.001")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = PackedFloat32Array(0, 1, 4.62813e-30, 2.3841858e-07, -3.7057691e-22, 1)
+tracks/27/type = "rotation_3d"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Mouse_edit")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = PackedFloat32Array(0, 1, 4.62813e-30, 2.980232e-07, 4.7645603e-22, 1)
+tracks/28/type = "rotation_3d"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Eye")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/29/type = "rotation_3d"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:RightEye")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = PackedFloat32Array(0, 1, 0.70710677, 0, 0, 0.70710677)
+tracks/30/type = "rotation_3d"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:R_Pupils")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = PackedFloat32Array(0, 1, -6.280369e-16, -0.70710677, 6.280369e-16, 0.70710677)
+tracks/31/type = "rotation_3d"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:R_Pupils.001")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = PackedFloat32Array(0, 1, 2.0879662e-23, 3.969725e-38, -5.293956e-23, 1)
+tracks/32/type = "rotation_3d"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:R_Upper_Eyelid")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = PackedFloat32Array(0, 1, -1.0956856e-22, -0.70710677, 1.6862518e-22, 0.70710677)
+tracks/33/type = "rotation_3d"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:R_Lower_Eyelid")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = PackedFloat32Array(0, 1, -1.0956856e-22, -0.70710677, 1.6862518e-22, 0.70710677)
+tracks/34/type = "rotation_3d"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:LeftEye")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = PackedFloat32Array(0, 1, 0.70710677, 0, 0, 0.70710677)
+tracks/35/type = "rotation_3d"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:L_Pupils")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = PackedFloat32Array(0, 1, -6.280369e-16, -0.70710677, 6.280369e-16, 0.70710677)
+tracks/36/type = "rotation_3d"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:L_Pupils.001")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = PackedFloat32Array(0, 1, 2.0879662e-23, 3.969725e-38, -5.293956e-23, 1)
+tracks/37/type = "rotation_3d"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:L_Upper_Eyelid")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = PackedFloat32Array(0, 1, -1.0956856e-22, -0.70710677, 1.6862518e-22, 0.70710677)
+tracks/38/type = "rotation_3d"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:L_Lower_Eyelid")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = PackedFloat32Array(0, 1, -1.0956856e-22, -0.70710677, 1.6862518e-22, 0.70710677)
+tracks/39/type = "rotation_3d"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Pupils")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = PackedFloat32Array(0, 1, 0.5, -0.5, -0.5, 0.5)
+tracks/40/type = "rotation_3d"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Lip")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = PackedFloat32Array(0, 1, 0.5, -0.5, -0.5, 0.5)
+tracks/41/type = "rotation_3d"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:UpperChest")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = PackedFloat32Array(0, 1, 0.019743016, -0.00089419674, -0.0033914708, 0.99979895)
+tracks/42/type = "rotation_3d"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:RightShoulder")
+tracks/42/interp = 1
+tracks/42/loop_wrap = true
+tracks/42/keys = PackedFloat32Array(0, 1, 0.45505324, -0.49966, -0.63255155, -0.37834504)
+tracks/43/type = "rotation_3d"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:RightUpperArm")
+tracks/43/interp = 1
+tracks/43/loop_wrap = true
+tracks/43/keys = PackedFloat32Array(0, 1, -0.31655166, 0.8704233, -0.36916426, -0.07665539)
+tracks/44/type = "rotation_3d"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:RightLowerArm")
+tracks/44/interp = 1
+tracks/44/loop_wrap = true
+tracks/44/keys = PackedFloat32Array(0, 1, 0.22844653, 0.6691878, -0.22844641, 0.6691878)
+tracks/45/type = "rotation_3d"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:RightHand")
+tracks/45/interp = 1
+tracks/45/loop_wrap = true
+tracks/45/keys = PackedFloat32Array(0, 1, 0.051366396, -0.8342627, -0.04151512, 0.54739714)
+tracks/46/type = "rotation_3d"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:LeftShoulder")
+tracks/46/interp = 1
+tracks/46/loop_wrap = true
+tracks/46/keys = PackedFloat32Array(0, 1, 0.45157743, 0.5128062, 0.60265017, -0.41221416)
+tracks/47/type = "rotation_3d"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:LeftUpperArm")
+tracks/47/interp = 1
+tracks/47/loop_wrap = true
+tracks/47/keys = PackedFloat32Array(0, 1, 0.19126198, 0.87934536, -0.42973715, 0.07413869)
+tracks/48/type = "rotation_3d"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:LeftLowerArm")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = PackedFloat32Array(0, 1, 0.33794203, -0.62112427, 0.33794174, 0.62112427)
+tracks/49/type = "rotation_3d"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:LeftHand")
+tracks/49/interp = 1
+tracks/49/loop_wrap = true
+tracks/49/keys = PackedFloat32Array(0, 1, -0.055485927, 0.8355123, 0.123014, 0.53264254)
+tracks/50/type = "rotation_3d"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Hip")
+tracks/50/interp = 1
+tracks/50/loop_wrap = true
+tracks/50/keys = PackedFloat32Array(0, 1, 1.4901161e-08, 0, 0, 1)
+tracks/51/type = "rotation_3d"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:RightUpperLeg")
+tracks/51/interp = 1
+tracks/51/loop_wrap = true
+tracks/51/keys = PackedFloat32Array(0, 1, -0.280503, 0.657094, 0.643174, 0.27545)
+tracks/52/type = "rotation_3d"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:RightLowerLeg")
+tracks/52/interp = 1
+tracks/52/loop_wrap = true
+tracks/52/keys = PackedFloat32Array(0, 1, 0.192764, 0.706682, -0.590882, 0.338084)
+tracks/53/type = "rotation_3d"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:LeftUpperLeg")
+tracks/53/interp = 1
+tracks/53/loop_wrap = true
+tracks/53/keys = PackedFloat32Array(0, 1, -0.345005, -0.584298, -0.647169, 0.347476)
+tracks/54/type = "rotation_3d"
+tracks/54/imported = false
+tracks/54/enabled = true
+tracks/54/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:LeftLowerLeg")
+tracks/54/interp = 1
+tracks/54/loop_wrap = true
+tracks/54/keys = PackedFloat32Array(0, 1, 0.08228099, 0.71209544, -0.69694877, -0.020308008)
+tracks/55/type = "rotation_3d"
+tracks/55/imported = false
+tracks/55/enabled = true
+tracks/55/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:Hips_bend")
+tracks/55/interp = 1
+tracks/55/loop_wrap = true
+tracks/55/keys = PackedFloat32Array(0, 1, -5.3385083e-08, -0.7071068, 5.3385065e-08, 0.7071067)
+tracks/56/type = "rotation_3d"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:bend")
+tracks/56/interp = 1
+tracks/56/loop_wrap = true
+tracks/56/keys = PackedFloat32Array(0, 1, 1.304189e-14, 1.1920929e-07, -7.54979e-08, 1)
+tracks/57/type = "rotation_3d"
+tracks/57/imported = false
+tracks/57/enabled = true
+tracks/57/path = NodePath("R-G MC Rig MoCap v1_0/GeneralSkeleton:マテリアル")
+tracks/57/interp = 1
+tracks/57/loop_wrap = true
+tracks/57/keys = PackedFloat32Array(0, 1, 0, -0.70710677, 0, 0.70710677)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mjwir"]
+_data = {
+&"new_animation": SubResource("Animation_q6q38")
+}
+
+[sub_resource type="Animation" id="Animation_nat4i"]
+length = 0.001
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bike/Skeleton3D:taiya")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("bike/Skeleton3D:taiya2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_4yx1t"]
+resource_name = "new_animation"
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bike/Skeleton3D:taiya")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.62700164, 1, -0.465615, 0, 0, -0.884987)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("bike/Skeleton3D:taiya2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rtp30"]
+_data = {
+&"RESET": SubResource("Animation_nat4i"),
+&"new_animation": SubResource("Animation_4yx1t")
+}
+
+[node name="演出基盤" unique_id=854987473 instance=ExtResource("1_sbh5e")]
+"表示チャンク" = Array[String](["uid://b23wjkeqisly3", "uid://dtxx8asacsrx1", "uid://g326rhde8tjo", "uid://hpk0jwdrcyst", "uid://cp1ycmo622k02", "uid://dmh0o38d2hr8j", "uid://b23gbs2ofoijc", "uid://bskfva6tywa2r", "uid://bikqd3a3alin3", "uid://dn0xjexgqob36", "uid://c6try4dbb4xpv", "uid://c5640f4gcldpx", "uid://btolesmo5anhl", "uid://brbifua75p5bj", "uid://d1mn2rec3lxm0", "uid://hmtsyvvbo1r7", "uid://dxseutcshvblf", "uid://bn44vxpbvu3e3", "uid://l4e5kxn4d75", "uid://cojje4f46jnh", "uid://dk2r1bovm7ynl", "uid://dd57vmism755t", "uid://xlisngb5wkah", "uid://dwpl660rj6vt6", "uid://b8fk5l2d3ci7g", "uid://1qypp75w3vib"])
+
+[node name="WorldEnvironment" parent="." index="1" unique_id=1342154977]
+environment = SubResource("Environment_nat4i")
+
+[node name="AnimationPlayer" parent="." index="2" unique_id=341811062]
+libraries/ = SubResource("AnimationLibrary_e4jnn")
+
+[node name="オブジェクト中心" parent="." index="3" unique_id=610700827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 610.80383, 3.2256932, 72.65893)
+
+[node name="演出カメラ" parent="オブジェクト中心" index="0" unique_id=1454396540 node_paths=PackedStringArray("ターゲット")]
+transform = Transform3D(0.49501997, 0.06140177, 0.8667093, 0, 0.99749994, -0.07066759, -0.8688815, 0.03498187, 0.4937824, -2.7949219, 1.0061746, 1.9137039)
+"ターゲット" = [NodePath("../プレイヤー開始位置"), NodePath("../バイク/Marker3D")]
+"ターゲット番号" = 1
+
+[node name="バイク" parent="オブジェクト中心" index="3" unique_id=1604825992 instance=ExtResource("2_nat4i")]
+transform = Transform3D(-6.168853e-08, 0, -0.575, 0, 0.575, 0, 0.575, 0, -6.168853e-08, -2.3479614, 0, 1.4489899)
+
+[node name="レクレイス" parent="オブジェクト中心/バイク" index="1" unique_id=1106972114 instance=ExtResource("3_4yx1t")]
+transform = Transform3D(-1.7391305, 0, -2.626014e-07, 0, 1.7391305, 0, 2.626014e-07, 0, -1.7391305, -0.082389176, -0.07077352, 0.13551688)
+"スキン" = ExtResource("4_rtp30")
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(1106972114, 231553116) index="0" unique_id=1885119474]
+bones/1/rotation = Quaternion(0.17551304, -0.005487716, -0.03385778, 0.9838794)
+bones/4/rotation = Quaternion(0.5000002, 0.49999997, 0.4999999, -0.49999997)
+bones/8/rotation = Quaternion(0.70710677, 4.214687e-08, -1.1238248e-08, 0.70710677)
+bones/9/rotation = Quaternion(0.70710677, -2.669254e-08, 0.70710677, 2.6692538e-08)
+bones/10/rotation = Quaternion(0.5000003, 0.5000002, 0.4999998, -0.49999973)
+bones/11/rotation = Quaternion(-0.082630746, -0.010936874, 0.018905379, 0.9963409)
+bones/12/rotation = Quaternion(0.019741116, -0.0008651957, -0.0033573692, 0.99979913)
+bones/13/rotation = Quaternion(-0.14776275, 0.030659461, 0.027925488, 0.988153)
+bones/32/rotation = Quaternion(-1.0956856e-22, -0.70710677, 1.6862519e-22, 0.70710677)
+bones/33/rotation = Quaternion(-1.0956856e-22, -0.70710677, 1.6862519e-22, 0.70710677)
+bones/37/rotation = Quaternion(-1.0956856e-22, -0.70710677, 1.6862519e-22, 0.70710677)
+bones/38/rotation = Quaternion(-1.0956856e-22, -0.70710677, 1.6862519e-22, 0.70710677)
+bones/41/rotation = Quaternion(0.019743016, -0.00089419674, -0.0033914708, 0.99979895)
+bones/42/rotation = Quaternion(0.45505324, -0.49966, -0.63255155, -0.37834504)
+bones/43/rotation = Quaternion(-0.31655166, 0.8704233, -0.36916426, -0.07665539)
+bones/44/rotation = Quaternion(0.22844651, 0.6691878, -0.2284464, 0.6691878)
+bones/45/rotation = Quaternion(0.051366396, -0.8342627, -0.04151512, 0.54739714)
+bones/46/rotation = Quaternion(0.45157743, 0.5128062, 0.60265017, -0.41221416)
+bones/47/rotation = Quaternion(0.19126198, 0.87934536, -0.42973715, 0.07413869)
+bones/48/rotation = Quaternion(0.33794203, -0.62112427, 0.33794174, 0.62112427)
+bones/49/rotation = Quaternion(-0.055485927, 0.8355124, 0.123014, 0.53264254)
+bones/51/rotation = Quaternion(-0.045849886, 0.6844522, 0.725869, 0.050370272)
+bones/52/rotation = Quaternion(0.050504427, 0.6878693, -0.72091484, -0.067578964)
+bones/53/rotation = Quaternion(0.07807796, 0.67046744, 0.7330128, -0.08408081)
+bones/54/rotation = Quaternion(0.08228099, 0.71209544, -0.69694877, -0.020308008)
+
+[node name="_設定" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" parent_id_path=PackedInt32Array(1106972114, 526805165) index="0" unique_id=2100519528]
+surface_material_override/0 = SubResource("StandardMaterial3D_nat4i")
+
+[node name="Eye_001" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" parent_id_path=PackedInt32Array(1106972114, 526805165) index="1" unique_id=536784393]
+surface_material_override/0 = SubResource("StandardMaterial3D_4yx1t")
+surface_material_override/1 = SubResource("StandardMaterial3D_rtp30")
+
+[node name="Head" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" parent_id_path=PackedInt32Array(1106972114, 526805165) index="2" unique_id=1097678551]
+surface_material_override/0 = SubResource("StandardMaterial3D_q6q38")
+
+[node name="Body" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="3" unique_id=1191555467]
+surface_material_override/0 = SubResource("StandardMaterial3D_mjwir")
+
+[node name="Body_Layer" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="4" unique_id=288742404]
+surface_material_override/0 = SubResource("StandardMaterial3D_e4jnn")
+
+[node name="Face" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="5" unique_id=1155965203]
+surface_material_override/0 = SubResource("StandardMaterial3D_oxeog")
+surface_material_override/1 = SubResource("StandardMaterial3D_wvj03")
+surface_material_override/2 = SubResource("StandardMaterial3D_0t1ut")
+
+[node name="Head_Layer" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="6" unique_id=1719889094]
+surface_material_override/0 = SubResource("StandardMaterial3D_ir5nv")
+
+[node name="L_Arm" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="7" unique_id=228398112]
+surface_material_override/0 = SubResource("StandardMaterial3D_kt782")
+
+[node name="L_Arm_Layer" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="8" unique_id=235349872]
+surface_material_override/0 = SubResource("StandardMaterial3D_pponl")
+
+[node name="L_Iris" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="9" unique_id=1755597838]
+surface_material_override/0 = SubResource("StandardMaterial3D_clm7x")
+
+[node name="L_Leg" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="10" unique_id=1969792067]
+surface_material_override/0 = SubResource("StandardMaterial3D_a68r0")
+
+[node name="L_Leg_Layer" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="11" unique_id=1062506192]
+surface_material_override/0 = SubResource("StandardMaterial3D_jto1k")
+
+[node name="R_Arm" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="12" unique_id=2115760600]
+surface_material_override/0 = SubResource("StandardMaterial3D_0a0fa")
+
+[node name="R_Arm_Layer" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="13" unique_id=64783215]
+surface_material_override/0 = SubResource("StandardMaterial3D_pfux5")
+
+[node name="R_Iris" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="14" unique_id=958330044]
+surface_material_override/0 = SubResource("StandardMaterial3D_auvg2")
+
+[node name="R_Leg" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="15" unique_id=1542895517]
+surface_material_override/0 = SubResource("StandardMaterial3D_045xr")
+
+[node name="R_Leg_Layer" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="16" unique_id=1783786112]
+surface_material_override/0 = SubResource("StandardMaterial3D_ij0i7")
+
+[node name="左" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
+external_force = Vector3(-0.040506802, -0.043142855, 0)
+
+[node name="右" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
+external_force = Vector3(0.040506802, -0.043142855, 0)
+
+[node name="体" parent="オブジェクト中心/バイク/レクレイス/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
+external_force = Vector3(0.0063987607, 0.017664388, -0.011272635)
+
+[node name="AnimationPlayer" parent="オブジェクト中心/バイク/レクレイス" index="1" unique_id=1180611621]
+"libraries/外部" = SubResource("AnimationLibrary_mjwir")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="オブジェクト中心/バイク" index="2" unique_id=444292701]
+transform = Transform3D(1.7391305, 0, -2.842171e-14, 0, 1.7391305, 0, 2.842171e-14, 0, 1.7391305, 0.26443243, 1.3530679, -1.5028958)
+visible = false
+light_color = Color(2.6726522, 1.4863858, 1.3241613, 1)
+light_size = 0.656
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="オブジェクト中心/バイク" index="3" unique_id=1471410786]
+libraries/ = SubResource("AnimationLibrary_rtp30")
+
+[node name="Marker3D" type="Marker3D" parent="オブジェクト中心/バイク" index="4" unique_id=1048844606]
+transform = Transform3D(1, 0, -7.81597e-14, 0, 1, 0, 7.81597e-14, 0, 1, 0, 1.8655324, 0.3088379)
+
+[editable path="オブジェクト中心/バイク"]
+[editable path="オブジェクト中心/バイク/レクレイス"]

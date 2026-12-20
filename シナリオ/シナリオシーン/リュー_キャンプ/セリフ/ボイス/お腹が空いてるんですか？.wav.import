@@ -14,7 +14,7 @@ dest_files=["res://.godot/imported/お腹が空いてるんですか？.wav-2a83
 
 force/8_bit=false
 force/mono=true
-force/max_rate=true
+force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=true
 edit/normalize=true

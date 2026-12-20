@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bj5jr6miat11p"]
+
+[ext_resource type="PackedScene" uid="uid://blg0wki80emvo" path="res://シナリオ/演出基盤.tscn" id="1_bt8nf"]
+
+[node name="演出基盤" unique_id=854987473 instance=ExtResource("1_bt8nf")]

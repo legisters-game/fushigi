@@ -1132,7 +1132,7 @@ texture_filter = 2
 libraries/ = SubResource("AnimationLibrary_70mrl")
 
 [node name="演出カメラ" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="0" unique_id=1454396540 node_paths=PackedStringArray("ターゲット")]
-transform = Transform3D(-0.99991626, -0.00061513274, -0.012926657, 0, 0.9988698, -0.04753259, 0.012941284, -0.047528606, -0.9987861, 1.7211671, 1.37836, 2.125452)
+transform = Transform3D(0.9380024, -0.14039668, 0.31692323, 0, 0.91430134, 0.4050346, -0.34662887, -0.37992343, 0.8576168, 1.7211671, 1.37836, 2.125452)
 "ターゲット" = [NodePath("../変身者/Marker3D"), NodePath("../ブロック単体/ブロック")]
 "ターゲット番号" = 1
 
@@ -1161,23 +1161,14 @@ bones/52/rotation = Quaternion(0.021765428, 0.98789024, -0.13806115, -0.06736769
 bones/53/rotation = Quaternion(0.09418922, 0.05333641, 0.99289334, -0.049463402)
 bones/54/rotation = Quaternion(-0.042386986, 0.98287404, -0.16202083, 0.07688551)
 
-[node name="R_Pupils_001" parent="オブジェクト中心/変身者/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="0" unique_id=793088975]
-transform = Transform3D(-0.063637055, 0.013641737, -0.9978798, -0.9830447, -0.17315914, 0.060323782, -0.17196909, 0.9847994, 0.024429778, -0.06006627, 0.92191195, 0.28750575)
-
-[node name="L_Pupils_001" parent="オブジェクト中心/変身者/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="1" unique_id=718024765]
-transform = Transform3D(-0.063637055, 0.013641737, -0.9978798, -0.9830447, -0.17315914, 0.060323782, -0.17196909, 0.9847994, 0.024429778, 0.122545734, 0.9108727, 0.28303507)
-
-[node name="head" parent="オブジェクト中心/変身者/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="2" unique_id=526805165]
-transform = Transform3D(0.9978798, 0.063637055, 0.013641737, -0.060323782, 0.9830447, -0.17315914, -0.024429778, 0.17196909, 0.9847994, -0.004190531, 0.73183614, 0.010114348)
-
-[node name="_設定" parent="オブジェクト中心/変身者/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="0" unique_id=2100519528]
+[node name="_設定" parent="オブジェクト中心/変身者/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" parent_id_path=PackedInt32Array(1106972114, 526805165) index="0" unique_id=2100519528]
 surface_material_override/0 = SubResource("StandardMaterial3D_70mrl")
 
-[node name="Eye_001" parent="オブジェクト中心/変身者/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="1" unique_id=536784393]
+[node name="Eye_001" parent="オブジェクト中心/変身者/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" parent_id_path=PackedInt32Array(1106972114, 526805165) index="1" unique_id=536784393]
 surface_material_override/0 = SubResource("StandardMaterial3D_01ly5")
 surface_material_override/1 = SubResource("StandardMaterial3D_413es")
 
-[node name="Head" parent="オブジェクト中心/変身者/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" index="2" unique_id=1097678551]
+[node name="Head" parent="オブジェクト中心/変身者/R-G MC Rig MoCap v1_0/GeneralSkeleton/head" parent_id_path=PackedInt32Array(1106972114, 526805165) index="2" unique_id=1097678551]
 surface_material_override/0 = SubResource("StandardMaterial3D_0c780")
 
 [node name="Body" parent="オブジェクト中心/変身者/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="3" unique_id=1191555467]
@@ -1225,16 +1216,15 @@ surface_material_override/0 = SubResource("StandardMaterial3D_urtlp")
 surface_material_override/0 = SubResource("StandardMaterial3D_t86s1")
 
 [node name="左" parent="オブジェクト中心/変身者/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
-external_force = Vector3(-0.00806087, -0.08979446, 0)
+external_force = Vector3(0.013376825, -0.048877947, 0)
 
 [node name="右" parent="オブジェクト中心/変身者/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
-external_force = Vector3(0.00806087, -0.08979446, 0)
+external_force = Vector3(-0.013376825, -0.048877947, 0)
 
 [node name="体" parent="オブジェクト中心/変身者/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
-external_force = Vector3(-0.010357645, 0.02744563, -0.010637285)
+external_force = Vector3(0.013567764, 0.0053873244, -0.01492953)
 
 [node name="ボーン追従" type="BoneAttachment3D" parent="オブジェクト中心/変身者/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="21" unique_id=164865083]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6689405e-14, -1.1920929e-07, -1.040231e-14)
 bone_name = "Hips"
 bone_idx = 11
 script = ExtResource("4_7u0ip")
@@ -1243,8 +1233,14 @@ script = ExtResource("4_7u0ip")
 transform = Transform3D(-1, 0, 1.5628065e-07, 0, 1, 0, -1.509958e-07, 0, -1.035, 0.009052681, -0.7198684, 0.13622218)
 
 [node name="Skeleton3D" parent="オブジェクト中心/変身者/R-G MC Rig MoCap v1_0/GeneralSkeleton/ボーン追従/blockbench_export/belt" parent_id_path=PackedInt32Array(1897370691, 73687989) index="0" unique_id=1718090197]
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
 bones/4/rotation = Quaternion(0, 0.99904823, 0, 0.043619387)
+bones/4/skin_scale = Vector3(1, 1, 1)
 bones/5/rotation = Quaternion(0, -0.99904823, 0, 0.043619387)
+bones/5/skin_scale = Vector3(1, 1, 1)
 
 [node name="針目標" type="Marker3D" parent="オブジェクト中心/変身者" parent_id_path=PackedInt32Array(1106972114) index="3" unique_id=1385442306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8407489, -0.14963466)
@@ -1272,31 +1268,96 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.033835575, 0)
 [node name="触手" parent="オブジェクト中心/ブロック単体/触手グループ" index="0" unique_id=383486941 instance=ExtResource("9_70mrl")]
 transform = Transform3D(0.0005905372, -0.00080701045, 0, 0.00080701045, 0.0005905372, 0, 0, 0, 0.001, -0.018609403, 0.06170479, 0)
 
-[node name="FABRIK3D" parent="オブジェクト中心/ブロック単体/触手グループ/触手/アーマチュア_001/Skeleton3D" parent_id_path=PackedInt32Array(383486941, 213659255) index="1" unique_id=1519812341]
+[node name="Skeleton3D" parent="オブジェクト中心/ブロック単体/触手グループ/触手/アーマチュア_001" parent_id_path=PackedInt32Array(383486941, 780623797) index="0" unique_id=213659255]
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/skin_scale = Vector3(1, 1, 1)
+
+[node name="FABRIK3D" parent="オブジェクト中心/ブロック単体/触手グループ/触手/アーマチュア_001/Skeleton3D" index="1" unique_id=1519812341]
 settings/0/target_node = NodePath("../../../../../../変身者/針目標")
+settings/0/joints/0/use_rest_for_limitation = false
 settings/0/joints/5/rotation_axis = 0
+settings/0/joints/5/use_rest_for_limitation = false
 settings/0/joints/6/rotation_axis = 0
+settings/0/joints/6/use_rest_for_limitation = false
 settings/0/joints/7/rotation_axis = 0
+settings/0/joints/7/use_rest_for_limitation = false
 settings/0/joints/8/rotation_axis = 0
+settings/0/joints/8/use_rest_for_limitation = false
 settings/0/joints/9/rotation_axis = 0
+settings/0/joints/9/use_rest_for_limitation = false
 
 [node name="触手2" parent="オブジェクト中心/ブロック単体/触手グループ" index="1" unique_id=659276608 instance=ExtResource("9_70mrl")]
 transform = Transform3D(-0.0004502342, -0.0008929106, 0, 0.0008929106, -0.0004502342, 0, 0, 0, 0.001, -0.01730348, 0.030362673, 0)
 
-[node name="FABRIK3D" parent="オブジェクト中心/ブロック単体/触手グループ/触手2/アーマチュア_001/Skeleton3D" parent_id_path=PackedInt32Array(659276608, 213659255) index="1" unique_id=1519812341]
+[node name="Skeleton3D" parent="オブジェクト中心/ブロック単体/触手グループ/触手2/アーマチュア_001" parent_id_path=PackedInt32Array(659276608, 780623797) index="0" unique_id=213659255]
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/skin_scale = Vector3(1, 1, 1)
+
+[node name="FABRIK3D" parent="オブジェクト中心/ブロック単体/触手グループ/触手2/アーマチュア_001/Skeleton3D" index="1" unique_id=1519812341]
 settings/0/target_node = NodePath("../../../../../../変身者/針目標2")
+settings/0/joints/0/use_rest_for_limitation = false
 
 [node name="触手3" parent="オブジェクト中心/ブロック単体/触手グループ" index="2" unique_id=2128357382 instance=ExtResource("9_70mrl")]
 transform = Transform3D(-0.00022785897, 0.0009736942, 0, -0.0009736942, -0.00022785897, 0, 0, 0, 0.001, 0.017956404, 0.030362673, 0)
 
-[node name="FABRIK3D" parent="オブジェクト中心/ブロック単体/触手グループ/触手3/アーマチュア_001/Skeleton3D" parent_id_path=PackedInt32Array(2128357382, 213659255) index="1" unique_id=1519812341]
+[node name="Skeleton3D" parent="オブジェクト中心/ブロック単体/触手グループ/触手3/アーマチュア_001" parent_id_path=PackedInt32Array(2128357382, 780623797) index="0" unique_id=213659255]
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/skin_scale = Vector3(1, 1, 1)
+
+[node name="FABRIK3D" parent="オブジェクト中心/ブロック単体/触手グループ/触手3/アーマチュア_001/Skeleton3D" index="1" unique_id=1519812341]
 settings/0/target_node = NodePath("../../../../../../変身者/針目標3")
+settings/0/joints/0/use_rest_for_limitation = false
 
 [node name="触手4" parent="オブジェクト中心/ブロック単体/触手グループ" index="3" unique_id=283149964 instance=ExtResource("9_70mrl")]
 transform = Transform3D(0.00046701232, 0.00088425085, 0, -0.00088425085, 0.00046701232, 0, 0, 0, 0.001, 0.017956404, 0.06072534, 0)
 
-[node name="FABRIK3D" parent="オブジェクト中心/ブロック単体/触手グループ/触手4/アーマチュア_001/Skeleton3D" parent_id_path=PackedInt32Array(283149964, 213659255) index="1" unique_id=1519812341]
+[node name="Skeleton3D" parent="オブジェクト中心/ブロック単体/触手グループ/触手4/アーマチュア_001" parent_id_path=PackedInt32Array(283149964, 780623797) index="0" unique_id=213659255]
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/skin_scale = Vector3(1, 1, 1)
+
+[node name="FABRIK3D" parent="オブジェクト中心/ブロック単体/触手グループ/触手4/アーマチュア_001/Skeleton3D" index="1" unique_id=1519812341]
 settings/0/target_node = NodePath("../../../../../../変身者/針目標4")
+settings/0/joints/0/use_rest_for_limitation = false
 
 [node name="触手正面" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="5" unique_id=1166744562 node_paths=PackedStringArray("ターゲット") instance=ExtResource("10_01ly5")]
 transform = Transform3D(-0.90235776, -0.109664865, -0.4168022, 0, 0.96708596, -0.25445008, 0.43098775, -0.229605, -0.87265754, -1.514, 0.976, -5.041)
@@ -1305,19 +1366,89 @@ transform = Transform3D(-0.90235776, -0.109664865, -0.4168022, 0, 0.96708596, -0
 [node name="変身後" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="6" unique_id=1568459967 instance=ExtResource("9_01ly5")]
 visible = false
 
-[node name="立方体" parent="オブジェクト中心/変身後/metarig/GeneralSkeleton" parent_id_path=PackedInt32Array(1568459967, 773163326) index="11" unique_id=909760067]
+[node name="GeneralSkeleton" parent="オブジェクト中心/変身後/metarig" parent_id_path=PackedInt32Array(1568459967, 1840881477) index="0" unique_id=773163326]
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/skin_scale = Vector3(1, 1, 1)
+bones/12/skin_scale = Vector3(1, 1, 1)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/skin_scale = Vector3(1, 1, 1)
+bones/15/skin_scale = Vector3(1, 1, 1)
+bones/16/skin_scale = Vector3(1, 1, 1)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/skin_scale = Vector3(1, 1, 1)
+bones/19/skin_scale = Vector3(1, 1, 1)
+bones/20/skin_scale = Vector3(1, 1, 1)
+bones/21/skin_scale = Vector3(1, 1, 1)
+bones/22/skin_scale = Vector3(1, 1, 1)
+bones/23/skin_scale = Vector3(1, 1, 1)
+bones/24/skin_scale = Vector3(1, 1, 1)
+bones/25/skin_scale = Vector3(1, 1, 1)
+bones/26/skin_scale = Vector3(1, 1, 1)
+bones/27/skin_scale = Vector3(1, 1, 1)
+bones/28/skin_scale = Vector3(1, 1, 1)
+bones/29/skin_scale = Vector3(1, 1, 1)
+bones/30/skin_scale = Vector3(1, 1, 1)
+bones/31/skin_scale = Vector3(1, 1, 1)
+bones/32/skin_scale = Vector3(1, 1, 1)
+bones/33/skin_scale = Vector3(1, 1, 1)
+bones/34/skin_scale = Vector3(1, 1, 1)
+bones/35/skin_scale = Vector3(1, 1, 1)
+bones/36/skin_scale = Vector3(1, 1, 1)
+bones/37/skin_scale = Vector3(1, 1, 1)
+bones/38/skin_scale = Vector3(1, 1, 1)
+bones/39/skin_scale = Vector3(1, 1, 1)
+bones/40/skin_scale = Vector3(1, 1, 1)
+bones/41/skin_scale = Vector3(1, 1, 1)
+bones/42/skin_scale = Vector3(1, 1, 1)
+bones/43/skin_scale = Vector3(1, 1, 1)
+bones/44/skin_scale = Vector3(1, 1, 1)
+bones/45/skin_scale = Vector3(1, 1, 1)
+bones/46/skin_scale = Vector3(1, 1, 1)
+bones/47/skin_scale = Vector3(1, 1, 1)
+bones/48/skin_scale = Vector3(1, 1, 1)
+bones/49/skin_scale = Vector3(1, 1, 1)
+bones/50/skin_scale = Vector3(1, 1, 1)
+bones/51/skin_scale = Vector3(1, 1, 1)
+bones/52/skin_scale = Vector3(1, 1, 1)
+bones/53/skin_scale = Vector3(1, 1, 1)
+bones/54/skin_scale = Vector3(1, 1, 1)
+bones/55/skin_scale = Vector3(1, 1, 1)
+bones/56/skin_scale = Vector3(1, 1, 1)
+bones/57/skin_scale = Vector3(1, 1, 1)
+bones/58/skin_scale = Vector3(1, 1, 1)
+bones/59/skin_scale = Vector3(1, 1, 1)
+bones/60/skin_scale = Vector3(1, 1, 1)
+
+[node name="立方体" parent="オブジェクト中心/変身後/metarig/GeneralSkeleton" index="11" unique_id=909760067]
 visible = false
 
-[node name="頭追従" type="BoneAttachment3D" parent="オブジェクト中心/変身後/metarig/GeneralSkeleton" parent_id_path=PackedInt32Array(1568459967, 773163326) index="21" unique_id=224038062]
-transform = Transform3D(1, 4.4690307e-10, 3.6254402e-09, -4.4690307e-10, 1, 9.8736554e-11, -3.6254402e-09, -9.8736554e-11, 1, -8.633456e-05, 2.0091593, 0.017353114)
+[node name="頭追従" type="BoneAttachment3D" parent="オブジェクト中心/変身後/metarig/GeneralSkeleton" index="21" unique_id=224038062]
 bone_name = "Head"
 bone_idx = 5
 
 [node name="ガッチャンブロック" type="Marker3D" parent="オブジェクト中心/変身後/metarig/GeneralSkeleton/頭追従" index="0" unique_id=976635856]
 transform = Transform3D(1, 9.080395e-09, -5.5879354e-09, -4.656613e-10, 0.9999999, 1.4901161e-08, 0, -2.9802322e-08, 1.0000001, 0.0071044974, 0.121400595, -0.22576764)
 
+[node name="Skeleton3D" parent="オブジェクト中心/変身後/metarig/GeneralSkeleton/ボーン追従/blockbench_export/belt" parent_id_path=PackedInt32Array(1568459967, 1897370691, 73687989) index="0" unique_id=1718090197]
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+
 [node name="背面ガッチャン" parent="オブジェクト中心" parent_id_path=PackedInt32Array(610700827) index="7" unique_id=1667073601 node_paths=PackedStringArray("ターゲット") instance=ExtResource("10_01ly5")]
-transform = Transform3D(-0.91617256, -0.003063271, 0.40077242, 0, 0.9999708, 0.0076431953, -0.40078413, 0.007002485, -0.9161458, 0.2059989, 1.717, -0.49399948)
+transform = Transform3D(-0.90578645, -0.015230415, 0.42346075, 0, 0.9993538, 0.035943292, -0.42373458, 0.032556947, -0.9052011, 0.2059989, 1.717, -0.49399948)
 "ターゲット" = [NodePath("../ブロック単体/ブロック"), NodePath("../変身後/metarig/GeneralSkeleton/頭追従/ガッチャンブロック")]
 "ターゲット番号" = 1
 

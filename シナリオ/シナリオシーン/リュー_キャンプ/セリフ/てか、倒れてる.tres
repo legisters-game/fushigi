@@ -1,8 +1,10 @@
 [gd_resource type="Resource" script_class="セリフオブジェクト" format=3 uid="uid://ig2f8118m6g7"]
 
 [ext_resource type="Script" uid="uid://4uxnotone8su" path="res://拡張リソース/セリフオブジェクト.gd" id="1_45uhk"]
+[ext_resource type="AudioStream" uid="uid://08t8gqghweb4" path="res://シナリオ/シナリオシーン/リュー_キャンプ/セリフ/ボイス/てか、倒れてるじゃないですか！！.wav" id="2_0idpg"]
 
 [resource]
 script = ExtResource("1_45uhk")
 "セリフ" = "てか、倒れてるじゃないですか！！"
+"ボイス" = ExtResource("2_0idpg")
 metadata/_custom_type_script = "uid://4uxnotone8su"

@@ -1,0 +1,562 @@
+[gd_scene format=3 uid="uid://bk33gw31a6bm3"]
+
+[ext_resource type="PackedScene" uid="uid://blg0wki80emvo" path="res://シナリオ/演出基盤.tscn" id="1_eoyl3"]
+[ext_resource type="PackedScene" uid="uid://bs8n5xvhfrqsw" path="res://エンティティ/演出用/演出モデル.tscn" id="2_d2a32"]
+[ext_resource type="Animation" uid="uid://q2355gd5hl5o" path="res://シナリオ/物語用/アニメーション落とし/ふぉーぜ/源太郎.anim" id="3_185qp"]
+[ext_resource type="Texture2D" uid="uid://diy1qbve8cgei" path="res://エンティティ/表情管理/レクレイス/レクレイス.png" id="3_txfse"]
+[ext_resource type="Animation" uid="uid://8e26myb5w4lp" path="res://シナリオ/物語用/アニメーション落とし/ふぉーぜ/クイーン.anim" id="4_hm7gl"]
+[ext_resource type="Texture2D" uid="uid://b2twkkp8isoa1" path="res://エンティティ/表情管理/ちゃいにー/tyainy.png" id="5_ke8at"]
+[ext_resource type="Animation" uid="uid://sor6svxpc152" path="res://シナリオ/物語用/アニメーション落とし/ふぉーぜ/はなこ.anim" id="5_mkxm6"]
+[ext_resource type="Animation" uid="uid://by2srmwt74by5" path="res://シナリオ/物語用/アニメーション落とし/ふぉーぜ/ヒロ.anim" id="6_hr2yx"]
+[ext_resource type="Texture2D" uid="uid://c1k8m18e1217n" path="res://エンティティ/表情管理/リッド/rid.png" id="7_feey7"]
+[ext_resource type="Animation" uid="uid://bj1ndcxlpjgwe" path="res://シナリオ/物語用/アニメーション落とし/ふぉーぜ/ジェイク.anim" id="7_yqkmh"]
+[ext_resource type="Animation" uid="uid://b8cj0h3243eh4" path="res://シナリオ/物語用/アニメーション落とし/ふぉーぜ/キング.anim" id="8_aubv4"]
+[ext_resource type="Texture2D" uid="uid://b2i52kiini22j" path="res://エンティティ/表情管理/リッター/ritta.png" id="9_f0j8j"]
+[ext_resource type="Animation" uid="uid://d2pglkt6lw3nc" path="res://シナリオ/物語用/アニメーション落とし/ふぉーぜ/ケンゴ.anim" id="9_txfse"]
+[ext_resource type="Texture2D" uid="uid://dakr2xgiwt63d" path="res://エンティティ/表情管理/ヒジキ/hiziki.png" id="11_iuymh"]
+[ext_resource type="Texture2D" uid="uid://c0urupsn73e88" path="res://エンティティ/表情管理/キング/kingh.png" id="13_3gfa1"]
+[ext_resource type="Texture2D" uid="uid://bgbgyyijag6hq" path="res://エンティティ/表情管理/いるか/irukakun.png" id="15_hev83"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8tjtt"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_t0oqu"]
+sky_material = SubResource("ProceduralSkyMaterial_8tjtt")
+
+[sub_resource type="Environment" id="Environment_txfse"]
+background_mode = 2
+sky = SubResource("Sky_t0oqu")
+tonemap_mode = 3
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_bounce_feedback = 0.4
+sdfgi_min_cell_size = 0.15625
+sdfgi_y_scale = 2
+sdfgi_energy = 1.8
+glow_enabled = true
+adjustment_enabled = true
+adjustment_contrast = 1.065
+adjustment_saturation = 1.11
+
+[sub_resource type="Animation" id="Animation_gasar"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("オブジェクト中心/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.1485853, 3.267517)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vsn0s"]
+resource_name = "開始"
+length = 10.0
+step = 0.1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:セリフ管理")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(10),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"演出終了"
+}]
+}
+tracks/1/type = "animation"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/Node3D/AnimationPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": PackedStringArray("new_animation"),
+"times": PackedFloat32Array(1)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("オブジェクト中心/Camera3D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.90000004, 1, 1.1, 1.8),
+"transitions": PackedFloat32Array(1, 0.08537765, 0.2500003, 1),
+"update": 0,
+"values": [Vector3(0, 1.1485853, 3.267517), Vector3(0, 1.1485853, 3.267517), Vector3(0, 1.1485853, 3.267517), Vector3(-0.25, 1.064, 2.578)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("オブジェクト中心/Camera3D:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.90000004, 1, 1.1, 1.8),
+"transitions": PackedFloat32Array(1, 0.11662925, 0.2500003, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -0.034906585), Vector3(0, 0, -0.034906585), Vector3(-0.017453292, 0, 0.33161256)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("オブジェクト中心/Camera3D")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"make_current"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_68r0p"]
+_data = {
+&"RESET": SubResource("Animation_gasar"),
+&"開始": SubResource("Animation_vsn0s")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ke8at"]
+_data = {
+&"源太郎": ExtResource("3_185qp")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_feey7"]
+_data = {
+&"クイーン": ExtResource("4_hm7gl")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f0j8j"]
+_data = {
+&"はなこ": ExtResource("5_mkxm6")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iuymh"]
+_data = {
+&"ヒロ": ExtResource("6_hr2yx")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3gfa1"]
+_data = {
+&"ジェイク": ExtResource("7_yqkmh")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hev83"]
+_data = {
+&"キング": ExtResource("8_aubv4")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gasar"]
+_data = {
+&"ケンゴ": ExtResource("9_txfse")
+}
+
+[sub_resource type="Animation" id="Animation_d2a32"]
+resource_name = "new_animation"
+tracks/0/type = "animation"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("源太郎/AnimationPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": PackedStringArray("外部/源太郎"),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "animation"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("クイーン/AnimationPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": PackedStringArray("外部/クイーン"),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "animation"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ハナコ/AnimationPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": PackedStringArray("外部/はなこ"),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "animation"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ヒロ/AnimationPlayer")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"clips": PackedStringArray("外部/ヒロ"),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "animation"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ジェイク/AnimationPlayer")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": PackedStringArray("外部/ジェイク"),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "animation"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("キング/AnimationPlayer")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"clips": PackedStringArray("外部/キング"),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "animation"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ケンゴ/AnimationPlayer")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"clips": PackedStringArray("外部/ケンゴ"),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_185qp"]
+_data = {
+&"new_animation": SubResource("Animation_d2a32")
+}
+
+[node name="演出基盤" unique_id=854987473 instance=ExtResource("1_eoyl3")]
+"表示チャンク" = Array[String](["uid://xlisngb5wkah"])
+
+[node name="DirectionalLight3D" parent="." index="0" unique_id=1645973784]
+transform = Transform3D(0.9607494, -0.10455226, 0.2569621, -0.030794822, 0.8803458, 0.47333148, -0.27570337, -0.4626661, 0.8425721, 0, 0, 0)
+light_energy = 0.928
+shadow_enabled = false
+
+[node name="WorldEnvironment" parent="." index="1" unique_id=1342154977]
+environment = SubResource("Environment_txfse")
+
+[node name="AnimationPlayer" parent="." index="2" unique_id=341811062]
+libraries/ = SubResource("AnimationLibrary_68r0p")
+
+[node name="オブジェクト中心" parent="." index="3" unique_id=610700827]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 682.9122, 6.352397, 210.35143)
+
+[node name="演出カメラ" parent="オブジェクト中心" index="0" unique_id=1454396540]
+transform = Transform3D(-0.9692164, 0.0009468124, -0.2462085, 0, 0.9999926, 0.0038455431, 0.24621032, 0.0037271634, -0.96920925, -1.5694885, 2.4895716, -2.6785278)
+
+[node name="Node3D" type="Node3D" parent="オブジェクト中心" index="3" unique_id=1708044921]
+
+[node name="源太郎" parent="オブジェクト中心/Node3D" index="0" unique_id=1106972114 instance=ExtResource("2_d2a32")]
+transform = Transform3D(0.75152206, 0, 0.6597082, 0, 1, 0, -0.6597082, 0, 0.75152206, 0.021713257, 0, 0)
+"スキン" = ExtResource("3_txfse")
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/Node3D/源太郎/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(1106972114, 231553116) index="0" unique_id=1885119474]
+bones/1/rotation = Quaternion(0.13428876, 0.018506052, -0.019403795, 0.9905795)
+bones/11/position = Vector3(-1.75366e-08, 1.1027439e-07, 4.1521595e-09)
+bones/11/rotation = Quaternion(0.09864228, -0.80642253, -0.039657786, 0.58170414)
+bones/12/rotation = Quaternion(0.035467226, -0.0061505213, -0.0021554714, 0.99934965)
+bones/13/rotation = Quaternion(0.06682533, -0.10128169, 0.06749627, 0.9903134)
+bones/41/rotation = Quaternion(0.0489801, 0.009499428, 0.008739385, 0.99871635)
+bones/42/rotation = Quaternion(0.4915536, -0.5016169, -0.60007733, -0.38296562)
+bones/43/rotation = Quaternion(-0.030572712, 0.9652661, -0.2259683, 0.12753391)
+bones/44/rotation = Quaternion(0.62861747, 0.32032523, -0.5993715, 0.37813467)
+bones/45/rotation = Quaternion(-0.12197667, -0.77773553, -0.39947474, 0.46975434)
+bones/46/rotation = Quaternion(0.4917254, 0.507539, 0.6039956, -0.3685101)
+bones/47/rotation = Quaternion(0.2725283, 0.81271285, -0.37133497, -0.35684252)
+bones/48/rotation = Quaternion(0.53507286, -0.24658617, 0.6470948, 0.48390147)
+bones/49/rotation = Quaternion(-0.11925545, 0.6818458, 0.40089422, 0.6001235)
+bones/51/rotation = Quaternion(-0.093169816, 0.0021805256, 0.9949663, 0.03683412)
+bones/52/rotation = Quaternion(0.0009178893, 0.97033495, -0.24061288, -0.0235566)
+bones/53/rotation = Quaternion(-0.06427659, 0.03827687, 0.9971349, -0.011202155)
+bones/54/rotation = Quaternion(0.031218387, 0.9384101, -0.34215894, 0.036593948)
+
+[node name="左" parent="オブジェクト中心/Node3D/源太郎/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
+external_force = Vector3(-0.00031806278, 0.09769098, 0)
+
+[node name="右" parent="オブジェクト中心/Node3D/源太郎/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
+external_force = Vector3(0.00031806278, 0.09769098, 0)
+
+[node name="体" parent="オブジェクト中心/Node3D/源太郎/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
+external_force = Vector3(-0.013012588, 0.026044142, -8.015217e-05)
+
+[node name="AnimationPlayer" parent="オブジェクト中心/Node3D/源太郎" index="1" unique_id=1180611621]
+"libraries/外部" = SubResource("AnimationLibrary_ke8at")
+
+[node name="クイーン" parent="オブジェクト中心/Node3D" index="1" unique_id=431030629 instance=ExtResource("2_d2a32")]
+transform = Transform3D(0.66215974, 0, 0.74936306, 0, 1, 0, -0.74936306, 0, 0.66215974, -1.7093811, 0, 0.21270752)
+"スキン" = ExtResource("5_ke8at")
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/Node3D/クイーン/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(431030629, 231553116) index="0" unique_id=1885119474]
+bones/1/rotation = Quaternion(-0.019106144, 0.010229752, -0.010955472, 0.9997052)
+bones/11/position = Vector3(-1.7573608e-08, 1.1480768e-07, -2.8815823e-09)
+bones/11/rotation = Quaternion(0.08277188, -0.86894125, -0.106275395, 0.4762305)
+bones/12/rotation = Quaternion(0.11890825, -0.038525, -0.010391777, 0.99210316)
+bones/13/rotation = Quaternion(-0.0445978, -0.12574631, -0.022257848, 0.9908095)
+bones/41/rotation = Quaternion(-0.04805908, -0.009755533, -0.014609396, 0.99869007)
+bones/42/rotation = Quaternion(0.35791177, -0.70378095, -0.4269296, -0.44082046)
+bones/43/rotation = Quaternion(-0.16281609, 0.82612354, 0.015368044, -0.5392353)
+bones/44/rotation = Quaternion(0.5667463, 0.44275734, -0.48858455, 0.49401382)
+bones/45/rotation = Quaternion(-0.14209299, -0.93293107, 0.004894353, 0.33079475)
+bones/46/rotation = Quaternion(0.44682628, 0.49288422, 0.62656033, -0.4059973)
+bones/47/rotation = Quaternion(0.079082005, 0.84730065, -0.48003885, -0.21305004)
+bones/48/rotation = Quaternion(0.4051104, -0.5105118, 0.3311174, 0.6823668)
+bones/49/rotation = Quaternion(-0.014298737, 0.86785144, -0.06870269, 0.491843)
+bones/51/rotation = Quaternion(-0.09061026, -0.15238962, 0.983992, 0.01808718)
+bones/52/rotation = Quaternion(-0.032994352, 0.9957218, -0.085487604, -0.011889387)
+bones/53/rotation = Quaternion(0.01665885, 0.06937769, 0.9949324, -0.07084269)
+bones/54/rotation = Quaternion(0.045317177, 0.9581514, -0.28173634, 0.022740923)
+
+[node name="左" parent="オブジェクト中心/Node3D/クイーン/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
+external_force = Vector3(-0.00031806278, 0.09769098, 0)
+
+[node name="右" parent="オブジェクト中心/Node3D/クイーン/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
+external_force = Vector3(0.00031806278, 0.09769098, 0)
+
+[node name="体" parent="オブジェクト中心/Node3D/クイーン/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
+external_force = Vector3(-0.013012588, 0.026044142, -8.015217e-05)
+
+[node name="AnimationPlayer" parent="オブジェクト中心/Node3D/クイーン" index="1" unique_id=1180611621]
+"libraries/外部" = SubResource("AnimationLibrary_feey7")
+
+[node name="ハナコ" parent="オブジェクト中心/Node3D" index="2" unique_id=361304699 instance=ExtResource("2_d2a32")]
+transform = Transform3D(0.7713188, 0, 0.636449, 0, 1, 0, -0.636449, 0, 0.7713188, -1.6230316, -0.36027575, 1.225769)
+"スキン" = ExtResource("7_feey7")
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/Node3D/ハナコ/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(361304699, 231553116) index="0" unique_id=1885119474]
+bones/1/rotation = Quaternion(0.0351431, 0.017250607, -0.0028405723, 0.99922943)
+bones/11/position = Vector3(-4.0053465e-08, 1.123798e-07, 7.467152e-09)
+bones/11/rotation = Quaternion(0.11778672, -0.9545099, -0.11518134, 0.2485368)
+bones/12/rotation = Quaternion(0.04752418, -0.014218103, -0.0020775194, 0.9987667)
+bones/13/rotation = Quaternion(0.09354374, -0.008030014, -0.0079689035, 0.99555093)
+bones/41/rotation = Quaternion(0.023677953, 0.0013935231, 0.0058081495, 0.99970186)
+bones/42/rotation = Quaternion(0.4708309, -0.5996498, -0.5029395, -0.40717363)
+bones/43/rotation = Quaternion(-0.24473977, 0.75302744, -0.6087223, 0.05009281)
+bones/44/rotation = Quaternion(0.6248888, 0.3531647, -0.5534277, 0.4225005)
+bones/45/rotation = Quaternion(-0.18802592, -0.44659573, -0.113062486, 0.8674189)
+bones/46/rotation = Quaternion(0.49555856, 0.526679, 0.5432947, -0.42645282)
+bones/47/rotation = Quaternion(0.3055154, 0.74349934, -0.587911, -0.09071779)
+bones/48/rotation = Quaternion(0.5348268, -0.31387594, 0.5782297, 0.5301817)
+bones/49/rotation = Quaternion(-0.2010298, 0.8367473, 0.23482546, 0.45199338)
+bones/51/rotation = Quaternion(-0.07272952, -0.07878625, 0.99349725, 0.03829343)
+bones/52/rotation = Quaternion(-0.01969031, 0.99919564, -0.034864668, -0.0022014275)
+bones/53/rotation = Quaternion(0.17178182, 0.07605376, 0.98000616, -0.06553394)
+bones/54/rotation = Quaternion(0.040267795, 0.9285507, -0.36722115, 0.03634232)
+
+[node name="左" parent="オブジェクト中心/Node3D/ハナコ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
+external_force = Vector3(-0.00031806278, 0.09769098, 0)
+
+[node name="右" parent="オブジェクト中心/Node3D/ハナコ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
+external_force = Vector3(0.00031806278, 0.09769098, 0)
+
+[node name="体" parent="オブジェクト中心/Node3D/ハナコ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
+external_force = Vector3(-0.013012588, 0.026044142, -8.015217e-05)
+
+[node name="AnimationPlayer" parent="オブジェクト中心/Node3D/ハナコ" index="1" unique_id=1180611621]
+"libraries/外部" = SubResource("AnimationLibrary_f0j8j")
+
+[node name="ヒロ" parent="オブジェクト中心/Node3D" index="3" unique_id=1879128202 instance=ExtResource("2_d2a32")]
+transform = Transform3D(0.8687965, -0.029777987, -0.43035564, 0, 0.9676863, -0.06695799, 0.43138462, 0.05997203, 0.86672413, 0.52934265, -0.11508417, 0.49829102)
+"スキン" = ExtResource("9_f0j8j")
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/Node3D/ヒロ/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(1879128202, 231553116) index="0" unique_id=1885119474]
+bones/1/rotation = Quaternion(0.18607043, 0.024134837, -0.0661974, 0.98000675)
+bones/11/position = Vector3(-2.9932117e-08, 1.0495874e-07, -4.0748716e-09)
+bones/11/rotation = Quaternion(-0.17768577, 0.9097492, 0.054456025, 0.37123948)
+bones/12/rotation = Quaternion(-0.036914933, -0.0616269, 0.015546435, 0.9972952)
+bones/13/rotation = Quaternion(-0.114951506, 0.093112744, 0.03418097, 0.9884068)
+bones/41/rotation = Quaternion(0.058819763, -0.01992636, 0.07298443, 0.9953977)
+bones/42/rotation = Quaternion(0.4435335, -0.6668491, -0.40832084, -0.43802348)
+bones/43/rotation = Quaternion(-0.27200547, 0.6973044, -0.6382211, 0.18014833)
+bones/44/rotation = Quaternion(0.5858997, 0.40606755, -0.51986, 0.47071898)
+bones/45/rotation = Quaternion(0.06121709, -0.9825431, -0.026446912, 0.17367259)
+bones/46/rotation = Quaternion(0.37616473, 0.7009, 0.4089101, -0.44724914)
+bones/47/rotation = Quaternion(0.14857616, 0.87290585, -0.26682398, 0.38048077)
+bones/48/rotation = Quaternion(0.10754666, -0.693491, 0.22947, 0.6744238)
+bones/49/rotation = Quaternion(-0.45225114, 0.7186118, 0.278477, 0.4489063)
+bones/51/rotation = Quaternion(0.087055884, 0.015636366, 0.9947203, 0.05204274)
+bones/52/rotation = Quaternion(0.03292557, 0.9986948, -0.039047353, 7.0317183e-06)
+bones/53/rotation = Quaternion(0.028991118, 0.25608638, 0.9625083, -0.0845992)
+bones/54/rotation = Quaternion(0.04682451, 0.87701994, -0.47777697, 0.019309446)
+
+[node name="左" parent="オブジェクト中心/Node3D/ヒロ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
+external_force = Vector3(-0.00031806278, 0.09769098, 0)
+
+[node name="右" parent="オブジェクト中心/Node3D/ヒロ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
+external_force = Vector3(0.00031806278, 0.09769098, 0)
+
+[node name="体" parent="オブジェクト中心/Node3D/ヒロ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
+external_force = Vector3(-0.013012588, 0.026044142, -8.015217e-05)
+
+[node name="AnimationPlayer" parent="オブジェクト中心/Node3D/ヒロ" index="1" unique_id=1180611621]
+"libraries/外部" = SubResource("AnimationLibrary_iuymh")
+
+[node name="ジェイク" parent="オブジェクト中心/Node3D" index="4" unique_id=73426082 instance=ExtResource("2_d2a32")]
+transform = Transform3D(0.98577845, -0.14544228, -0.084186465, 0.14491479, 0.9893667, -0.0123758605, 0.08509126, -6.357484e-09, 0.9963732, 2.2789154, -0.2591815, 0.62939453)
+"スキン" = ExtResource("11_iuymh")
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/Node3D/ジェイク/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(73426082, 231553116) index="0" unique_id=1885119474]
+bones/1/rotation = Quaternion(0.13276982, 0.061484523, -0.052436583, 0.98784727)
+bones/11/position = Vector3(-2.551756e-08, 9.3411266e-08, 1.9461853e-08)
+bones/11/rotation = Quaternion(0.091082595, -0.9873755, -0.07081276, 0.10853214)
+bones/12/rotation = Quaternion(-0.12490405, 0.018777438, 0.00063343934, 0.9919909)
+bones/13/rotation = Quaternion(-0.012730649, -0.18246156, 0.11714186, 0.9761268)
+bones/41/rotation = Quaternion(-0.017927358, 0.044303857, 0.02935512, 0.9984258)
+bones/42/rotation = Quaternion(0.41497886, -0.62845993, -0.48956263, -0.43949866)
+bones/43/rotation = Quaternion(-0.21191253, 0.91795254, -0.16138142, -0.2939598)
+bones/44/rotation = Quaternion(0.043259915, 0.70408785, -0.05125306, 0.7069385)
+bones/45/rotation = Quaternion(-0.30898947, -0.54691297, -0.21947081, 0.74648803)
+bones/46/rotation = Quaternion(0.43750498, 0.61669827, 0.35761517, -0.548073)
+bones/47/rotation = Quaternion(0.18584687, 0.96582806, -0.029687017, 0.1782016)
+bones/48/rotation = Quaternion(0.5258307, -0.28453052, 0.6285859, 0.49741778)
+bones/49/rotation = Quaternion(-0.09911426, 0.82455176, 0.30657217, 0.46508515)
+bones/51/rotation = Quaternion(-0.15536664, 0.0874673, 0.94866127, 0.26125193)
+bones/52/rotation = Quaternion(0.006787249, 0.98104274, -0.19255266, -0.020798318)
+bones/53/rotation = Quaternion(-0.0140605625, 0.47030148, 0.8559019, -0.21459426)
+bones/54/rotation = Quaternion(0.09020262, 0.8397364, -0.5350037, 0.021850388)
+
+[node name="左" parent="オブジェクト中心/Node3D/ジェイク/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
+external_force = Vector3(-0.00031806278, 0.09769098, 0)
+
+[node name="右" parent="オブジェクト中心/Node3D/ジェイク/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
+external_force = Vector3(0.00031806278, 0.09769098, 0)
+
+[node name="体" parent="オブジェクト中心/Node3D/ジェイク/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
+external_force = Vector3(-0.013012588, 0.026044142, -8.015217e-05)
+
+[node name="AnimationPlayer" parent="オブジェクト中心/Node3D/ジェイク" index="1" unique_id=1180611621]
+"libraries/外部" = SubResource("AnimationLibrary_3gfa1")
+
+[node name="キング" parent="オブジェクト中心/Node3D" index="5" unique_id=1460689176 instance=ExtResource("2_d2a32")]
+transform = Transform3D(0.99825203, 0, 0.059099987, 0, 1, 0, -0.059099987, 0, 0.99825203, 1.720993, 0, 0.13494873)
+"スキン" = ExtResource("13_3gfa1")
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/Node3D/キング/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(1460689176, 231553116) index="0" unique_id=1885119474]
+bones/1/rotation = Quaternion(0.16816133, 0.0468902, 0.0047579254, 0.98463213)
+bones/11/position = Vector3(-1.3805366e-08, 9.588555e-08, -3.2685654e-09)
+bones/11/rotation = Quaternion(0.16641471, -0.91856927, -0.06943263, 0.35173255)
+bones/12/rotation = Quaternion(-0.02632807, 0.015835611, -0.0012818903, 0.9995271)
+bones/13/rotation = Quaternion(0.0034675228, -0.15859583, 0.06492061, 0.9852009)
+bones/41/rotation = Quaternion(0.023345694, 0.026378034, 0.015920378, 0.9992526)
+bones/42/rotation = Quaternion(0.43757612, -0.57144004, -0.549324, -0.42453116)
+bones/43/rotation = Quaternion(-0.106653124, 0.92566794, -0.041749004, -0.3605843)
+bones/44/rotation = Quaternion(0.09440624, 0.69884497, -0.08774649, 0.70356506)
+bones/45/rotation = Quaternion(-0.14638078, -0.8678825, -0.12694854, 0.45742404)
+bones/46/rotation = Quaternion(0.53880376, 0.39172444, 0.55577403, -0.49735066)
+bones/47/rotation = Quaternion(-0.04464966, 0.86508673, -0.37001127, -0.33574253)
+bones/48/rotation = Quaternion(0.45582834, -0.41464147, 0.5145931, 0.59622735)
+bones/49/rotation = Quaternion(-0.051481765, 0.7901137, 0.2710039, 0.547382)
+bones/51/rotation = Quaternion(-0.089877605, 0.046065774, 0.9842836, 0.14486478)
+bones/52/rotation = Quaternion(-0.02635726, 0.9609315, -0.27422115, -0.026810931)
+bones/53/rotation = Quaternion(0.03808641, 0.43517363, 0.8819646, -0.17695184)
+bones/54/rotation = Quaternion(0.09608869, 0.79430443, -0.5995541, 0.019552475)
+
+[node name="左" parent="オブジェクト中心/Node3D/キング/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
+external_force = Vector3(-0.00031806278, 0.09769098, 0)
+
+[node name="右" parent="オブジェクト中心/Node3D/キング/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
+external_force = Vector3(0.00031806278, 0.09769098, 0)
+
+[node name="体" parent="オブジェクト中心/Node3D/キング/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
+external_force = Vector3(-0.013012588, 0.026044142, -8.015217e-05)
+
+[node name="AnimationPlayer" parent="オブジェクト中心/Node3D/キング" index="1" unique_id=1180611621]
+"libraries/外部" = SubResource("AnimationLibrary_hev83")
+
+[node name="ケンゴ" parent="オブジェクト中心/Node3D" index="6" unique_id=600927194 instance=ExtResource("2_d2a32")]
+transform = Transform3D(0.99380845, 0.11110711, 0, -0.11014868, 0.9852357, -0.13106437, -0.014562184, 0.13025288, 0.99137384, -0.77182007, 0, 0.47528076)
+"スキン" = ExtResource("15_hev83")
+
+[node name="GeneralSkeleton" parent="オブジェクト中心/Node3D/ケンゴ/R-G MC Rig MoCap v1_0" parent_id_path=PackedInt32Array(600927194, 231553116) index="0" unique_id=1885119474]
+bones/1/rotation = Quaternion(0.06654961, 0.05361987, -0.063472845, 0.9943175)
+bones/11/position = Vector3(-2.1232445e-08, 1.081541e-07, 2.1576578e-09)
+bones/11/rotation = Quaternion(-0.26106218, 0.93051565, 0.161975, 0.1993777)
+bones/12/rotation = Quaternion(0.070881054, -0.028529381, -0.021061486, 0.9968543)
+bones/13/rotation = Quaternion(-0.03677688, -0.0017854737, 0.06516832, 0.99719477)
+bones/41/rotation = Quaternion(-0.0035320686, 0.016178465, -0.005790398, 0.9998462)
+bones/42/rotation = Quaternion(0.34560353, -0.6861267, -0.42708492, -0.47685108)
+bones/43/rotation = Quaternion(-0.11756323, 0.73981893, -0.6477748, -0.13868904)
+bones/44/rotation = Quaternion(0.65671945, 0.28458557, -0.59737813, 0.3617597)
+bones/45/rotation = Quaternion(-0.1510679, -0.81403327, -0.080644034, 0.555)
+bones/46/rotation = Quaternion(0.37265432, 0.64141434, 0.51682127, -0.4273315)
+bones/47/rotation = Quaternion(0.3667159, 0.7071417, -0.55267984, -0.2449798)
+bones/48/rotation = Quaternion(0.4311317, -0.48415565, 0.4073802, 0.6432419)
+bones/49/rotation = Quaternion(-0.07286642, 0.8198382, -0.31752867, 0.47088355)
+bones/51/rotation = Quaternion(-0.06307419, -0.058153138, 0.99377716, -0.07104079)
+bones/52/rotation = Quaternion(-0.0020514207, 0.9939079, -0.10972888, -0.01012501)
+bones/53/rotation = Quaternion(-0.064589456, 0.11167151, 0.99047005, -0.048236012)
+bones/54/rotation = Quaternion(-0.00024729222, 0.96317595, -0.26851687, 0.013816981)
+
+[node name="左" parent="オブジェクト中心/Node3D/ケンゴ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="17" unique_id=1917175906]
+external_force = Vector3(-0.00031806278, 0.09769098, 0)
+
+[node name="右" parent="オブジェクト中心/Node3D/ケンゴ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="18" unique_id=125639639]
+external_force = Vector3(0.00031806278, 0.09769098, 0)
+
+[node name="体" parent="オブジェクト中心/Node3D/ケンゴ/R-G MC Rig MoCap v1_0/GeneralSkeleton" index="19" unique_id=912893983]
+external_force = Vector3(-0.013012588, 0.026044142, -8.015217e-05)
+
+[node name="AnimationPlayer" parent="オブジェクト中心/Node3D/ケンゴ" index="1" unique_id=1180611621]
+"libraries/外部" = SubResource("AnimationLibrary_gasar")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="オブジェクト中心/Node3D" index="7" unique_id=504945945]
+libraries/ = SubResource("AnimationLibrary_185qp")
+
+[node name="raito" type="Node3D" parent="オブジェクト中心" index="4" unique_id=179284164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7839422, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="オブジェクト中心/raito" index="0" unique_id=1301293627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16872883, 1.0610962)
+light_indirect_energy = 0.0
+shadow_enabled = true
+shadow_opacity = 0.86
+shadow_blur = 10.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="オブジェクト中心/raito" index="1" unique_id=1994985942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8669739, -0.42688847, 2.56427)
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="オブジェクト中心/raito" index="2" unique_id=927995436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.406601, -0.42688847, 2.56427)
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="オブジェクト中心/raito" index="3" unique_id=165587320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03630066, -2.4937367, 3.8740845)
+
+[node name="Camera3D" type="Camera3D" parent="オブジェクト中心" index="5" unique_id=657988702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1485853, 3.267517)
+
+[editable path="オブジェクト中心/Node3D/源太郎"]
+[editable path="オブジェクト中心/Node3D/クイーン"]
+[editable path="オブジェクト中心/Node3D/ハナコ"]
+[editable path="オブジェクト中心/Node3D/ヒロ"]
+[editable path="オブジェクト中心/Node3D/ジェイク"]
+[editable path="オブジェクト中心/Node3D/キング"]
+[editable path="オブジェクト中心/Node3D/ケンゴ"]

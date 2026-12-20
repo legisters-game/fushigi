@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://b4nxj7s1uurug"]
+
+[ext_resource type="PackedScene" uid="uid://blg0wki80emvo" path="res://シナリオ/演出基盤.tscn" id="1_7i0rb"]
+[ext_resource type="PackedScene" uid="uid://bs8n5xvhfrqsw" path="res://エンティティ/演出用/演出モデル.tscn" id="2_j5aow"]
+[ext_resource type="Texture2D" uid="uid://diy1qbve8cgei" path="res://エンティティ/表情管理/レクレイス/レクレイス.png" id="3_oxjns"]
+[ext_resource type="Texture2D" uid="uid://c0urupsn73e88" path="res://エンティティ/表情管理/キング/kingh.png" id="4_yx0k6"]
+[ext_resource type="Texture2D" uid="uid://dneasebinf66j" path="res://エンティティ/表情管理/ライダー/rider.png" id="5_bq0uc"]
+[ext_resource type="Texture2D" uid="uid://coqy2vilqdvfw" path="res://エンティティ/表情管理/キング/変身/king.png" id="6_usncj"]
+
+[sub_resource type="Animation" id="Animation_1oc8a"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("オブジェクト中心/Node3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.46251225, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/生身:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("オブジェクト中心/変身:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ln8sg"]
+resource_name = "開始"
+length = 10.0
+step = 0.1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:セリフ管理")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(10),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"演出終了"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("オブジェクト中心/Node3D/Camera3D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"make_current"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("オブジェクト中心/Node3D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.46251225, 0), Vector3(0, 2.9408798, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("オブジェクト中心/生身:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.9, 2, 4, 4.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, true, false, false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("オブジェクト中心/変身:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.9, 2, 4, 4.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, false, true, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6iri8"]
+_data = {
+&"RESET": SubResource("Animation_1oc8a"),
+&"開始": SubResource("Animation_ln8sg")
+}
+
+[node name="演出基盤" unique_id=854987473 instance=ExtResource("1_7i0rb")]
+
+[node name="AnimationPlayer" parent="." index="2" unique_id=341811062]
+libraries/ = SubResource("AnimationLibrary_6iri8")
+
+[node name="オブジェクト中心" parent="." index="3" unique_id=610700827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.706493, 0, -33.626568)
+
+[node name="Node3D" type="Node3D" parent="オブジェクト中心" index="3" unique_id=1000210563]
+transform = Transform3D(0.89493436, 0, -0.4461978, 0, 1, 0, 0.4461978, 0, 0.89493436, 0, 1.325, -0.23800659)
+
+[node name="Camera3D" type="Camera3D" parent="オブジェクト中心/Node3D" index="0" unique_id=1080564230]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, -0.2419219, 0, 0.2419219, 0.9702957, 0, -0.12, 0.974)
+
+[node name="生身" type="Node3D" parent="オブジェクト中心" index="4" unique_id=1291461099]
+
+[node name="演出モデル" parent="オブジェクト中心/生身" index="0" unique_id=1106972114 instance=ExtResource("2_j5aow")]
+"スキン" = ExtResource("3_oxjns")
+
+[node name="演出モデル2" parent="オブジェクト中心/生身" index="1" unique_id=94982217 instance=ExtResource("2_j5aow")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.49791718)
+"スキン" = ExtResource("4_yx0k6")
+
+[node name="変身" type="Node3D" parent="オブジェクト中心" index="5" unique_id=59155577]
+transform = Transform3D(0.9316912, 0, -0.3632512, 0, 1, 0, 0.3632512, 0, 0.9316912, 0, 0, 0)
+visible = false
+
+[node name="演出モデル" parent="オブジェクト中心/変身" index="0" unique_id=2030937056 instance=ExtResource("2_j5aow")]
+"スキン" = ExtResource("5_bq0uc")
+
+[node name="演出モデル2" parent="オブジェクト中心/変身" index="1" unique_id=403024192 instance=ExtResource("2_j5aow")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.49791718)
+"スキン" = ExtResource("6_usncj")
